@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../includes/auth.php';
 
-if (admin_user()) redirect(ADMIN_URL . '/index.php');
+if (admin_user()) redirect(ADMIN_URL . '/');
 $error = '';
 
 if (is_post()) {
@@ -13,7 +13,7 @@ if (is_post()) {
     if ($user && $user['status'] === 'active' && password_verify($pass, $user['password_hash'])) {
         login_admin($user);
         log_activity('login', 'user', $user['id'], 'Admin logged in');
-        redirect(ADMIN_URL . '/index.php');
+        redirect(ADMIN_URL . '/');
     }
     $error = 'Invalid email or password.';
 }

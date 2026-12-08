@@ -6,7 +6,7 @@ $admin = require_admin();
 
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
 $row = $id ? db_one('SELECT * FROM categories WHERE id=?', [$id]) : null;
-if ($id && !$row) { flash('error','Category not found.'); redirect(ADMIN_URL.'/categories.php'); }
+if ($id && !$row) { flash('error','Category not found.'); redirect(ADMIN_URL.'/categories/'); }
 
 $errors = [];
 if (is_post()) {
@@ -49,7 +49,7 @@ if (is_post()) {
             log_activity('create','category',$id,'Created category: '.$name);
             flash('success','Category created.');
         }
-        redirect(ADMIN_URL.'/category-edit.php?id='.$id);
+        redirect(ADMIN_URL.'/category-edit/?id='.$id);
     }
     $row = array_merge($row ?: [], $_POST);
     $row['image'] = $image ?? ($row['image'] ?? null);
@@ -60,7 +60,7 @@ $pageSub = 'Category details and SEO settings.';
 $parents = db_all('SELECT id,name FROM categories WHERE id<>? ORDER BY name ASC', [$id]);
 require_once __DIR__ . '/_layout_top.php';
 ?>
-<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Fields marked by logic: name is required. Slug auto-generates if blank.</p></div><a class="btn btn-outline" href="categories.php">Back</a></div>
+<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Fields marked by logic: name is required. Slug auto-generates if blank.</p></div><a class="btn btn-outline" href="categories/">Back</a></div>
 <div class="panel-body">
 <?php foreach ($errors as $err): ?><div class="alert alert-error"><?= e($err) ?></div><?php endforeach; ?>
 <form method="post" enctype="multipart/form-data">
@@ -88,7 +88,7 @@ require_once __DIR__ . '/_layout_top.php';
 
   <div class="form-actions">
     <button class="btn btn-primary" type="submit">Save Category</button>
-    <a class="btn btn-outline" href="categories.php">Cancel</a>
+    <a class="btn btn-outline" href="categories/">Cancel</a>
   </div>
 </form>
 </div></div>

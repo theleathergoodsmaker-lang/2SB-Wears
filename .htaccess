@@ -12,6 +12,19 @@ RewriteEngine On
 RewriteRule ^robots\.txt$ robots.php [L]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
+# Admin clean URLs (redirect .php to clean)
+RewriteCond %{REQUEST_METHOD} GET
+RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1) [NC]
+RewriteRule ^admin/([a-z0-9-]+)\.php$ /2sb-homepage/admin/$1/ [R=301,L]
+RewriteCond %{REQUEST_METHOD} GET
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
+RewriteRule ^admin/([a-z0-9-]+)\.php$ /admin/$1/ [R=301,L]
+
+RewriteRule ^admin/?$ admin/index.php [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^admin/([a-z0-9-]+)/?$ admin/$1.php [L,QSA]
+
 # Clean URLs
 RewriteRule ^shop/?$ shop.php [L,QSA]
 RewriteRule ^about/?$ about.php [L,QSA]

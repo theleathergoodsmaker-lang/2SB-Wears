@@ -5,7 +5,7 @@ require_once __DIR__ . '/../includes/auth.php';
 $admin = require_admin();
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
 $row = db_one('SELECT i.*, p.name AS product_name FROM inquiries i LEFT JOIN products p ON p.id=i.product_id WHERE i.id=?', [$id]);
-if (!$row) { flash('error','Inquiry not found.'); redirect(ADMIN_URL.'/inquiries.php'); }
+if (!$row) { flash('error','Inquiry not found.'); redirect(ADMIN_URL.'/inquiries/'); }
 if (is_post()) {
     csrf_verify();
     $status = $_POST['status'] ?? $row['status'];
@@ -14,13 +14,13 @@ if (is_post()) {
     db_exec('UPDATE inquiries SET status=?, notes=?, updated_at=? WHERE id=?', [$status,$notes,now_iso(),$id]);
     log_activity('update','inquiry',$id,'Updated inquiry #'.$id);
     flash('success','Inquiry updated.');
-    redirect(ADMIN_URL.'/inquiry-view.php?id='.$id);
+    redirect(ADMIN_URL.'/inquiry-view/?id='.$id);
 }
 $pageTitle = 'Inquiry #'.$id;
 $pageSub = 'View and manage this B2B inquiry.';
 require_once __DIR__ . '/_layout_top.php';
 ?>
-<div class="panel"><div class="panel-head"><div><h2>Inquiry Details</h2><p>Received <?= e(date('M j, Y H:i', strtotime($row['created_at']))) ?></p></div><a class="btn btn-outline" href="inquiries.php">Back</a></div>
+<div class="panel"><div class="panel-head"><div><h2>Inquiry Details</h2><p>Received <?= e(date('M j, Y H:i', strtotime($row['created_at']))) ?></p></div><a class="btn btn-outline" href="inquiries/">Back</a></div>
 <div class="panel-body">
   <div class="form-grid">
     <div class="field"><label>Name</label><div><?= e($row['name']) ?></div></div>

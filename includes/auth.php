@@ -18,7 +18,7 @@ function require_admin(): array {
     $u = admin_user();
     if (!$u) {
         flash('error', 'Please log in to continue.');
-        redirect(ADMIN_URL . '/login.php');
+        redirect(ADMIN_URL . '/login/');
     }
     return $u;
 }

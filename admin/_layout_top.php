@@ -29,25 +29,25 @@ function nav_active(string $key, string $active): string { return $key === $acti
     </div>
     <div class="nav-group">Main</div>
     <nav class="nav">
-      <a class="<?= nav_active('dashboard',$active) ?>" href="<?= e(ADMIN_URL) ?>/index.php"><span class="dot"></span>Dashboard</a>
-      <a class="<?= nav_active('categories',$active) ?>" href="<?= e(ADMIN_URL) ?>/categories.php"><span class="dot"></span>Categories</a>
-      <a class="<?= nav_active('products',$active) ?>" href="<?= e(ADMIN_URL) ?>/products.php"><span class="dot"></span>Products</a>
-      <a class="<?= nav_active('blogs',$active) ?>" href="<?= e(ADMIN_URL) ?>/blogs.php"><span class="dot"></span>Blog Posts</a>
-      <a class="<?= nav_active('pages',$active) ?>" href="<?= e(ADMIN_URL) ?>/pages.php"><span class="dot"></span>Pages</a>
-      <a class="<?= nav_active('media',$active) ?>" href="<?= e(ADMIN_URL) ?>/media.php"><span class="dot"></span>Media</a>
+      <a class="<?= nav_active('dashboard',$active) ?>" href="<?= e(ADMIN_URL) ?>/"><span class="dot"></span>Dashboard</a>
+      <a class="<?= nav_active('categories',$active) ?>" href="<?= e(ADMIN_URL) ?>/categories/"><span class="dot"></span>Categories</a>
+      <a class="<?= nav_active('products',$active) ?>" href="<?= e(ADMIN_URL) ?>/products/"><span class="dot"></span>Products</a>
+      <a class="<?= nav_active('blogs',$active) ?>" href="<?= e(ADMIN_URL) ?>/blogs/"><span class="dot"></span>Blog Posts</a>
+      <a class="<?= nav_active('pages',$active) ?>" href="<?= e(ADMIN_URL) ?>/pages/"><span class="dot"></span>Pages</a>
+      <a class="<?= nav_active('media',$active) ?>" href="<?= e(ADMIN_URL) ?>/media/"><span class="dot"></span>Media</a>
     </nav>
     <div class="nav-group">B2B & SEO</div>
     <nav class="nav">
-      <a class="<?= nav_active('inquiries',$active) ?>" href="<?= e(ADMIN_URL) ?>/inquiries.php"><span class="dot"></span>Inquiries / Quotes</a>
-      <a class="<?= nav_active('redirects',$active) ?>" href="<?= e(ADMIN_URL) ?>/redirects.php"><span class="dot"></span>Redirects</a>
-      <a class="<?= nav_active('seo',$active) ?>" href="<?= e(ADMIN_URL) ?>/seo.php"><span class="dot"></span>SEO Tools</a>
-      <a class="<?= nav_active('settings',$active) ?>" href="<?= e(ADMIN_URL) ?>/settings.php"><span class="dot"></span>Settings</a>
-      <a class="<?= nav_active('users',$active) ?>" href="<?= e(ADMIN_URL) ?>/users.php"><span class="dot"></span>Users</a>
+      <a class="<?= nav_active('inquiries',$active) ?>" href="<?= e(ADMIN_URL) ?>/inquiries/"><span class="dot"></span>Inquiries / Quotes</a>
+      <a class="<?= nav_active('redirects',$active) ?>" href="<?= e(ADMIN_URL) ?>/redirects/"><span class="dot"></span>Redirects</a>
+      <a class="<?= nav_active('seo',$active) ?>" href="<?= e(ADMIN_URL) ?>/seo/"><span class="dot"></span>SEO Tools</a>
+      <a class="<?= nav_active('settings',$active) ?>" href="<?= e(ADMIN_URL) ?>/settings/"><span class="dot"></span>Settings</a>
+      <a class="<?= nav_active('users',$active) ?>" href="<?= e(ADMIN_URL) ?>/users/"><span class="dot"></span>Users</a>
     </nav>
     <div class="nav-group">Site</div>
     <nav class="nav">
       <a href="<?= e(base_url()) ?>/" target="_blank"><span class="dot"></span>View Website</a>
-      <a href="<?= e(ADMIN_URL) ?>/logout.php"><span class="dot"></span>Logout</a>
+      <a href="<?= e(ADMIN_URL) ?>/logout/"><span class="dot"></span>Logout</a>
     </nav>
   </aside>
   <div class="main">

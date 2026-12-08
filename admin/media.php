@@ -20,19 +20,19 @@ if (is_post()) {
                 flash('success','Image uploaded.');
             }
         } catch (Throwable $e) { flash('error', $e->getMessage()); }
-        redirect(ADMIN_URL.'/media.php');
+        redirect(ADMIN_URL.'/media/');
     }
     if ($action === 'update') {
         $id = (int)$_POST['id'];
         db_exec('UPDATE media SET alt_text=?, title_text=? WHERE id=?', [trim((string)$_POST['alt_text']), trim((string)$_POST['title_text']), $id]);
         flash('success','Media updated.');
-        redirect(ADMIN_URL.'/media.php');
+        redirect(ADMIN_URL.'/media/');
     }
     if ($action === 'delete') {
         $id = (int)$_POST['id'];
         $row = db_one('SELECT * FROM media WHERE id=?', [$id]);
         if ($row) { delete_upload($row['path']); db_exec('DELETE FROM media WHERE id=?', [$id]); log_activity('delete','media',$id,'Deleted media'); flash('success','Media deleted.'); }
-        redirect(ADMIN_URL.'/media.php');
+        redirect(ADMIN_URL.'/media/');
     }
 }
 

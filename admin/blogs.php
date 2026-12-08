@@ -17,7 +17,7 @@ if (is_post() && ($_POST['action'] ?? '') === 'delete') {
         log_activity('delete','blog',$id,'Deleted blog: '.$row['title']);
         flash('success','Blog post deleted.');
     }
-    redirect(ADMIN_URL.'/blogs.php');
+    redirect(ADMIN_URL.'/blogs/');
 }
 
 $q = trim((string)($_GET['q'] ?? ''));
@@ -26,7 +26,7 @@ if ($q!==''){ $where='WHERE title LIKE ? OR slug LIKE ?'; $params=["%$q%","%$q%"
 $rows = db_all("SELECT id,title,slug,status,author_name,publish_at,updated_at,featured_image,meta_description,seo_title FROM blogs $where ORDER BY updated_at DESC, id DESC", $params);
 ?>
 <div class="panel">
-  <div class="panel-head"><div><h2>All Blog Posts</h2><p><?= count($rows) ?> posts</p></div><a class="btn btn-primary" href="blog-edit.php">+ Add Blog Post</a></div>
+  <div class="panel-head"><div><h2>All Blog Posts</h2><p><?= count($rows) ?> posts</p></div><a class="btn btn-primary" href="blog-edit/">+ Add Blog Post</a></div>
   <div class="panel-body" style="padding-bottom:0;">
     <form class="filters" method="get"><input type="text" name="q" value="<?= e($q) ?>" placeholder="Search posts..."><button class="btn btn-outline" type="submit">Search</button></form>
   </div>
@@ -43,7 +43,7 @@ $rows = db_all("SELECT id,title,slug,status,author_name,publish_at,updated_at,fe
         <td><?= $seoOk ? status_badge('active') : status_badge('draft') ?></td>
         <td class="muted"><?= e(date('M j, Y', strtotime($r['updated_at']))) ?></td>
         <td><div class="actions">
-          <a class="btn btn-outline btn-sm" href="blog-edit.php?id=<?= (int)$r['id'] ?>">Edit</a>
+          <a class="btn btn-outline btn-sm" href="blog-edit/?id=<?= (int)$r['id'] ?>">Edit</a>
           <form method="post" style="display:inline" onsubmit="return confirm('Delete this post?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn btn-danger btn-sm">Delete</button></form>
         </div></td>
       </tr>

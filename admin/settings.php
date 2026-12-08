@@ -13,7 +13,7 @@ if (is_post()) {
     }
     log_activity('update','settings',null,'Updated site settings');
     flash('success','Settings saved.');
-    redirect(ADMIN_URL.'/settings.php');
+    redirect(ADMIN_URL.'/settings/');
 }
 $vals = [];
 foreach ($keys as $k) $vals[$k] = (string)setting($k,'');

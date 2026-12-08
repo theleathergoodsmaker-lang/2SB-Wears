@@ -35,7 +35,7 @@ if (is_post()) {
             log_activity('create','page',$id,'Created page: '.$name);
             flash('success','Page created.');
         }
-        redirect(ADMIN_URL.'/page-edit.php?id='.$id);
+        redirect(ADMIN_URL.'/page-edit/?id='.$id);
     }
     $row = array_merge($row ?: [], $_POST); $row['featured_image']=$featured_image ?? ($row['featured_image'] ?? null);
 }
@@ -43,7 +43,7 @@ $pageTitle = $row ? 'Edit Page' : 'Add Page';
 $pageSub = 'Manage page content and SEO.';
 require_once __DIR__ . '/_layout_top.php';
 ?>
-<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Content and SEO settings for this page.</p></div><a class="btn btn-outline" href="pages.php">Back</a></div>
+<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Content and SEO settings for this page.</p></div><a class="btn btn-outline" href="pages/">Back</a></div>
 <div class="panel-body">
 <?php foreach($errors as $err): ?><div class="alert alert-error"><?= e($err) ?></div><?php endforeach; ?>
 <form method="post" enctype="multipart/form-data">
@@ -64,7 +64,7 @@ require_once __DIR__ . '/_layout_top.php';
     <div class="field"><label>OG Description</label><textarea name="og_description" style="min-height:70px;"><?= e((string)($row['og_description'] ?? '')) ?></textarea></div>
     <div class="field full"><label>Schema JSON-LD (optional)</label><textarea name="schema_json" style="min-height:100px;font-family:ui-monospace,Consolas,monospace;font-size:12px;"><?= e((string)($row['schema_json'] ?? '')) ?></textarea></div>
   </div></div></div>
-  <div class="form-actions"><button class="btn btn-primary" type="submit">Save Page</button><a class="btn btn-outline" href="pages.php">Cancel</a></div>
+  <div class="form-actions"><button class="btn btn-primary" type="submit">Save Page</button><a class="btn btn-outline" href="pages/">Cancel</a></div>
 </form>
 </div></div>
 <?php require_once __DIR__ . '/_layout_bottom.php'; ?>

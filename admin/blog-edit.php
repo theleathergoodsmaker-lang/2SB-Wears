@@ -5,7 +5,7 @@ require_once __DIR__ . '/../includes/auth.php';
 $admin = require_admin();
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
 $row = $id ? db_one('SELECT * FROM blogs WHERE id=?', [$id]) : null;
-if ($id && !$row) { flash('error','Blog post not found.'); redirect(ADMIN_URL.'/blogs.php'); }
+if ($id && !$row) { flash('error','Blog post not found.'); redirect(ADMIN_URL.'/blogs/'); }
 $errors = [];
 if (is_post()) {
     csrf_verify();
@@ -64,7 +64,7 @@ if (is_post()) {
         }
         db_exec('DELETE FROM blog_related WHERE blog_id=?', [$id]);
         foreach ($related_ids as $rid) db_exec('INSERT IGNORE INTO blog_related (blog_id,related_blog_id) VALUES (?,?)', [$id,$rid]);
-        redirect(ADMIN_URL.'/blog-edit.php?id='.$id);
+        redirect(ADMIN_URL.'/blog-edit/?id='.$id);
     }
     $row = array_merge($row ?: [], $_POST);
     $row['featured_image'] = $featured_image ?? ($row['featured_image'] ?? null);
@@ -88,7 +88,7 @@ $seoChecks = [
 $seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($seoChecks))*100);
 ?>
 <div class="split"><div>
-<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Write and optimize blog content.</p></div><a class="btn btn-outline" href="blogs.php">Back</a></div>
+<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Write and optimize blog content.</p></div><a class="btn btn-outline" href="blogs/">Back</a></div>
 <div class="panel-body">
 <?php foreach($errors as $err): ?><div class="alert alert-error"><?= e($err) ?></div><?php endforeach; ?>
 <form method="post" enctype="multipart/form-data" id="blogForm">
@@ -142,7 +142,7 @@ $seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($
 
   <div class="form-actions">
     <button class="btn btn-primary" type="submit">Save Blog Post</button>
-    <a class="btn btn-outline" href="blogs.php">Cancel</a>
+    <a class="btn btn-outline" href="blogs/">Cancel</a>
     <?php if($id): ?><a class="btn btn-outline" href="<?= e(base_url()) ?>/blog/?slug=<?= e((string)$row['slug']) ?>" target="_blank">View on site</a><?php endif; ?>
   </div>
 </form>

@@ -13,7 +13,7 @@ if (is_post() && ($_POST['action'] ?? '') === 'status') {
         log_activity('update','inquiry',$id,'Inquiry status -> '.$status);
         flash('success','Inquiry updated.');
     }
-    redirect(ADMIN_URL.'/inquiries.php');
+    redirect(ADMIN_URL.'/inquiries/');
 }
 
 $status = trim((string)($_GET['status'] ?? ''));
@@ -45,7 +45,7 @@ $rows = db_all("SELECT i.*, p.name AS product_name FROM inquiries i LEFT JOIN pr
         <td><?= e(strtoupper($r['type'])) ?></td>
         <td><?= e($r['product_name'] ?: '—') ?></td>
         <td><?= status_badge($r['status']) ?></td>
-        <td><a class="btn btn-outline btn-sm" href="inquiry-view.php?id=<?= (int)$r['id'] ?>">View</a></td>
+        <td><a class="btn btn-outline btn-sm" href="inquiry-view/?id=<?= (int)$r['id'] ?>">View</a></td>
       </tr>
       <?php endforeach; ?>
     </tbody>
