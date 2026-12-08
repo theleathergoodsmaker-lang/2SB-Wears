@@ -193,13 +193,13 @@ function get_menu_tree(): array {
         $url = strtolower(trim((string)$r['url']));
         if ($label === 'categories' || $label === 'shop' || strpos($url, 'shop/') !== false) {
             try {
-                $cats = db_all("SELECT name, slug FROM categories WHERE status='active' ORDER BY sort_order ASC, name ASC");
+                $cats = db_all("SELECT name, slug FROM categories WHERE status='active' AND parent_id IS NULL ORDER BY sort_order ASC, name ASC");
                 if ($cats) {
                     $r['children'] = [];
                     foreach ($cats as $cat) {
                         $r['children'][] = [
                             'label' => $cat['name'],
-                            'url' => '/category.php?slug=' . $cat['slug'],
+                            'url' => '/category/' . rawurlencode((string)$cat['slug']) . '/',
                             'open_new_tab' => 0,
                             'children' => [],
                         ];

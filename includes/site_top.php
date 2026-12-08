@@ -10,7 +10,7 @@ $ogImage = $ogImage ?? ($siteUrl . '/images/hero.jpg');
 $ogType = $ogType ?? 'website';
 $robotsMeta = $robotsMeta ?? 'index,follow';
 $catsNav = [];
-try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' ORDER BY sort_order ASC, name ASC"); } catch(Throwable $e){}
+try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' AND parent_id IS NULL ORDER BY sort_order ASC, name ASC"); } catch(Throwable $e){}
 ?>
 <!doctype html>
 <html lang="en">
@@ -87,7 +87,7 @@ try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' 
           <a href="<?= e($siteUrl) ?>/shop/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
             <?php foreach ($catsNav as $c): ?>
-              <a href="<?= e($siteUrl) ?>/category.php?slug=<?= e($c['slug']) ?>"><?= e($c['name']) ?></a>
+              <a href="<?= e($siteUrl) ?>/category/<?= e($c['slug']) ?>/"><?= e($c['name']) ?></a>
             <?php endforeach; ?>
           </div>
         </div>

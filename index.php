@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $siteName = site_name();
 $siteUrl = base_url();
 $categories = [];
-try { $categories = db_all("SELECT * FROM categories WHERE status='active' ORDER BY sort_order ASC, name ASC"); } catch (Throwable $e) {}
+try { $categories = db_all("SELECT * FROM categories WHERE status='active' AND parent_id IS NULL ORDER BY sort_order ASC, name ASC"); } catch (Throwable $e) {}
 function img_src(string $path): string { if($path==='') return ''; if(preg_match('#^https?://#i',$path)) return $path; if(strpos($path,'images/')===0) return base_url().'/'.ltrim($path,'/'); return uploads_url($path); }
 ?>
 <!doctype html>
@@ -159,7 +159,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
             ['name'=>'Suits','slug'=>'motorbike-suits','image'=>'images/cat-suits.jpg'],
             ['name'=>'Accessories','slug'=>'accessories','image'=>'images/cat-accessories.jpg'],
           ];
-          foreach ($homeCats as $c): $img = img_src((string)($c['image'] ?? '')); $link = 'category.php?slug='.rawurlencode($c['slug']); ?>
+          foreach ($homeCats as $c): $img = img_src((string)($c['image'] ?? '')); $link = 'category/'.rawurlencode($c['slug']).'/'; ?>
         <a class="cat-card" href="<?= e($link) ?>">
           <span class="cat-img"><?php if($img): ?><img src="<?= e($img) ?>" alt="<?= e($c['name']) ?>" loading="lazy" /><?php endif; ?></span>
           <span class="cat-name"><?= e($c['name']) ?></span>
