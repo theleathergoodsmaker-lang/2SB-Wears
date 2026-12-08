@@ -24,6 +24,8 @@ if (is_post()) {
         } elseif (!empty($_FILES[$imgKey]['name']) && !$up) {
             $err = $_FILES[$imgKey]['error'] ?? UPLOAD_ERR_NO_FILE;
             if ($err !== UPLOAD_ERR_NO_FILE) { flash('error','Image upload failed ('. $imgKey .'). Please use a valid JPG, PNG, WEBP, GIF or SVG image (max 5MB).'); redirect(ADMIN_URL.'/settings/'); }
+        } elseif (!empty($_POST['media_' . $imgKey])) {
+            set_setting($imgKey, trim((string)$_POST['media_' . $imgKey]));
         }
     }
     log_activity('update','settings',null,'Updated site settings');
@@ -55,11 +57,17 @@ foreach ($keys as $k) $vals[$k] = (string)setting($k,'');
     <div class="field"><label>Home Hero Text</label><textarea name="home_hero_text" style="min-height:80px;"><?= e($vals['home_hero_text']) ?></textarea></div>
     <div class="field full"><label>Homepage Hero Image</label>
       <?php $heroImg = (string)($vals['home_hero_image'] ?? ''); if($heroImg!==''): ?>
-        <div style="margin:8px 0 10px;"><img src="<?= e(uploads_url($heroImg)) ?>" alt="Hero image" style="max-width:320px;width:100%;height:auto;border:1px solid #d8ddd1;border-radius:8px;display:block;"></div>
+        <div style="margin:8px 0 10px;"><img id="home_hero_image_preview" src="<?= e(uploads_url($heroImg)) ?>" alt="Hero image" style="max-width:320px;width:100%;height:auto;border:1px solid #d8ddd1;border-radius:8px;display:block;"></div>
         <label style="display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:10px;"><input type="checkbox" name="remove_home_hero_image" value="1"> Remove current hero image</label>
+      <?php else: ?>
+        <div style="margin:8px 0 10px;"><img id="home_hero_image_preview" src="" alt="Hero image" style="max-width:320px;width:100%;height:auto;border:1px solid #d8ddd1;border-radius:8px;display:none;"></div>
       <?php endif; ?>
-      <input type="file" name="home_hero_image" accept="image/*">
-      <div class="hint">Recommended: wide landscape image (JPG/WEBP). This image is used in the homepage hero section.</div>
+      <input type="hidden" name="media_home_hero_image" id="media_home_hero_image" value="<?= e($heroImg) ?>">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+        <input type="file" name="home_hero_image" accept="image/*" style="flex:1;min-width:220px;">
+        <button type="button" class="btn btn-outline btn-sm btn-media-pick" data-target="media_home_hero_image" data-preview="home_hero_image_preview">Choose from Media</button>
+      </div>
+      <div class="hint">Upload a new image or choose from Media Library. Recommended: wide landscape image (JPG/WEBP).</div>
     </div>
     <div class="field full"><label>Homepage Carousel Card Images (Manufacturing Process)</label>
       <div class="hint" style="margin-bottom:10px;">Upload images for the 4 cards in the homepage manufacturing/process carousel. Leave empty to keep default images.</div>
@@ -70,9 +78,11 @@ foreach ($keys as $k) $vals[$k] = (string)setting($k,'');
         for($i=1;$i<=4;$i++): $k='home_carousel_image_'.$i; $v=(string)($vals[$k] ?? ''); $preview = $v!=='' ? uploads_url($v) : base_url().'/'.$carouselDefaults[$i-1]; ?>
         <div style="border:1px solid #e1e6da;border-radius:10px;padding:12px;background:#fafbf8;">
           <div style="font-size:12px;font-weight:700;margin-bottom:8px;"><?= e($carouselLabels[$i-1]) ?></div>
-          <img src="<?= e($preview) ?>" alt="Carousel <?= $i ?>" style="width:100%;height:140px;object-fit:cover;border-radius:8px;border:1px solid #d8ddd1;display:block;margin-bottom:8px;background:#f2f4ee;">
+          <img id="<?= e($k) ?>_preview" src="<?= e($preview) ?>" alt="Carousel <?= $i ?>" style="width:100%;height:140px;object-fit:cover;border-radius:8px;border:1px solid #d8ddd1;display:block;margin-bottom:8px;background:#f2f4ee;">
           <?php if($v!==''): ?><label style="display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:8px;font-size:12px;"><input type="checkbox" name="remove_<?= e($k) ?>" value="1"> Remove (use default)</label><?php endif; ?>
-          <input type="file" name="<?= e($k) ?>" accept="image/*">
+          <input type="hidden" name="media_<?= e($k) ?>" id="media_<?= e($k) ?>" value="<?= e($v) ?>">
+          <input type="file" name="<?= e($k) ?>" accept="image/*" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-outline btn-sm btn-media-pick" data-target="media_<?= e($k) ?>" data-preview="<?= e($k) ?>_preview">Choose from Media</button>
         </div>
         <?php endfor; ?>
       </div>

@@ -71,7 +71,15 @@ require_once __DIR__ . '/_layout_top.php';
     <div class="field"><label>Parent Category</label><select name="parent_id"><option value="">None (top level)</option><?php foreach($parents as $p): ?><option value="<?= (int)$p['id'] ?>" <?= ((int)($row['parent_id'] ?? 0)===(int)$p['id'])?'selected':'' ?>><?= e($p['name']) ?></option><?php endforeach; ?></select></div>
     <div class="field"><label>Sort Order</label><input type="number" name="sort_order" value="<?= e((string)($row['sort_order'] ?? 0)) ?>"></div>
     <div class="field full"><label>Description</label><textarea name="description"><?= e((string)($row['description'] ?? '')) ?></textarea></div>
-    <div class="field"><label>Category Image</label><?php if (!empty($row['image'])): ?><div style="margin-bottom:8px;"><img class="thumb" style="width:120px;height:120px;" src="<?= e(uploads_url($row['image'])) ?>" alt=""></div><label class="checkline"><input type="checkbox" name="remove_image" value="1"> Remove image</label><?php endif; ?><input type="file" name="image" accept="image/*"><div class="hint">JPG/PNG/WebP. Used on frontend category cards.</div></div>
+    <div class="field"><label>Category Image</label>
+      <?php if (!empty($row['image'])): ?><div style="margin-bottom:8px;"><img id="category_image_preview" class="thumb" style="width:120px;height:120px;" src="<?= e(uploads_url($row['image'])) ?>" alt=""></div><label class="checkline"><input type="checkbox" name="remove_image" value="1"> Remove image</label><?php else: ?><img id="category_image_preview" class="thumb" style="width:120px;height:120px;display:none;margin-bottom:8px;" src="" alt=""><?php endif; ?>
+      <input type="hidden" name="media_image_path" id="category_media_image_path" value="<?= e((string)($row['image'] ?? '')) ?>">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+        <input type="file" name="image" accept="image/*" style="flex:1;min-width:220px;">
+        <button type="button" class="btn btn-outline btn-sm btn-media-pick" data-target="category_media_image_path" data-preview="category_image_preview">Choose from Media</button>
+      </div>
+      <div class="hint">Upload a new image or choose one from Media Library. JPG/PNG/WebP recommended.</div>
+    </div>
     <div class="field"><label>Status</label><select name="status"><option value="active" <?= (($row['status'] ?? 'active')==='active')?'selected':'' ?>>Active</option><option value="inactive" <?= (($row['status'] ?? '')==='inactive')?'selected':'' ?>>Inactive</option></select></div>
   </div>
 

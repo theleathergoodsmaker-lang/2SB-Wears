@@ -37,6 +37,8 @@ if (is_post()) {
         if (!empty($_FILES['featured_image']['name'])) {
             $up = upload_image($_FILES['featured_image'],'blog');
             if ($up) $featured_image = $up['path'];
+        } elseif (!empty($_POST['media_featured_image'])) {
+            $featured_image = trim((string)$_POST['media_featured_image']);
         }
     } catch(Throwable $e){ $errors[]=$e->getMessage(); }
     if (isset($_POST['remove_featured_image']) && $row && $row['featured_image']) { if(strpos($row['featured_image'],'images/')!==0) delete_upload($row['featured_image']); $featured_image = null; }
@@ -120,7 +122,7 @@ $seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($
       <div class="hint">Use H2/H3 headings, internal links, and clear B2B-focused content.</div>
     </div>
 
-    <div class="field"><label>Featured Image</label><?php if(!empty($row['featured_image'])): ?><div style="margin-bottom:8px;"><img class="thumb" style="width:140px;height:90px;object-fit:cover;" src="<?= e(uploads_url($row['featured_image'])) ?>" alt=""></div><label class="checkline"><input type="checkbox" name="remove_featured_image" value="1"> Remove image</label><?php endif; ?><input type="file" name="featured_image" accept="image/*"></div>
+    <div class="field"><label>Featured Image</label><?php if(!empty($row['featured_image'])): ?><div style="margin-bottom:8px;"><img id="blog_featured_preview" class="thumb" style="width:140px;height:90px;object-fit:cover;" src="<?= e(uploads_url($row['featured_image'])) ?>" alt=""></div><label class="checkline"><input type="checkbox" name="remove_featured_image" value="1"> Remove image</label><?php else: ?><img id="blog_featured_preview" class="thumb" style="width:140px;height:90px;object-fit:cover;display:none;margin-bottom:8px;" src="" alt=""><?php endif; ?><input type="hidden" name="media_featured_image" id="blog_media_featured_image" value="<?= e((string)($row['featured_image'] ?? '')) ?>"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;"><input type="file" name="featured_image" accept="image/*" style="flex:1;min-width:220px;"><button type="button" class="btn btn-outline btn-sm btn-media-pick" data-target="blog_media_featured_image" data-preview="blog_featured_preview">Choose from Media</button></div></div>
     <div class="field"><label>Featured Image ALT Text</label><input type="text" name="featured_alt" value="<?= e((string)($row['featured_alt'] ?? '')) ?>"></div>
   </div>
 

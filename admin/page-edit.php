@@ -21,7 +21,10 @@ if (is_post()) {
     if ($exists) $errors[]='Slug already exists.';
     if ($schema_json!==''){ json_decode($schema_json); if(json_last_error()!==JSON_ERROR_NONE) $errors[]='Schema JSON is invalid.'; }
     $featured_image = $row['featured_image'] ?? null;
-    try { if(!empty($_FILES['featured_image']['name'])) { $up = upload_image($_FILES['featured_image'],'pages'); if($up) $featured_image=$up['path']; } } catch(Throwable $e){ $errors[]=$e->getMessage(); }
+    try {
+        if(!empty($_FILES['featured_image']['name'])) { $up = upload_image($_FILES['featured_image'],'pages'); if($up) $featured_image=$up['path']; }
+        elseif(!empty($_POST['media_featured_image'])) { $featured_image = trim((string)$_POST['media_featured_image']); }
+    } catch(Throwable $e){ $errors[]=$e->getMessage(); }
     if (isset($_POST['remove_featured_image']) && $row && $row['featured_image']) { if(strpos($row['featured_image'],'images/')!==0) delete_upload($row['featured_image']); $featured_image=null; }
     if (!$errors) {
         if ($row) {

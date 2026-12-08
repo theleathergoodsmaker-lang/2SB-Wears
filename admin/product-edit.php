@@ -91,6 +91,18 @@ if (is_post()) {
                 } catch (Throwable $e) { flash('error','Image upload: '.$e->getMessage()); }
             }
         }
+        // selected from media library
+        $mediaGallery = $_POST['media_gallery_paths'] ?? [];
+        if (is_array($mediaGallery)) {
+            foreach ($mediaGallery as $mi => $mpath) {
+                $mpath = trim((string)$mpath);
+                if ($mpath === '') continue;
+                $exists = db_one('SELECT id FROM product_images WHERE product_id=? AND image_path=? LIMIT 1', [$id, $mpath]);
+                if ($exists) continue;
+                $isPrimary = (int)db_scalar('SELECT COUNT(*) FROM product_images WHERE product_id=? AND is_primary=1', [$id]) === 0 ? 1 : 0;
+                db_insert('INSERT INTO product_images (product_id,image_path,alt_text,sort_order,is_primary) VALUES (?,?,?,?,?)', [$id,$mpath,$name, 100+$mi, $isPrimary]);
+            }
+        }
         // ensure one primary
         $hasPrimary = (int)db_scalar('SELECT COUNT(*) FROM product_images WHERE product_id=? AND is_primary=1', [$id]);
         if ($hasPrimary === 0) {
@@ -164,7 +176,14 @@ $seoScore = count($images) === 0 ? (int)round((count(array_filter($seoChecks,fn(
         <?php endforeach; ?>
       </tbody></table></div>
       <?php else: ?><p class="muted">No images yet.</p><?php endif; ?>
-      <div class="field mt-16"><label>Add Images</label><input type="file" name="new_images[]" accept="image/*" multiple><div class="hint">You can select multiple images. Use descriptive ALT text for SEO.</div></div>
+      <div class="field mt-16"><label>Add Images</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+        <input type="file" name="new_images[]" accept="image/*" multiple style="flex:1;min-width:220px;">
+        <button type="button" class="btn btn-outline btn-sm btn-media-pick" data-mode="multi" data-gallery="product_media_gallery_picks">Choose from Media</button>
+      </div>
+      <div id="product_media_gallery_picks"></div>
+      <div class="hint">Upload new images or choose existing ones from Media Library. Use descriptive ALT text for SEO.</div>
+    </div>
     </div>
   </div>
 
