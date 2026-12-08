@@ -33,7 +33,6 @@ function nav_active(string $key, string $active): string { return $key === $acti
       <a class="<?= nav_active('categories',$active) ?>" href="<?= e(ADMIN_URL) ?>/categories/"><span class="dot"></span>Categories</a>
       <a class="<?= nav_active('products',$active) ?>" href="<?= e(ADMIN_URL) ?>/products/"><span class="dot"></span>Products</a>
       <a class="<?= nav_active('blogs',$active) ?>" href="<?= e(ADMIN_URL) ?>/blogs/"><span class="dot"></span>Blog Posts</a>
-      <a class="<?= nav_active('pages',$active) ?>" href="<?= e(ADMIN_URL) ?>/pages/"><span class="dot"></span>Pages</a>
       <a class="<?= nav_active('media',$active) ?>" href="<?= e(ADMIN_URL) ?>/media/"><span class="dot"></span>Media</a>
     </nav>
     <div class="nav-group">B2B & SEO</div>
