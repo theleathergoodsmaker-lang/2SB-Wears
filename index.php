@@ -59,7 +59,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
         <a href="<?= e($siteUrl) ?>/" class="active">Home</a>
 
         <div class="nav-item">
-          <a href="<?= e($siteUrl) ?>/shop/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
+          <a href="<?= e($siteUrl) ?>/categories/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
             <?php foreach ($categories as $c): ?>
               <a href="<?= e($siteUrl) ?>/category/<?= e((string)$c['slug']) ?>/"><?= e((string)$c['name']) ?></a>
@@ -132,7 +132,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
         </div>
 
         <div class="hero-cta">
-          <a href="shop/" class="btn btn-green">Explore Collections <span class="arw">→</span></a>
+          <a href="categories/" class="btn btn-green">Explore Collections <span class="arw">→</span></a>
           <a href="request-a-quote/" class="btn btn-outline"><svg class="btn-ic"><use href="#i-mail"/></svg> Request a Quote</a>
         </div>
       </div>
@@ -239,7 +239,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
           <span class="green">Riding Gear.</span>
         </h2>
         <p class="purpose-text">Six production lines, one quality standard. Every style is developed to your patterns, materials and branding — with a sample approved before bulk.</p>
-        <a href="shop/" class="btn-purpose">Explore Collections <span class="arw">→</span></a>
+        <a href="categories/" class="btn-purpose">Explore Collections <span class="arw">→</span></a>
       </div>
       <div class="purpose-visual">
         <img src="images/purpose-visual.jpg" width="743" height="322" alt="2SB leather riding jacket, gloves and pants with green accents" loading="lazy" />

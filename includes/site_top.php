@@ -84,7 +84,7 @@ try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' 
         <a href="<?= e($siteUrl) ?>/" class="<?= ($activeNav ?? '')==='home'?'active':'' ?>">Home</a>
 
         <div class="nav-item">
-          <a href="<?= e($siteUrl) ?>/shop/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
+          <a href="<?= e($siteUrl) ?>/categories/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
             <?php foreach ($catsNav as $c): ?>
               <a href="<?= e($siteUrl) ?>/category/<?= e($c['slug']) ?>/"><?= e($c['name']) ?></a>
@@ -106,7 +106,7 @@ try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' 
         <a href="<?= e($siteUrl) ?>/about/" class="<?= ($activeNav ?? '')==='about'?'active':'' ?>">About</a>
         <a href="<?= e($siteUrl) ?>/contact/" class="<?= ($activeNav ?? '')==='contact'?'active':'' ?>">Contact</a>
 
-        <form class="nav-search" role="search" action="<?= e($siteUrl) ?>/shop/" method="get">
+        <form class="nav-search" role="search" action="<?= e($siteUrl) ?>/categories/" method="get">
           <svg aria-hidden="true"><use href="#i-search"/></svg>
           <input type="search" name="q" placeholder="Search products" aria-label="Search products" autocomplete="off" />
         </form>

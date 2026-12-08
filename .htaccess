@@ -26,7 +26,11 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^admin/([a-z0-9-]+)/?$ admin/$1.php [L,QSA]
 
 # Clean URLs
-RewriteRule ^shop/?$ shop.php [L,QSA]
+RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1) [NC]
+RewriteRule ^shop/?$ /2sb-homepage/categories/ [R=301,L]
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
+RewriteRule ^shop/?$ /categories/ [R=301,L]
+RewriteRule ^categories/?$ shop.php [L,QSA]
 RewriteRule ^about/?$ about.php [L,QSA]
 RewriteRule ^our-process/?$ our-process.php [L,QSA]
 RewriteRule ^manufacturing/?$ manufacturing.php [L,QSA]

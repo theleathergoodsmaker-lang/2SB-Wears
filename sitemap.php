@@ -22,8 +22,8 @@ try {
     $blogIndex = db_one("SELECT 1 FROM blogs WHERE status='published' LIMIT 1");
     if ($blogIndex) $urls[] = ['loc'=>$base.'/blog/', 'changefreq'=>'weekly', 'priority'=>'0.6'];
     // key public pages
-    foreach (['/shop/','/about/','/our-process/','/manufacturing/','/oem-private-label/','/bulk-orders/','/partnerships/','/request-a-quote/','/contact/','/privacy-policy/','/terms-and-conditions/','/html-sitemap/'] as $p) {
-      $urls[] = ['loc'=>$base.$p, 'changefreq'=>'monthly', 'priority'=>($p==='/shop/'? '0.9':'0.7')];
+    foreach (['/categories/','/about/','/our-process/','/manufacturing/','/oem-private-label/','/bulk-orders/','/partnerships/','/request-a-quote/','/contact/','/privacy-policy/','/terms-and-conditions/','/html-sitemap/'] as $p) {
+      $urls[] = ['loc'=>$base.$p, 'changefreq'=>'monthly', 'priority'=>($p==='/categories/'? '0.9':'0.7')];
     }
 } catch (Throwable $e) { /* fallback home only */ }
 
