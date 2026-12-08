@@ -100,6 +100,15 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
       <?php $heroImgSetting = (string)setting('home_hero_image',''); $heroImgSrc = $heroImgSetting !== '' ? (preg_match('#^https?://#i',$heroImgSetting)?$heroImgSetting:(strpos($heroImgSetting,'images/')===0?base_url().'/'.ltrim($heroImgSetting,'/'):uploads_url($heroImgSetting))) : ($siteUrl . '/images/hero.jpg'); ?>
+      <?php
+        $carouselImg = function(string $key, string $default) use ($siteUrl): string {
+          $v = (string)setting($key,'');
+          if ($v === '') return $siteUrl . '/' . ltrim($default,'/');
+          if (preg_match('#^https?://#i',$v)) return $v;
+          if (strpos($v,'images/')===0) return $siteUrl . '/' . ltrim($v,'/');
+          return uploads_url($v);
+        };
+      ?>
       <img class="hero-img" src="<?= e($heroImgSrc) ?>" alt="2SB Wears motorcycle gear manufacturing" />
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -186,7 +195,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
         <div class="mfg-viewport" id="mfgViewport">
           <div class="mfg-track">
             <article class="mfg-card">
-              <div class="mfg-media"><img src="images/mat-2.jpg" alt="Premium leather selection" loading="lazy" /></div>
+              <div class="mfg-media"><img src="<?= e($carouselImg('home_carousel_image_1','images/mat-2.jpg')) ?>" alt="Premium leather selection" loading="lazy" /></div>
               <div class="mfg-body">
                 <span class="mfg-icon"><svg><use href="#i-layers"/></svg></span>
                 <h3>Premium Leather Selection</h3>
@@ -195,7 +204,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
             </article>
 
             <article class="mfg-card">
-              <div class="mfg-media"><img src="images/process-3.jpg" alt="Precision cutting of leather panels" loading="lazy" /></div>
+              <div class="mfg-media"><img src="<?= e($carouselImg('home_carousel_image_2','images/process-3.jpg')) ?>" alt="Precision cutting of leather panels" loading="lazy" /></div>
               <div class="mfg-body">
                 <span class="mfg-icon"><svg><use href="#i-scissors"/></svg></span>
                 <h3>Precision Cutting</h3>
@@ -204,7 +213,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
             </article>
 
             <article class="mfg-card">
-              <div class="mfg-media"><img src="images/process-2.jpg" alt="Craftsman stitching leather on a sewing machine" loading="lazy" /></div>
+              <div class="mfg-media"><img src="<?= e($carouselImg('home_carousel_image_3','images/process-2.jpg')) ?>" alt="Craftsman stitching leather on a sewing machine" loading="lazy" /></div>
               <div class="mfg-body">
                 <span class="mfg-icon"><svg><use href="#i-gear"/></svg></span>
                 <h3>Expert Craftsmanship</h3>
@@ -213,7 +222,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
             </article>
 
             <article class="mfg-card">
-              <div class="mfg-media"><img src="images/brand.jpg" alt="Finished leather jackets ready for quality inspection" loading="lazy" /></div>
+              <div class="mfg-media"><img src="<?= e($carouselImg('home_carousel_image_4','images/brand.jpg')) ?>" alt="Finished leather jackets ready for quality inspection" loading="lazy" /></div>
               <div class="mfg-body">
                 <span class="mfg-icon"><svg><use href="#i-shield"/></svg></span>
                 <h3>Quality Check</h3>

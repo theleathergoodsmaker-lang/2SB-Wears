@@ -5,28 +5,26 @@ $pageTitle = 'Settings';
 $pageSub = 'Website settings, contact info and global SEO defaults.';
 require_once __DIR__ . '/_layout_top.php';
 
-$keys = ['site_name','site_tagline','site_url','contact_email','contact_phone','contact_address','whatsapp','social_instagram','social_facebook','social_linkedin','default_meta_title','default_meta_description','footer_about','home_hero_title','home_hero_text','home_hero_image','robots_txt'];
+$keys = ['site_name','site_tagline','site_url','contact_email','contact_phone','contact_address','whatsapp','social_instagram','social_facebook','social_linkedin','default_meta_title','default_meta_description','footer_about','home_hero_title','home_hero_text','home_hero_image','home_carousel_image_1','home_carousel_image_2','home_carousel_image_3','home_carousel_image_4','robots_txt'];
 if (is_post()) {
     csrf_verify();
     foreach ($keys as $k) {
         if ($k === 'home_hero_image') continue;
         if (isset($_POST[$k])) set_setting($k, trim((string)$_POST[$k]));
     }
-    if (!empty($_POST['remove_home_hero_image'])) {
-        $old = (string)setting('home_hero_image',''); if($old!=='') delete_upload($old);
-        set_setting('home_hero_image','');
-    }
-    $heroUpload = save_upload('home_hero_image', 'images', 'hero');
-    if ($heroUpload) {
-        $old = (string)setting('home_hero_image',''); if($old!=='') delete_upload($old);
-        set_setting('home_hero_image', $heroUpload);
-    } elseif (!empty($_FILES['home_hero_image']['name']) && empty($_FILES['home_hero_image']['name'])) {
-        // noop
-    }
-    if (!empty($_FILES['home_hero_image']['name']) && !$heroUpload) {
-        // save_upload returns null on invalid/missing; only show error when an actual file was selected but invalid
-        $err = $_FILES['home_hero_image']['error'] ?? UPLOAD_ERR_NO_FILE;
-        if ($err !== UPLOAD_ERR_NO_FILE) { flash('error','Hero image upload failed. Please use a valid JPG, PNG, WEBP, GIF or SVG image (max 5MB).'); redirect(ADMIN_URL.'/settings/'); }
+    foreach (['home_hero_image','home_carousel_image_1','home_carousel_image_2','home_carousel_image_3','home_carousel_image_4'] as $imgKey) {
+        if (!empty($_POST['remove_' . $imgKey])) {
+            $old = (string)setting($imgKey,''); if($old!=='') delete_upload($old);
+            set_setting($imgKey,'');
+        }
+        $up = save_upload($imgKey, 'images', $imgKey);
+        if ($up) {
+            $old = (string)setting($imgKey,''); if($old!=='') delete_upload($old);
+            set_setting($imgKey, $up);
+        } elseif (!empty($_FILES[$imgKey]['name']) && !$up) {
+            $err = $_FILES[$imgKey]['error'] ?? UPLOAD_ERR_NO_FILE;
+            if ($err !== UPLOAD_ERR_NO_FILE) { flash('error','Image upload failed ('. $imgKey .'). Please use a valid JPG, PNG, WEBP, GIF or SVG image (max 5MB).'); redirect(ADMIN_URL.'/settings/'); }
+        }
     }
     log_activity('update','settings',null,'Updated site settings');
     flash('success','Settings saved.');
@@ -62,6 +60,22 @@ foreach ($keys as $k) $vals[$k] = (string)setting($k,'');
       <?php endif; ?>
       <input type="file" name="home_hero_image" accept="image/*">
       <div class="hint">Recommended: wide landscape image (JPG/WEBP). This image is used in the homepage hero section.</div>
+    </div>
+    <div class="field full"><label>Homepage Carousel Card Images (Manufacturing Process)</label>
+      <div class="hint" style="margin-bottom:10px;">Upload images for the 4 cards in the homepage manufacturing/process carousel. Leave empty to keep default images.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+        <?php 
+        $carouselDefaults = ['images/mat-2.jpg','images/process-3.jpg','images/process-2.jpg','images/brand.jpg'];
+        $carouselLabels = ['Card 1 Image (Premium Leather Selection)','Card 2 Image (Precision Cutting)','Card 3 Image (Expert Craftsmanship)','Card 4 Image (Quality Check)'];
+        for($i=1;$i<=4;$i++): $k='home_carousel_image_'.$i; $v=(string)($vals[$k] ?? ''); $preview = $v!=='' ? uploads_url($v) : base_url().'/'.$carouselDefaults[$i-1]; ?>
+        <div style="border:1px solid #e1e6da;border-radius:10px;padding:12px;background:#fafbf8;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;"><?= e($carouselLabels[$i-1]) ?></div>
+          <img src="<?= e($preview) ?>" alt="Carousel <?= $i ?>" style="width:100%;height:140px;object-fit:cover;border-radius:8px;border:1px solid #d8ddd1;display:block;margin-bottom:8px;background:#f2f4ee;">
+          <?php if($v!==''): ?><label style="display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:8px;font-size:12px;"><input type="checkbox" name="remove_<?= e($k) ?>" value="1"> Remove (use default)</label><?php endif; ?>
+          <input type="file" name="<?= e($k) ?>" accept="image/*">
+        </div>
+        <?php endfor; ?>
+      </div>
     </div>
     <div class="field full"><label>robots.txt content</label><textarea name="robots_txt" style="min-height:140px;font-family:ui-monospace,Consolas,monospace;font-size:12px;"><?= e($vals['robots_txt']) ?></textarea><div class="hint">Served dynamically by /robots.php (and via .htaccess rewrite).</div></div>
   </div>
