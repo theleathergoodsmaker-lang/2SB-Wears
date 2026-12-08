@@ -1,0 +1,22 @@
+<Files ".htaccess">
+order allow,deny
+deny from all
+</Files>
+
+Options -Indexes
+DirectoryIndex index.php index.html
+ErrorDocument 404 /2sb-homepage/404.php
+RewriteEngine On
+
+# Route SEO endpoints
+RewriteRule ^robots\.txt$ robots.php [L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# Basic clean URLs (optional)
+RewriteRule ^category/([a-z0-9-]+)/?$ category.php?slug=$1 [L,QSA]
+RewriteRule ^product/([a-z0-9-]+)/?$ product.php?slug=$1 [L,QSA]
+RewriteRule ^blog/([a-z0-9-]+)/?$ blog-post.php?slug=$1 [L,QSA]
+RewriteRule ^page/([a-z0-9-]+)/?$ page.php?slug=$1 [L,QSA]
+
+# Block direct access to includes
+RewriteRule ^includes/ - [F,L]

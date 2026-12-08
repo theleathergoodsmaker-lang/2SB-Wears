@@ -1,0 +1,222 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/db.php';
+
+function e(mixed $v): string {
+    return htmlspecialchars((string)($v ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function slugify(string $text): string {
+    $text = strtolower(trim($text));
+    $text = preg_replace('/[^a-z0-9]+/i', '-', $text) ?? '';
+    $text = trim($text, '-');
+    return $text !== '' ? $text : 'item-' . substr(sha1((string)microtime(true)), 0, 8);
+}
+
+function redirect(string $url): never {
+    header('Location: ' . $url);
+    exit;
+}
+
+function csrf_token(): string {
+    if (empty($_SESSION['_csrf'])) {
+        $_SESSION['_csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['_csrf'];
+}
+
+function csrf_field(): string {
+    return '<input type="hidden" name="_csrf" value="' . e(csrf_token()) . '">';
+}
+
+function csrf_verify(): void {
+    $ok = isset($_POST['_csrf'], $_SESSION['_csrf']) && hash_equals($_SESSION['_csrf'], (string)$_POST['_csrf']);
+    if (!$ok) {
+        http_response_code(419);
+        exit('Invalid CSRF token.');
+    }
+}
+
+function flash(string $type, string $msg): void {
+    $_SESSION['_flash'][] = ['type' => $type, 'msg' => $msg];
+}
+
+function flashes(): array {
+    $f = $_SESSION['_flash'] ?? [];
+    unset($_SESSION['_flash']);
+    return is_array($f) ? $f : [];
+}
+
+function old(string $key, mixed $default = ''): mixed {
+    return $_POST[$key] ?? $default;
+}
+
+function is_post(): bool { return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'; }
+
+function now_iso(): string { return date('Y-m-d H:i:s'); }
+
+function setting(string $key, mixed $default = null): mixed {
+    static $cache = null;
+    if ($cache === null) {
+        try {
+            $rows = db_all('SELECT `key`, `value` FROM settings');
+            $cache = [];
+            foreach ($rows as $r) $cache[$r['key']] = $r['value'];
+        } catch (Throwable $e) {
+            $cache = [];
+        }
+    }
+    return array_key_exists($key, $cache) ? $cache[$key] : $default;
+}
+
+function set_setting(string $key, mixed $value): void {
+    db_exec('INSERT INTO settings (`key`,`value`) VALUES (?,?) ON DUPLICATE KEY UPDATE `value`=VALUES(`value`)', [$key, (string)$value]);
+}
+
+function site_name(): string { return (string)setting('site_name', APP_NAME); }
+
+function base_url(): string { return rtrim((string)setting('site_url', BASE_URL), '/'); }
+
+function page_url(string $path = ''): string {
+    $base = base_url();
+    $path = '/' . ltrim($path, '/');
+    return $path === '/' ? $base . '/' : $base . $path;
+}
+
+function uploads_url(string $path = ''): string {
+    if ($path === '' || $path === null) return '';
+    if (preg_match('#^https?://#i', $path)) return $path;
+    return rtrim((string)setting('site_url', BASE_URL), '/') . '/uploads/' . ltrim($path, '/');
+}
+
+function ensure_upload_dir(string $sub = ''): string {
+    $dir = UPLOAD_PATH . ($sub ? '/' . trim($sub, '/\\') : '');
+    if (!is_dir($dir)) mkdir($dir, 0775, true);
+    return $dir;
+}
+
+function safe_filename(string $name): string {
+    $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+    $base = slugify(pathinfo($name, PATHINFO_FILENAME));
+    if ($base === '') $base = 'file';
+    return $base . '-' . substr(sha1($name . microtime(true)), 0, 8) . ($ext ? '.' . $ext : '');
+}
+
+function upload_image(array $file, string $subdir = 'images', array $allowed = ['jpg','jpeg','png','webp','gif','avif']): ?array {
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return null;
+    if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) throw new RuntimeException('Upload failed.');
+    $tmp = $file['tmp_name'];
+    $orig = (string)$file['name'];
+    $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
+    if (!in_array($ext, $allowed, true)) throw new RuntimeException('Invalid image type.');
+    $info = @getimagesize($tmp);
+    if ($info === false && $ext !== 'avif') throw new RuntimeException('Invalid image file.');
+    if (($file['size'] ?? 0) > 6 * 1024 * 1024) throw new RuntimeException('Image too large (max 6MB).');
+    $dir = ensure_upload_dir($subdir);
+    $name = safe_filename($orig);
+    $dest = $dir . '/' . $name;
+    if (!move_uploaded_file($tmp, $dest)) throw new RuntimeException('Could not save upload.');
+    $rel = trim($subdir, '/\\') . '/' . $name;
+    $w = $info[0] ?? null; $h = $info[1] ?? null;
+    try {
+        db_insert('INSERT INTO media (filename, original_name, path, mime, size, width, height, created_at) VALUES (?,?,?,?,?,?,?,?)', [
+            $name, $orig, $rel, (string)($info['mime'] ?? mime_content_type($dest) ?: 'application/octet-stream'), (int)$file['size'], $w, $h, now_iso()
+        ]);
+    } catch (Throwable $e) { /* media table may not exist during install */ }
+    return ['path' => $rel, 'name' => $name, 'width' => $w, 'height' => $h];
+}
+
+function delete_upload(?string $rel): void {
+    if (!$rel) return;
+    $rel = str_replace(['..', '\\'], ['', '/'], $rel);
+    $full = UPLOAD_PATH . '/' . ltrim($rel, '/');
+    if (is_file($full)) @unlink($full);
+}
+
+function str_limit(string $s, int $n = 160): string {
+    $s = trim(preg_replace('/\s+/', ' ', strip_tags($s)) ?? '');
+    if (mb_strlen($s) <= $n) return $s;
+    return rtrim(mb_substr($s, 0, $n - 1)) . '…';
+}
+
+function seo_title(?string $seo, ?string $fallback): string {
+    $t = trim((string)$seo);
+    return $t !== '' ? $t : trim((string)$fallback);
+}
+
+function meta_desc(?string $seo, ?string $fallback, int $n = 160): string {
+    $d = trim((string)$seo);
+    if ($d === '') $d = str_limit((string)$fallback, $n);
+    return $d;
+}
+
+function boolish(mixed $v): int { return ($v === '1' || $v === 1 || $v === true || $v === 'on') ? 1 : 0; }
+
+function current_url(): string {
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $uri = $_SERVER['REQUEST_URI'] ?? '/';
+    return $scheme . '://' . $host . $uri;
+}
+
+function log_activity(string $action, string $entityType, $entityId = null, string $summary = ''): void {
+    try {
+        $uid = $_SESSION['admin_id'] ?? null;
+        db_insert('INSERT INTO activity_log (user_id, action, entity_type, entity_id, summary, created_at) VALUES (?,?,?,?,?,?)', [
+            $uid, $action, $entityType, $entityId ? (string)$entityId : null, $summary, now_iso()
+        ]);
+    } catch (Throwable $e) { /* ignore */ }
+}
+
+function status_badge(string $status): string {
+    $map = ['published'=>'green','draft'=>'gray','scheduled'=>'amber','new'=>'blue','in_progress'=>'amber','closed'=>'gray','active'=>'green','inactive'=>'gray'];
+    $cls = $map[$status] ?? 'gray';
+    return '<span class="badge badge-' . e($cls) . '">' . e(ucfirst(str_replace('_',' ',$status))) . '</span>';
+}
+
+function get_menu_tree(): array {
+    try {
+        $rows = db_all("SELECT * FROM menu_items WHERE is_active=1 ORDER BY sort_order ASC, id ASC");
+    } catch (Throwable $e) { return []; }
+    $byId = [];
+    foreach ($rows as $r) { $r['children'] = []; $byId[(int)$r['id']] = $r; }
+    $roots = [];
+    foreach ($byId as $id => $r) {
+        $pid = (int)($r['parent_id'] ?? 0);
+        if ($pid && isset($byId[$pid])) continue;
+        $children = [];
+        foreach ($byId as $c) { if ((int)($c['parent_id'] ?? 0) === $id) $children[] = $c; }
+        $r['children'] = $children;
+
+        // Auto-populate Categories dropdown from DB categories so admin changes reflect on frontend.
+        $label = strtolower(trim((string)$r['label']));
+        $url = strtolower(trim((string)$r['url']));
+        if ($label === 'categories' || $label === 'shop' || strpos($url, 'shop.php') !== false) {
+            try {
+                $cats = db_all("SELECT name, slug FROM categories WHERE status='active' ORDER BY sort_order ASC, name ASC");
+                if ($cats) {
+                    $r['children'] = [];
+                    foreach ($cats as $cat) {
+                        $r['children'][] = [
+                            'label' => $cat['name'],
+                            'url' => '/category.php?slug=' . $cat['slug'],
+                            'open_new_tab' => 0,
+                            'children' => [],
+                        ];
+                    }
+                }
+            } catch (Throwable $e) { /* keep manual children */ }
+        }
+
+        $roots[] = $r;
+    }
+    return $roots;
+}
+
+function menu_url(string $url): string {
+    $url = trim($url);
+    if ($url === '') return base_url().'/';
+    if (preg_match('#^https?://#i', $url)) return $url;
+    return base_url() . '/' . ltrim($url, '/');
+}
+
