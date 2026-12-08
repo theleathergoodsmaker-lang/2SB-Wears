@@ -22,7 +22,7 @@ function nav_active(string $key, string $active): string { return $key === $acti
 <div class="admin-shell">
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-mark">2S</div>
+      <div class="brand-mark" style="background:none;padding:0;overflow:hidden;"><img src="<?= e(base_url()) ?>/images/favicon.png" alt="2SB" style="width:42px;height:42px;object-fit:contain;display:block;border-radius:10px;"></div>
       <div>
         <div class="brand-name">2SB Wears</div>
         <div class="brand-sub">Admin Panel</div>
