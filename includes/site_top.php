@@ -59,6 +59,8 @@ try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' 
     @media(max-width:640px){.grid-products,.form-grid{grid-template-columns:1fr}.page-hero h1{font-size:32px}}
   </style>
   <?php if (!empty($extraHead)) echo $extraHead; ?>
+  <link rel="icon" type="image/png" href="<?= e($siteUrl) ?>/images/favicon.png" />
+  <link rel="apple-touch-icon" href="<?= e($siteUrl) ?>/images/favicon.png" />
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
