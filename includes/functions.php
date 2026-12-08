@@ -191,7 +191,7 @@ function get_menu_tree(): array {
         // Auto-populate Categories dropdown from DB categories so admin changes reflect on frontend.
         $label = strtolower(trim((string)$r['label']));
         $url = strtolower(trim((string)$r['url']));
-        if ($label === 'categories' || $label === 'shop' || strpos($url, 'shop.php') !== false) {
+        if ($label === 'categories' || $label === 'shop' || strpos($url, 'shop/') !== false) {
             try {
                 $cats = db_all("SELECT name, slug FROM categories WHERE status='active' ORDER BY sort_order ASC, name ASC");
                 if ($cats) {

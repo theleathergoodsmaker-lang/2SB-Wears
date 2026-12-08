@@ -18,13 +18,13 @@ if (!empty($post['schema_json'])) $schema = json_decode((string)$post['schema_js
 if (!$schema) {
   $schema = ['@context'=>'https://schema.org','@type'=>'Article','headline'=>$post['title'],'description'=>str_limit((string)($post['excerpt'] ?: $post['content']),200),'image'=>$ogImage,'author'=>['@type'=>'Person','name'=>$post['author_name'] ?: site_name()],'publisher'=>['@type'=>'Organization','name'=>site_name(),'logo'=>['@type'=>'ImageObject','url'=>base_url().'/images/logo.png']],'datePublished'=>date('c', strtotime($post['publish_at'] ?: $post['created_at'])),'dateModified'=>date('c', strtotime($post['updated_at'])),'mainEntityOfPage'=>$canonical];
 }
-$breadcrumb = ['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>[['@type'=>'ListItem','position'=>1,'name'=>'Home','item'=>base_url().'/'],['@type'=>'ListItem','position'=>2,'name'=>'Blog','item'=>base_url().'/blog.php'],['@type'=>'ListItem','position'=>3,'name'=>$post['title'],'item'=>$canonical]]];
+$breadcrumb = ['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>[['@type'=>'ListItem','position'=>1,'name'=>'Home','item'=>base_url().'/'],['@type'=>'ListItem','position'=>2,'name'=>'Blog','item'=>base_url().'/blog/'],['@type'=>'ListItem','position'=>3,'name'=>$post['title'],'item'=>$canonical]]];
 $extraHead = '<script type="application/ld+json">'.json_encode($schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script><script type="application/ld+json">'.json_encode($breadcrumb, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>';
 $related = db_all("SELECT b.id,b.title,b.slug,b.excerpt,b.featured_image,b.featured_alt FROM blogs b JOIN blog_related br ON br.related_blog_id=b.id WHERE br.blog_id=? AND b.status='published' LIMIT 3", [(int)$post['id']]);
 require __DIR__ . '/includes/site_top.php';
 ?>
 <section class="page-hero"><div class="container">
-  <div class="breadcrumb"><a href="<?= e(base_url()) ?>/">Home</a> / <a href="blog.php">Blog</a> / <?= e($post['title']) ?></div>
+  <div class="breadcrumb"><a href="<?= e(base_url()) ?>/">Home</a> / <a href="blog/">Blog</a> / <?= e($post['title']) ?></div>
   <div class="eyebrow"><?= e($post['category_name'] ?: 'Blog') ?></div>
   <h1><?= e($post['title']) ?></h1>
   <p>By <?= e($post['author_name'] ?: site_name()) ?> · <?= e(date('F j, Y', strtotime($post['publish_at'] ?: $post['created_at']))) ?></p>

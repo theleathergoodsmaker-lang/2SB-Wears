@@ -59,29 +59,29 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
         <a href="<?= e($siteUrl) ?>/" class="active">Home</a>
 
         <div class="nav-item">
-          <a href="shop.php">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
+          <a href="shop/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
-            <a href="shop.php">Gloves</a>
-            <a href="shop.php">Jackets</a>
-            <a href="shop.php">Shoes</a>
-            <a href="shop.php">Suits</a>
-            <a href="shop.php">Accessories</a>
+            <a href="shop/">Gloves</a>
+            <a href="shop/">Jackets</a>
+            <a href="shop/">Shoes</a>
+            <a href="shop/">Suits</a>
+            <a href="shop/">Accessories</a>
           </div>
         </div>
 
-        <a href="our-process.php">Our Process</a>
+        <a href="our-process/">Our Process</a>
 
         <div class="nav-item">
-          <a href="blog.php">Resources <svg class="caret"><use href="#i-caret"/></svg></a>
+          <a href="blog/">Resources <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
-            <a href="privacy-policy.php">Privacy Policy</a>
-            <a href="terms-and-conditions.php">Terms &amp; Conditions</a>
-            <a href="blog.php">Blogs</a>
+            <a href="privacy-policy/">Privacy Policy</a>
+            <a href="terms-and-conditions/">Terms &amp; Conditions</a>
+            <a href="blog/">Blogs</a>
           </div>
         </div>
 
-        <a href="about.php">About</a>
-        <a href="contact.php">Contact</a>
+        <a href="about/">About</a>
+        <a href="contact/">Contact</a>
 
         <form class="nav-search" role="search" action="#" onsubmit="return false;">
           <svg aria-hidden="true"><use href="#i-search"/></svg>
@@ -134,8 +134,8 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
         </div>
 
         <div class="hero-cta">
-          <a href="shop.php" class="btn btn-green">Explore Collections <span class="arw">→</span></a>
-          <a href="request-a-quote.php" class="btn btn-outline"><svg class="btn-ic"><use href="#i-mail"/></svg> Request a Quote</a>
+          <a href="shop/" class="btn btn-green">Explore Collections <span class="arw">→</span></a>
+          <a href="request-a-quote/" class="btn btn-outline"><svg class="btn-ic"><use href="#i-mail"/></svg> Request a Quote</a>
         </div>
       </div>
     </div>
@@ -241,7 +241,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
           <span class="green">Riding Gear.</span>
         </h2>
         <p class="purpose-text">Six production lines, one quality standard. Every style is developed to your patterns, materials and branding — with a sample approved before bulk.</p>
-        <a href="shop.php" class="btn-purpose">Explore Collections <span class="arw">→</span></a>
+        <a href="shop/" class="btn-purpose">Explore Collections <span class="arw">→</span></a>
       </div>
       <div class="purpose-visual">
         <img src="images/purpose-visual.jpg" width="743" height="322" alt="2SB leather riding jacket, gloves and pants with green accents" loading="lazy" />
@@ -257,7 +257,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
     <div class="manu-copy">
       <h2 class="display"><span>More Than a Label.</span><span class="green">A Manufacturing Partner.</span></h2>
       <p>From material selection and product development to careful production, 2SB Wears supports your brand with reliable manufacturing and consistent quality.</p>
-      <a href="our-process.php" class="btn btn-green">Discover Our Process <span class="arw">→</span></a>
+      <a href="our-process/" class="btn btn-green">Discover Our Process <span class="arw">→</span></a>
     </div>
   </section>
 
@@ -300,7 +300,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
     <div class="brand-copy">
       <h2 class="display"><span>Your Brand.</span><span class="green">Our Manufacturing.</span></h2>
       <p>OEM &amp; ODM services for brands, wholesalers and retailers.</p>
-      <a href="request-a-quote.php" class="btn btn-green">Start a Project <span class="arw">→</span></a>
+      <a href="request-a-quote/" class="btn btn-green">Start a Project <span class="arw">→</span></a>
     </div>
   </section>
 
@@ -386,7 +386,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
     <div class="cta-shade" aria-hidden="true"></div>
     <div class="container cta-inner">
       <h2 class="display">Let's Build Your<br />Next Gear Collection.</h2>
-      <a href="request-a-quote.php" class="btn btn-green">Request a Quote <span class="arw">→</span></a>
+      <a href="request-a-quote/" class="btn btn-green">Request a Quote <span class="arw">→</span></a>
     </div>
   </section>
 
@@ -420,11 +420,11 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="about.php">About Us</a></li>
-          <li><a href="our-process.php">Our Process</a></li>
-          <li><a href="our-process.php">Manufacturing</a></li>
-          <li><a href="blog.php">Blog</a></li>
-          <li><a href="request-a-quote.php">Contact</a></li>
+          <li><a href="about/">About Us</a></li>
+          <li><a href="our-process/">Our Process</a></li>
+          <li><a href="our-process/">Manufacturing</a></li>
+          <li><a href="blog/">Blog</a></li>
+          <li><a href="request-a-quote/">Contact</a></li>
         </ul>
       </div>
 
@@ -434,7 +434,7 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
           <li><a href="#">OEM / Private Label</a></li>
           <li><a href="#">Bulk Orders</a></li>
           <li><a href="#">Partnerships</a></li>
-          <li><a href="request-a-quote.php">Get a Quote</a></li>
+          <li><a href="request-a-quote/">Get a Quote</a></li>
         </ul>
       </div>
 
@@ -452,8 +452,8 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
       <div class="container footer-bottom-inner">
         <p>© 2026 2SB Wears. All rights reserved.</p>
         <div class="footer-links">
-          <a href="privacy-policy.php">Privacy Policy</a><span>|</span>
-          <a href="terms-and-conditions.php">Terms &amp; Conditions</a><span>|</span>
+          <a href="privacy-policy/">Privacy Policy</a><span>|</span>
+          <a href="terms-and-conditions/">Terms &amp; Conditions</a><span>|</span>
           <a href="#">Sitemap</a>
         </div>
       </div>

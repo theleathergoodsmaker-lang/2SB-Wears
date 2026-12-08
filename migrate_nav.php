@@ -34,13 +34,13 @@ $count = (int)$pdo->query('SELECT COUNT(*) FROM menu_items')->fetchColumn();
 if ($count === 0) {
   $ins = $pdo->prepare('INSERT INTO menu_items (parent_id,label,url,sort_order,is_active,open_new_tab,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)');
   $ins->execute([null,'Home','/',1,1,0,$now,$now]);
-  $ins->execute([null,'Shop','/shop.php',2,1,0,$now,$now]); $shopId = (int)$pdo->lastInsertId();
-  $ins->execute([$shopId,'Jackets','/category.php?slug=motorbike-jackets',1,1,0,$now,$now]);
-  $ins->execute([$shopId,'Gloves','/category.php?slug=motorbike-gloves',2,1,0,$now,$now]);
-  $ins->execute([$shopId,'Helmets','/category.php?slug=helmets',3,1,0,$now,$now]);
-  $ins->execute([$shopId,'Accessories','/category.php?slug=accessories',4,1,0,$now,$now]);
-  $ins->execute([null,'About','/page.php?slug=about',3,1,0,$now,$now]);
-  $ins->execute([null,'Contact','/contact.php',4,1,0,$now,$now]);
+  $ins->execute([null,'Shop','/shop/',2,1,0,$now,$now]); $shopId = (int)$pdo->lastInsertId();
+  $ins->execute([$shopId,'Jackets','/category/motorbike-jackets/',1,1,0,$now,$now]);
+  $ins->execute([$shopId,'Gloves','/category/motorbike-gloves/',2,1,0,$now,$now]);
+  $ins->execute([$shopId,'Helmets','/category/helmets/',3,1,0,$now,$now]);
+  $ins->execute([$shopId,'Accessories','/category/accessories/',4,1,0,$now,$now]);
+  $ins->execute([null,'About','/page/about/',3,1,0,$now,$now]);
+  $ins->execute([null,'Contact','/contact/',4,1,0,$now,$now]);
   echo "menu seeded\n";
 }
 echo "done\n";

@@ -18,7 +18,7 @@ require __DIR__ . '/includes/site_top.php';
   <div class="prose">
     <p>Try one of these pages:</p>
     <p><a class="btn-green" href="<?= e(base_url()) ?>/">Go to Home</a></p>
-    <p style="margin-top:14px;"><a href="<?= e(base_url()) ?>/shop.php">Shop</a> · <a href="<?= e(base_url()) ?>/contact.php">Contact</a> · <a href="<?= e(base_url()) ?>/page.php?slug=about">About</a></p>
+    <p style="margin-top:14px;"><a href="<?= e(base_url()) ?>/shop/">Shop</a> · <a href="<?= e(base_url()) ?>/contact/">Contact</a> · <a href="<?= e(base_url()) ?>/page/about/">About</a></p>
   </div>
 </div></section>
 <?php require __DIR__ . '/includes/site_bottom.php'; ?>

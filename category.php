@@ -37,7 +37,7 @@ require __DIR__ . '/includes/site_top.php';
       <?php endforeach; ?>
     </div>
   <?php else: ?>
-    <div class="prose"><p>No products in this category yet. <a href="contact.php">Contact us</a> for custom manufacturing.</p></div>
+    <div class="prose"><p>No products in this category yet. <a href="contact/">Contact us</a> for custom manufacturing.</p></div>
   <?php endif; ?>
 </div></section>
 <?php require __DIR__ . '/includes/site_bottom.php'; ?>

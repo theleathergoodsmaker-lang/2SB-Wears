@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Privacy Policy';
 $metaTitle = 'Privacy Policy – 2SB Wears';
 $metaDesc = 'Read the 2SB Wears privacy policy for website inquiries and quote requests.';
-$canonical = base_url().'/privacy-policy.php';
+$canonical = base_url().'/privacy-policy/';
 require __DIR__ . '/includes/site_top.php';
 ?>
 <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="<?= e(base_url()) ?>/">Home</a> / Privacy Policy</div><h1>Privacy Policy</h1></div></section>

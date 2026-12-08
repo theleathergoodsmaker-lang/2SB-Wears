@@ -2,28 +2,34 @@
 declare(strict_types=1);
 
 define('APP_NAME', '2SB Wears');
-define('APP_ENV', getenv('APP_ENV') ?: 'local');
+define('APP_ENV', getenv('APP_ENV') ?: 'production');
 
-// Local (XAMPP) defaults
-define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
-define('DB_NAME', getenv('DB_NAME') ?: '2sb_wears');
-define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASS', getenv('DB_PASS') ?: '');
-define('DB_PORT', getenv('DB_PORT') ?: '3306');
+$host = $_SERVER['HTTP_HOST'] ?? '';
+$isLocal = in_array($host, ['localhost', '127.0.0.1'], true) || strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false;
+if ($isLocal) {
+    define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+    define('DB_NAME', getenv('DB_NAME') ?: '2sb_wears');
+    define('DB_USER', getenv('DB_USER') ?: 'root');
+    define('DB_PASS', getenv('DB_PASS') ?: '');
+    define('DB_PORT', getenv('DB_PORT') ?: '3306');
+} else {
+    define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+    define('DB_NAME', getenv('DB_NAME') ?: 'sbwears_web');
+    define('DB_USER', getenv('DB_USER') ?: 'sbwears_web');
+    define('DB_PASS', getenv('DB_PASS') ?: '');
+    define('DB_PORT', getenv('DB_PORT') ?: '3306');
+}
 
-// Base URL (no trailing slash). Adjust for local/production.
-$defaultBase = 'http://127.0.0.1:8080';
+$defaultBase = $isLocal ? 'http://localhost/2sb-homepage' : 'https://www.2sbwears.com';
 if (!empty($_SERVER['HTTP_HOST'])) {
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-    $host = $_SERVER['HTTP_HOST'];
     $script = str_replace('\\','/', (string)($_SERVER['SCRIPT_NAME'] ?? ''));
-    // Detect project base path (works for /2sb-homepage/ and /admin/ subdir)
     $basePath = '';
     if (preg_match('#^(.*?)/admin(/|$)#', $script, $m)) $basePath = $m[1];
-    elseif (preg_match('#^(.*?)/(?:index\.php|category\.php|product\.php|blog\.php|blog-post\.php|page\.php|contact\.php|contact-submit\.php|sitemap\.php|robots\.php)$#', $script, $m)) $basePath = $m[1];
+    elseif (preg_match('#^(.*?)/(?:index\\.php|category\\.php|product\\.php|blog\\.php|blog-post\\.php|page\\.php|contact\\.php|contact-submit\\.php|sitemap\\.php|robots\\.php|shop\\.php|about\\.php|our-process\\.php|manufacturing\\.php|oem-private-label\\.php|bulk-orders\\.php|partnerships\\.php|request-a-quote\\.php|privacy-policy\\.php|terms-and-conditions\\.php|html-sitemap\\.php|404\\.php)$#', $script, $m)) $basePath = $m[1];
     else $basePath = rtrim(dirname($script), '/');
     if ($basePath === '/' || $basePath === '.') $basePath = '';
-    $defaultBase = $scheme . '://' . $host . $basePath;
+    $defaultBase = $scheme . '://' . $_SERVER['HTTP_HOST'] . $basePath;
 }
 define('BASE_URL', rtrim(getenv('BASE_URL') ?: $defaultBase, '/'));
 define('ADMIN_URL', BASE_URL . '/admin');

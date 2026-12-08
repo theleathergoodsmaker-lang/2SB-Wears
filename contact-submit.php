@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/includes/functions.php';
 
-if (!is_post()) { redirect(base_url().'/contact.php'); }
+if (!is_post()) { redirect(base_url().'/contact/'); }
 csrf_verify();
 
 $name = trim((string)($_POST['name'] ?? ''));
@@ -25,7 +25,7 @@ if ($message === '' && $subject === '') $errors[] = 'Message is required.';
 
 if ($errors) {
     flash('error', implode(' ', $errors));
-    redirect($redirect ?: (base_url().'/contact.php?error=1'));
+    redirect($redirect ?: (base_url().'/contact/?error=1'));
 }
 
 db_insert('INSERT INTO inquiries (type,name,email,phone,company,country,product_id,subject,message,quantity,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?, ?,?)',
@@ -39,4 +39,4 @@ if ($to && filter_var($to, FILTER_VALIDATE_EMAIL)) {
 }
 
 if ($redirect) redirect($redirect);
-redirect(base_url().'/contact.php?sent=1');
+redirect(base_url().'/contact/?sent=1');

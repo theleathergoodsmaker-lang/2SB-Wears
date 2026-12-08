@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'About Us';
 $metaTitle = 'About 2SB Wears – Motorcycle Gear Manufacturer';
 $metaDesc = 'Learn about 2SB Wears, a B2B motorcycle gear manufacturer supplying gloves, jackets, suits, pants, footwear and accessories for brands and distributors.';
-$canonical = base_url().'/about.php';
+$canonical = base_url().'/about/';
 $activeNav = 'about';
 $extraHead = '<script type="application/ld+json">'.json_encode(['@context'=>'https://schema.org','@type'=>'AboutPage','name'=>'About 2SB Wears','url'=>$canonical,'description'=>$metaDesc], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>';
 require __DIR__ . '/includes/site_top.php';
@@ -25,19 +25,19 @@ require __DIR__ . '/includes/site_top.php';
 
     <h2>Product Categories</h2>
     <ul>
-      <li><a href="category.php?slug=motorbike-gloves">Motorcycle Gloves</a></li>
-      <li><a href="category.php?slug=motorbike-jackets">Motorcycle Jackets</a></li>
-      <li><a href="category.php?slug=motorbike-shoes">Motorcycle Shoes / Footwear</a></li>
-      <li><a href="category.php?slug=motorbike-suits">Motorcycle Riding Suits</a></li>
-      <li><a href="category.php?slug=motorbike-pants">Motorcycle Pants</a></li>
-      <li><a href="category.php?slug=accessories">Motorcycle Accessories</a></li>
+      <li><a href="category/motorbike-gloves/">Motorcycle Gloves</a></li>
+      <li><a href="category/motorbike-jackets/">Motorcycle Jackets</a></li>
+      <li><a href="category/motorbike-shoes/">Motorcycle Shoes / Footwear</a></li>
+      <li><a href="category/motorbike-suits/">Motorcycle Riding Suits</a></li>
+      <li><a href="category/motorbike-pants/">Motorcycle Pants</a></li>
+      <li><a href="category/accessories/">Motorcycle Accessories</a></li>
     </ul>
 
     <h2>How We Work</h2>
-    <p>Our process is built around sampling, approval and consistent production. Learn more on our <a href="our-process.php">Our Process</a> page or see our <a href="manufacturing.php">Manufacturing</a> capabilities.</p>
+    <p>Our process is built around sampling, approval and consistent production. Learn more on our <a href="our-process/">Our Process</a> page or see our <a href="manufacturing/">Manufacturing</a> capabilities.</p>
 
     <h2>Work With 2SB Wears</h2>
-    <p>If you are looking for a motorcycle gear manufacturing partner for bulk orders or private label production, <a href="request-a-quote.php">request a quote</a> and share your product requirements.</p>
+    <p>If you are looking for a motorcycle gear manufacturing partner for bulk orders or private label production, <a href="request-a-quote/">request a quote</a> and share your product requirements.</p>
   </article>
 </div></section>
 <?php require __DIR__ . '/includes/site_bottom.php'; ?>

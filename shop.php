@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Shop';
 $metaTitle = seo_title((string)db_scalar("SELECT seo_title FROM pages WHERE slug='shop' LIMIT 1"), 'Shop Motorcycle Gear – '.site_name());
 $metaDesc = meta_desc((string)db_scalar("SELECT meta_description FROM pages WHERE slug='shop' LIMIT 1"), 'Browse B2B motorcycle gear categories from '.site_name().'. OEM/private label and bulk manufacturing.');
-$canonical = base_url().'/shop.php';
+$canonical = base_url().'/shop/';
 $activeNav = 'shop';
 function img_src(string $path): string { if($path==='') return ''; if(preg_match('#^https?://#i',$path)) return $path; if(strpos($path,'images/')===0) return base_url().'/'.ltrim($path,'/'); return uploads_url($path); }
 $categories = db_all("SELECT * FROM categories WHERE status='active' ORDER BY sort_order ASC, name ASC");
@@ -44,6 +44,6 @@ require __DIR__ . '/includes/site_top.php';
     </a>
     <?php endforeach; ?>
   </div>
-  <?php else: ?><div class="prose"><p>No published products yet. <a href="contact.php">Contact us</a> for product catalog and custom manufacturing.</p></div><?php endif; ?>
+  <?php else: ?><div class="prose"><p>No published products yet. <a href="contact/">Contact us</a> for product catalog and custom manufacturing.</p></div><?php endif; ?>
 </div></section>
 <?php require __DIR__ . '/includes/site_bottom.php'; ?>

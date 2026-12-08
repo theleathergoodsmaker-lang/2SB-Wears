@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'OEM / Private Label';
 $metaTitle = 'OEM & Private Label Motorcycle Gear – 2SB Wears';
 $metaDesc = 'OEM and private label motorcycle gear manufacturing by 2SB Wears. Custom branding, sampling and bulk production for brands and distributors.';
-$canonical = base_url().'/oem-private-label.php';
+$canonical = base_url().'/oem-private-label/';
 require __DIR__ . '/includes/site_top.php';
 ?>
 <section class="page-hero"><div class="container">
@@ -25,10 +25,10 @@ require __DIR__ . '/includes/site_top.php';
     </ul>
 
     <h2>Product Categories</h2>
-    <p>We support private label programs across <a href="category.php?slug=motorbike-gloves">gloves</a>, <a href="category.php?slug=motorbike-jackets">jackets</a>, <a href="category.php?slug=motorbike-suits">riding suits</a>, <a href="category.php?slug=motorbike-pants">pants</a>, <a href="category.php?slug=motorbike-shoes">footwear</a> and <a href="category.php?slug=accessories">accessories</a>.</p>
+    <p>We support private label programs across <a href="category/motorbike-gloves/">gloves</a>, <a href="category/motorbike-jackets/">jackets</a>, <a href="category/motorbike-suits/">riding suits</a>, <a href="category/motorbike-pants/">pants</a>, <a href="category/motorbike-shoes/">footwear</a> and <a href="category/accessories/">accessories</a>.</p>
 
     <h2>How to Start</h2>
-    <p>Send your product requirements, branding details and quantity. We’ll guide you through sampling and production. Use our <a href="request-a-quote.php">quote form</a> or <a href="contact.php">contact page</a>.</p>
+    <p>Send your product requirements, branding details and quantity. We’ll guide you through sampling and production. Use our <a href="request-a-quote/">quote form</a> or <a href="contact/">contact page</a>.</p>
   </article>
 </div></section>
 <?php require __DIR__ . '/includes/site_bottom.php'; ?>

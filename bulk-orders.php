@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Bulk Orders';
 $metaTitle = 'Bulk Motorcycle Gear Orders – 2SB Wears';
 $metaDesc = 'Place bulk motorcycle gear orders with 2SB Wears. B2B manufacturing for gloves, jackets, suits, pants, footwear and accessories.';
-$canonical = base_url().'/bulk-orders.php';
+$canonical = base_url().'/bulk-orders/';
 require __DIR__ . '/includes/site_top.php';
 ?>
 <section class="page-hero"><div class="container">
@@ -27,8 +27,8 @@ require __DIR__ . '/includes/site_top.php';
     </ul>
 
     <h2>Related Services</h2>
-    <p>See <a href="oem-private-label.php">OEM/Private Label</a>, <a href="manufacturing.php">Manufacturing</a>, and <a href="partnerships.php">Partnerships</a>.</p>
-    <p><a class="btn-green" href="request-a-quote.php">Request a Quote</a></p>
+    <p>See <a href="oem-private-label/">OEM/Private Label</a>, <a href="manufacturing/">Manufacturing</a>, and <a href="partnerships/">Partnerships</a>.</p>
+    <p><a class="btn-green" href="request-a-quote/">Request a Quote</a></p>
   </article>
 </div></section>
 <?php require __DIR__ . '/includes/site_bottom.php'; ?>

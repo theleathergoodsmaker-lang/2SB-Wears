@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Terms & Conditions';
 $metaTitle = 'Terms & Conditions – 2SB Wears';
 $metaDesc = 'Terms and conditions for using the 2SB Wears website and requesting manufacturing quotes.';
-$canonical = base_url().'/terms-and-conditions.php';
+$canonical = base_url().'/terms-and-conditions/';
 require __DIR__ . '/includes/site_top.php';
 ?>
 <section class="page-hero"><div class="container"><div class="breadcrumb"><a href="<?= e(base_url()) ?>/">Home</a> / Terms &amp; Conditions</div><h1>Terms &amp; Conditions</h1></div></section>

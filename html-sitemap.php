@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'HTML Sitemap';
 $metaTitle = 'HTML Sitemap – 2SB Wears';
 $metaDesc = 'Browse all public pages, categories and blog posts on 2SB Wears.';
-$canonical = base_url().'/html-sitemap.php';
+$canonical = base_url().'/html-sitemap/';
 $cats = db_all("SELECT name,slug FROM categories WHERE status='active' ORDER BY sort_order ASC, name ASC");
 $pages = db_all("SELECT name,slug FROM pages WHERE index_status='index' ORDER BY name ASC");
 $posts = db_all("SELECT title,slug FROM blogs WHERE status='published' ORDER BY id DESC");
@@ -15,18 +15,18 @@ require __DIR__ . '/includes/site_top.php';
 <h2>Main Pages</h2>
 <ul>
   <li><a href="<?= e(base_url()) ?>/">Home</a></li>
-  <li><a href="shop.php">Shop</a></li>
-  <li><a href="about.php">About Us</a></li>
-  <li><a href="our-process.php">Our Process</a></li>
-  <li><a href="manufacturing.php">Manufacturing</a></li>
-  <li><a href="oem-private-label.php">OEM / Private Label</a></li>
-  <li><a href="bulk-orders.php">Bulk Orders</a></li>
-  <li><a href="partnerships.php">Partnerships</a></li>
-  <li><a href="request-a-quote.php">Request a Quote</a></li>
-  <li><a href="contact.php">Contact</a></li>
-  <li><a href="blog.php">Blog</a></li>
-  <li><a href="privacy-policy.php">Privacy Policy</a></li>
-  <li><a href="terms-and-conditions.php">Terms &amp; Conditions</a></li>
+  <li><a href="shop/">Shop</a></li>
+  <li><a href="about/">About Us</a></li>
+  <li><a href="our-process/">Our Process</a></li>
+  <li><a href="manufacturing/">Manufacturing</a></li>
+  <li><a href="oem-private-label/">OEM / Private Label</a></li>
+  <li><a href="bulk-orders/">Bulk Orders</a></li>
+  <li><a href="partnerships/">Partnerships</a></li>
+  <li><a href="request-a-quote/">Request a Quote</a></li>
+  <li><a href="contact/">Contact</a></li>
+  <li><a href="blog/">Blog</a></li>
+  <li><a href="privacy-policy/">Privacy Policy</a></li>
+  <li><a href="terms-and-conditions/">Terms &amp; Conditions</a></li>
 </ul>
 <h2>Product Categories</h2>
 <ul><?php foreach($cats as $c): ?><li><a href="category.php?slug=<?= e($c['slug']) ?>"><?= e($c['name']) ?></a></li><?php endforeach; ?></ul>

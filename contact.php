@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Contact Us';
 $metaTitle = seo_title((string)db_scalar("SELECT seo_title FROM pages WHERE slug='contact' LIMIT 1"), 'Contact 2SB Wears – Request a Quote');
 $metaDesc = meta_desc((string)db_scalar("SELECT meta_description FROM pages WHERE slug='contact' LIMIT 1"), 'Contact 2SB Wears for bulk motorcycle gear manufacturing, OEM/private label and B2B quotes.');
-$canonical = base_url().'/contact.php';
+$canonical = base_url().'/contact/';
 $activeNav = 'contact';
 $sent = isset($_GET['sent']);
 $error = isset($_GET['error']);
@@ -25,7 +25,7 @@ require __DIR__ . '/includes/site_top.php';
       <form method="post" action="contact-submit.php">
         <?= csrf_field() ?>
         <input type="hidden" name="type" value="quote">
-        <input type="hidden" name="redirect" value="<?= e(base_url().'/contact.php?sent=1') ?>">
+        <input type="hidden" name="redirect" value="<?= e(base_url().'/contact/?sent=1') ?>">
         <div class="form-grid">
           <div class="field"><label>Name *</label><input type="text" name="name" required></div>
           <div class="field"><label>Email *</label><input type="email" name="email" required></div>

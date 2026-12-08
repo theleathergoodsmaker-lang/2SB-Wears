@@ -16,14 +16,14 @@ try {
     $pages = db_all("SELECT slug, updated_at FROM pages WHERE index_status='index' ORDER BY id DESC");
     foreach ($pages as $pg) {
         if ($pg['slug'] === 'home') continue;
-        $loc = ($pg['slug'] === 'contact') ? $base.'/contact.php' : $base.'/page.php?slug='.rawurlencode($pg['slug']);
+        $loc = ($pg['slug'] === 'contact') ? $base.'/contact/' : $base.'/page.php?slug='.rawurlencode($pg['slug']);
         $urls[] = ['loc'=>$loc, 'lastmod'=>substr((string)$pg['updated_at'],0,10), 'changefreq'=>'monthly', 'priority'=>'0.6'];
     }
     $blogIndex = db_one("SELECT 1 FROM blogs WHERE status='published' LIMIT 1");
-    if ($blogIndex) $urls[] = ['loc'=>$base.'/blog.php', 'changefreq'=>'weekly', 'priority'=>'0.6'];
+    if ($blogIndex) $urls[] = ['loc'=>$base.'/blog/', 'changefreq'=>'weekly', 'priority'=>'0.6'];
     // key public pages
-    foreach (['/shop.php','/about.php','/our-process.php','/manufacturing.php','/oem-private-label.php','/bulk-orders.php','/partnerships.php','/request-a-quote.php','/contact.php','/privacy-policy.php','/terms-and-conditions.php','/html-sitemap.php'] as $p) {
-      $urls[] = ['loc'=>$base.$p, 'changefreq'=>'monthly', 'priority'=>($p==='/shop.php'? '0.9':'0.7')];
+    foreach (['/shop/','/about/','/our-process/','/manufacturing/','/oem-private-label/','/bulk-orders/','/partnerships/','/request-a-quote/','/contact/','/privacy-policy/','/terms-and-conditions/','/html-sitemap/'] as $p) {
+      $urls[] = ['loc'=>$base.$p, 'changefreq'=>'monthly', 'priority'=>($p==='/shop/'? '0.9':'0.7')];
     }
 } catch (Throwable $e) { /* fallback home only */ }
 

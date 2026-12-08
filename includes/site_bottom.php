@@ -29,13 +29,13 @@ $siteUrl = $siteUrl ?? base_url();
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="<?= e($siteUrl) ?>/about.php">About Us</a></li>
-          <li><a href="<?= e($siteUrl) ?>/our-process.php">Our Process</a></li>
-          <li><a href="<?= e($siteUrl) ?>/manufacturing.php">Manufacturing</a></li>
-          <li><a href="<?= e($siteUrl) ?>/oem-private-label.php">OEM / Private Label</a></li>
-          <li><a href="<?= e($siteUrl) ?>/bulk-orders.php">Bulk Orders</a></li>
-          <li><a href="<?= e($siteUrl) ?>/partnerships.php">Partnerships</a></li>
-          <li><a href="<?= e($siteUrl) ?>/blog.php">Blog</a></li>
+          <li><a href="<?= e($siteUrl) ?>/about/">About Us</a></li>
+          <li><a href="<?= e($siteUrl) ?>/our-process/">Our Process</a></li>
+          <li><a href="<?= e($siteUrl) ?>/manufacturing/">Manufacturing</a></li>
+          <li><a href="<?= e($siteUrl) ?>/oem-private-label/">OEM / Private Label</a></li>
+          <li><a href="<?= e($siteUrl) ?>/bulk-orders/">Bulk Orders</a></li>
+          <li><a href="<?= e($siteUrl) ?>/partnerships/">Partnerships</a></li>
+          <li><a href="<?= e($siteUrl) ?>/blog/">Blog</a></li>
         </ul>
       </div>
 
@@ -45,16 +45,16 @@ $siteUrl = $siteUrl ?? base_url();
           <li><a href="mailto:<?= e((string)setting('contact_email','info@2sbwears.com')) ?>"><?= e((string)setting('contact_email','info@2sbwears.com')) ?></a></li>
           <li><a href="tel:<?= e(preg_replace('/[^+\d]/','',(string)setting('contact_phone',''))) ?>"><?= e((string)setting('contact_phone','')) ?></a></li>
           <li><span><?= e((string)setting('contact_address','Sialkot, Pakistan')) ?></span></li>
-          <li><a href="<?= e($siteUrl) ?>/request-a-quote.php">Request a Quote</a></li>
+          <li><a href="<?= e($siteUrl) ?>/request-a-quote/">Request a Quote</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
       <p>© <?= date('Y') ?> <?= e($siteName) ?>. All rights reserved.</p>
       <div class="footer-bottom-links">
-        <a href="<?= e($siteUrl) ?>/privacy-policy.php">Privacy Policy</a>
-        <a href="<?= e($siteUrl) ?>/terms-and-conditions.php">Terms &amp; Conditions</a>
-        <a href="<?= e($siteUrl) ?>/html-sitemap.php">HTML Sitemap</a>
+        <a href="<?= e($siteUrl) ?>/privacy-policy/">Privacy Policy</a>
+        <a href="<?= e($siteUrl) ?>/terms-and-conditions/">Terms &amp; Conditions</a>
+        <a href="<?= e($siteUrl) ?>/html-sitemap/">HTML Sitemap</a>
       </div>
     </div>
   </footer>

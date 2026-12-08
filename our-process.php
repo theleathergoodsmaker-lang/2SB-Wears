@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Our Process';
 $metaTitle = 'Our Process – Motorcycle Gear Manufacturing | 2SB Wears';
 $metaDesc = 'See the 2SB Wears manufacturing process: inquiry, design, sampling, bulk production and quality control for motorcycle gear brands and distributors.';
-$canonical = base_url().'/our-process.php';
+$canonical = base_url().'/our-process/';
 $activeNav = 'process';
 $extraHead = '<script type="application/ld+json">'.json_encode(['@context'=>'https://schema.org','@type'=>'WebPage','name'=>'Our Process','url'=>$canonical,'description'=>$metaDesc], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>';
 require __DIR__ . '/includes/site_top.php';
@@ -35,7 +35,7 @@ require __DIR__ . '/includes/site_top.php';
     <h2>Who This Process Is For</h2>
     <p>Our process is designed for motorcycle gear brands, importers, wholesalers, distributors and retailers looking for a reliable manufacturing partner.</p>
 
-    <p><a class="btn-green" href="request-a-quote.php">Request a Quote</a></p>
+    <p><a class="btn-green" href="request-a-quote/">Request a Quote</a></p>
   </article>
 </div></section>
 <?php require __DIR__ . '/includes/site_bottom.php'; ?>

@@ -84,7 +84,7 @@ try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' 
         <a href="<?= e($siteUrl) ?>/" class="<?= ($activeNav ?? '')==='home'?'active':'' ?>">Home</a>
 
         <div class="nav-item">
-          <a href="<?= e($siteUrl) ?>/shop.php">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
+          <a href="<?= e($siteUrl) ?>/shop/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
             <?php foreach ($catsNav as $c): ?>
               <a href="<?= e($siteUrl) ?>/category.php?slug=<?= e($c['slug']) ?>"><?= e($c['name']) ?></a>
@@ -92,21 +92,21 @@ try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' 
           </div>
         </div>
 
-        <a href="<?= e($siteUrl) ?>/our-process.php" class="<?= ($activeNav ?? '')==='process'?'active':'' ?>">Our Process</a>
+        <a href="<?= e($siteUrl) ?>/our-process/" class="<?= ($activeNav ?? '')==='process'?'active':'' ?>">Our Process</a>
 
         <div class="nav-item">
-          <a href="<?= e($siteUrl) ?>/blog.php">Resources <svg class="caret"><use href="#i-caret"/></svg></a>
+          <a href="<?= e($siteUrl) ?>/blog/">Resources <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
-            <a href="<?= e($siteUrl) ?>/blog.php">Blogs</a>
-            <a href="<?= e($siteUrl) ?>/privacy-policy.php">Privacy Policy</a>
-            <a href="<?= e($siteUrl) ?>/terms-and-conditions.php">Terms &amp; Conditions</a>
+            <a href="<?= e($siteUrl) ?>/blog/">Blogs</a>
+            <a href="<?= e($siteUrl) ?>/privacy-policy/">Privacy Policy</a>
+            <a href="<?= e($siteUrl) ?>/terms-and-conditions/">Terms &amp; Conditions</a>
           </div>
         </div>
 
-        <a href="<?= e($siteUrl) ?>/about.php" class="<?= ($activeNav ?? '')==='about'?'active':'' ?>">About</a>
-        <a href="<?= e($siteUrl) ?>/contact.php" class="<?= ($activeNav ?? '')==='contact'?'active':'' ?>">Contact</a>
+        <a href="<?= e($siteUrl) ?>/about/" class="<?= ($activeNav ?? '')==='about'?'active':'' ?>">About</a>
+        <a href="<?= e($siteUrl) ?>/contact/" class="<?= ($activeNav ?? '')==='contact'?'active':'' ?>">Contact</a>
 
-        <form class="nav-search" role="search" action="<?= e($siteUrl) ?>/shop.php" method="get">
+        <form class="nav-search" role="search" action="<?= e($siteUrl) ?>/shop/" method="get">
           <svg aria-hidden="true"><use href="#i-search"/></svg>
           <input type="search" name="q" placeholder="Search products" aria-label="Search products" autocomplete="off" />
         </form>

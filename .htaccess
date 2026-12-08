@@ -5,14 +5,27 @@ deny from all
 
 Options -Indexes
 DirectoryIndex index.php index.html
-ErrorDocument 404 /2sb-homepage/404.php
+ErrorDocument 404 /404.php
 RewriteEngine On
 
 # Route SEO endpoints
 RewriteRule ^robots\.txt$ robots.php [L]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
-# Basic clean URLs (optional)
+# Clean URLs
+RewriteRule ^shop/?$ shop.php [L,QSA]
+RewriteRule ^about/?$ about.php [L,QSA]
+RewriteRule ^our-process/?$ our-process.php [L,QSA]
+RewriteRule ^manufacturing/?$ manufacturing.php [L,QSA]
+RewriteRule ^oem-private-label/?$ oem-private-label.php [L,QSA]
+RewriteRule ^bulk-orders/?$ bulk-orders.php [L,QSA]
+RewriteRule ^partnerships/?$ partnerships.php [L,QSA]
+RewriteRule ^request-a-quote/?$ request-a-quote.php [L,QSA]
+RewriteRule ^contact/?$ contact.php [L,QSA]
+RewriteRule ^privacy-policy/?$ privacy-policy.php [L,QSA]
+RewriteRule ^terms-and-conditions/?$ terms-and-conditions.php [L,QSA]
+RewriteRule ^html-sitemap/?$ html-sitemap.php [L,QSA]
+RewriteRule ^blog/?$ blog.php [L,QSA]
 RewriteRule ^category/([a-z0-9-]+)/?$ category.php?slug=$1 [L,QSA]
 RewriteRule ^product/([a-z0-9-]+)/?$ product.php?slug=$1 [L,QSA]
 RewriteRule ^blog/([a-z0-9-]+)/?$ blog-post.php?slug=$1 [L,QSA]

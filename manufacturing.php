@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Manufacturing';
 $metaTitle = 'Motorcycle Gear Manufacturing – 2SB Wears';
 $metaDesc = '2SB Wears manufactures motorcycle gloves, jackets, suits, pants, footwear and accessories for B2B brands with OEM/private label support.';
-$canonical = base_url().'/manufacturing.php';
+$canonical = base_url().'/manufacturing/';
 $activeNav = 'manufacturing';
 require __DIR__ . '/includes/site_top.php';
 ?>
@@ -18,12 +18,12 @@ require __DIR__ . '/includes/site_top.php';
   <article class="prose">
     <h2>What We Manufacture</h2>
     <ul>
-      <li><a href="category.php?slug=motorbike-gloves">Motorcycle Gloves</a></li>
-      <li><a href="category.php?slug=motorbike-jackets">Motorcycle Jackets</a></li>
-      <li><a href="category.php?slug=motorbike-suits">Motorcycle Riding Suits</a></li>
-      <li><a href="category.php?slug=motorbike-pants">Motorcycle Pants</a></li>
-      <li><a href="category.php?slug=motorbike-shoes">Motorcycle Shoes / Footwear</a></li>
-      <li><a href="category.php?slug=accessories">Motorcycle Accessories</a></li>
+      <li><a href="category/motorbike-gloves/">Motorcycle Gloves</a></li>
+      <li><a href="category/motorbike-jackets/">Motorcycle Jackets</a></li>
+      <li><a href="category/motorbike-suits/">Motorcycle Riding Suits</a></li>
+      <li><a href="category/motorbike-pants/">Motorcycle Pants</a></li>
+      <li><a href="category/motorbike-shoes/">Motorcycle Shoes / Footwear</a></li>
+      <li><a href="category/accessories/">Motorcycle Accessories</a></li>
     </ul>
 
     <h2>Manufacturing Capabilities</h2>
@@ -40,7 +40,7 @@ require __DIR__ . '/includes/site_top.php';
     <p>Every order is handled with attention to materials, construction and finishing. We work to keep production consistent with the approved sample and customer requirements.</p>
 
     <h2>Start a Manufacturing Project</h2>
-    <p>See our <a href="our-process.php">process</a>, explore <a href="oem-private-label.php">OEM/private label</a> options, or <a href="request-a-quote.php">request a quote</a>.</p>
+    <p>See our <a href="our-process/">process</a>, explore <a href="oem-private-label/">OEM/private label</a> options, or <a href="request-a-quote/">request a quote</a>.</p>
   </article>
 </div></section>
 <?php require __DIR__ . '/includes/site_bottom.php'; ?>

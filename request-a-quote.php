@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Request a Quote';
 $metaTitle = 'Request a Quote – 2SB Wears';
 $metaDesc = 'Request a B2B quote from 2SB Wears for motorcycle gloves, jackets, suits, pants, footwear and accessories. OEM/private label and bulk orders.';
-$canonical = base_url().'/request-a-quote.php';
+$canonical = base_url().'/request-a-quote/';
 $activeNav = 'contact';
 $sent = isset($_GET['sent']);
 require __DIR__ . '/includes/site_top.php';
@@ -21,7 +21,7 @@ require __DIR__ . '/includes/site_top.php';
     <form method="post" action="contact-submit.php">
       <?= csrf_field() ?>
       <input type="hidden" name="type" value="quote">
-      <input type="hidden" name="redirect" value="<?= e(base_url().'/request-a-quote.php?sent=1') ?>">
+      <input type="hidden" name="redirect" value="<?= e(base_url().'/request-a-quote/?sent=1') ?>">
       <div class="form-grid">
         <div class="field"><label>Name *</label><input type="text" name="name" required></div>
         <div class="field"><label>Email *</label><input type="email" name="email" required></div>

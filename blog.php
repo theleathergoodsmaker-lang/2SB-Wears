@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'Blog';
 $metaTitle = 'Blog – '.site_name();
 $metaDesc = 'Insights on motorcycle leather gear manufacturing, OEM/private label and B2B production from '.site_name().'.';
-$canonical = base_url().'/blog.php';
+$canonical = base_url().'/blog/';
 $activeNav = 'blog';
 function img_src(string $path): string { if($path==='') return ''; if(preg_match('#^https?://#i',$path)) return $path; if(strpos($path,'images/')===0) return base_url().'/'.ltrim($path,'/'); return uploads_url($path); }
 $posts = db_all("SELECT id,title,slug,excerpt,featured_image,featured_alt,author_name,publish_at,created_at,category_name FROM blogs WHERE status='published' ORDER BY COALESCE(publish_at, created_at) DESC, id DESC");

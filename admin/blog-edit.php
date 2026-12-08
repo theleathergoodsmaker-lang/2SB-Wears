@@ -143,7 +143,7 @@ $seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($
   <div class="form-actions">
     <button class="btn btn-primary" type="submit">Save Blog Post</button>
     <a class="btn btn-outline" href="blogs.php">Cancel</a>
-    <?php if($id): ?><a class="btn btn-outline" href="<?= e(base_url()) ?>/blog.php?slug=<?= e((string)$row['slug']) ?>" target="_blank">View on site</a><?php endif; ?>
+    <?php if($id): ?><a class="btn btn-outline" href="<?= e(base_url()) ?>/blog/?slug=<?= e((string)$row['slug']) ?>" target="_blank">View on site</a><?php endif; ?>
   </div>
 </form>
 </div></div>
