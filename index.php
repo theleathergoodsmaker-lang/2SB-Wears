@@ -59,13 +59,11 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
         <a href="<?= e($siteUrl) ?>/" class="active">Home</a>
 
         <div class="nav-item">
-          <a href="shop/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
+          <a href="<?= e($siteUrl) ?>/shop/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
-            <a href="shop/">Gloves</a>
-            <a href="shop/">Jackets</a>
-            <a href="shop/">Shoes</a>
-            <a href="shop/">Suits</a>
-            <a href="shop/">Accessories</a>
+            <?php foreach ($categories as $c): ?>
+              <a href="<?= e($siteUrl) ?>/category/<?= e((string)$c['slug']) ?>/"><?= e((string)$c['name']) ?></a>
+            <?php endforeach; ?>
           </div>
         </div>
 
