@@ -45,7 +45,7 @@ $rows = db_all("SELECT i.*, p.name AS product_name FROM inquiries i LEFT JOIN pr
         <td><?= e(strtoupper($r['type'])) ?></td>
         <td><?= e($r['product_name'] ?: '—') ?></td>
         <td><?= status_badge($r['status']) ?></td>
-        <td><a class="btn btn-outline btn-sm" href="inquiry-view/?id=<?= (int)$r['id'] ?>">View</a></td>
+        <td><a class="btn btn-outline btn-sm" href="<?= e(ADMIN_URL) ?>/inquiry-view/?id=<?= (int)$r['id'] ?>">View</a></td>
       </tr>
       <?php endforeach; ?>
     </tbody>

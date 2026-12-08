@@ -20,7 +20,7 @@ $pageTitle = 'Inquiry #'.$id;
 $pageSub = 'View and manage this B2B inquiry.';
 require_once __DIR__ . '/_layout_top.php';
 ?>
-<div class="panel"><div class="panel-head"><div><h2>Inquiry Details</h2><p>Received <?= e(date('M j, Y H:i', strtotime($row['created_at']))) ?></p></div><a class="btn btn-outline" href="inquiries/">Back</a></div>
+<div class="panel"><div class="panel-head"><div><h2>Inquiry Details</h2><p>Received <?= e(date('M j, Y H:i', strtotime($row['created_at']))) ?></p></div><a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/inquiries/">Back</a></div>
 <div class="panel-body">
   <div class="form-grid">
     <div class="field"><label>Name</label><div><?= e($row['name']) ?></div></div>

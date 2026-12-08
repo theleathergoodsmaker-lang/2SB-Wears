@@ -54,7 +54,7 @@ $rows = db_all('SELECT * FROM redirects ORDER BY id DESC');
             <td><?= e($r['from_url']) ?></td><td class="muted"><?= e($r['to_url']) ?></td><td><?= e($r['type']) ?></td>
             <td><?= $r['is_active'] ? status_badge('active') : status_badge('inactive') ?></td>
             <td><div class="actions">
-              <a class="btn btn-outline btn-sm" href="redirects/?edit=<?= (int)$r['id'] ?>">Edit</a>
+              <a class="btn btn-outline btn-sm" href="<?= e(ADMIN_URL) ?>/redirects/?edit=<?= (int)$r['id'] ?>">Edit</a>
               <form method="post" style="display:inline" onsubmit="return confirm('Delete redirect?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn btn-danger btn-sm">Delete</button></form>
             </div></td>
           </tr>
@@ -72,7 +72,7 @@ $rows = db_all('SELECT * FROM redirects ORDER BY id DESC');
           <div class="field" style="margin-bottom:12px;"><label>To URL (path or full URL)</label><input type="text" name="to_url" required value="<?= e((string)($edit['to_url'] ?? '')) ?>" placeholder="/new-page"></div>
           <div class="field" style="margin-bottom:12px;"><label>Type</label><select name="type"><option value="301" <?= (($edit['type'] ?? '301')==='301')?'selected':'' ?>>301 Permanent</option><option value="302" <?= (($edit['type'] ?? '')==='302')?'selected':'' ?>>302 Temporary</option></select></div>
           <div class="field" style="margin-bottom:12px;"><label class="checkline"><input type="checkbox" name="is_active" value="1" <?= (($edit['is_active'] ?? 1)==1)?'checked':'' ?>> Active</label></div>
-          <div class="form-actions"><button class="btn btn-primary" type="submit">Save Redirect</button><?php if($edit): ?><a class="btn btn-outline" href="redirects/">Cancel</a><?php endif; ?></div>
+          <div class="form-actions"><button class="btn btn-primary" type="submit">Save Redirect</button><?php if($edit): ?><a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/redirects/">Cancel</a><?php endif; ?></div>
         </form>
       </div>
     </div>

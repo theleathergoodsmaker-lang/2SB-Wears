@@ -34,14 +34,14 @@ $rows = db_all("SELECT p.*, c.name AS category_name,
 <div class="panel">
   <div class="panel-head">
     <div><h2>All Products</h2><p><?= count($rows) ?> products</p></div>
-    <a class="btn btn-primary" href="product-edit/">+ Add Product</a>
+    <a class="btn btn-primary" href="<?= e(ADMIN_URL) ?>/product-edit/">+ Add Product</a>
   </div>
   <div class="panel-body" style="padding-bottom:0;">
     <form class="filters" method="get">
       <input type="text" name="q" placeholder="Search products..." value="<?= e($q) ?>">
       <select name="status"><option value="">All statuses</option><?php foreach(['published','draft','scheduled'] as $s): ?><option value="<?= $s ?>" <?= $status===$s?'selected':'' ?>><?= ucfirst($s) ?></option><?php endforeach; ?></select>
       <button class="btn btn-outline" type="submit">Filter</button>
-      <?php if ($q!==''||$status!==''): ?><a class="btn btn-outline" href="products/">Clear</a><?php endif; ?>
+      <?php if ($q!==''||$status!==''): ?><a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/products/">Clear</a><?php endif; ?>
     </form>
   </div>
   <div class="table-wrap"><table>
@@ -58,7 +58,7 @@ $rows = db_all("SELECT p.*, c.name AS category_name,
         <td><?= $seoOk ? status_badge('active') : status_badge('draft') ?></td>
         <td class="muted"><?= e(date('M j, Y', strtotime($r['updated_at']))) ?></td>
         <td><div class="actions">
-          <a class="btn btn-outline btn-sm" href="product-edit/?id=<?= (int)$r['id'] ?>">Edit</a>
+          <a class="btn btn-outline btn-sm" href="<?= e(ADMIN_URL) ?>/product-edit/?id=<?= (int)$r['id'] ?>">Edit</a>
           <form method="post" style="display:inline" onsubmit="return confirm('Delete this product?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn btn-danger btn-sm" type="submit">Delete</button></form>
         </div></td>
       </tr>

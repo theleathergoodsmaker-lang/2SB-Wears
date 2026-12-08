@@ -88,7 +88,7 @@ $seoChecks = [
 $seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($seoChecks))*100);
 ?>
 <div class="split"><div>
-<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Write and optimize blog content.</p></div><a class="btn btn-outline" href="blogs/">Back</a></div>
+<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Write and optimize blog content.</p></div><a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/blogs/">Back</a></div>
 <div class="panel-body">
 <?php foreach($errors as $err): ?><div class="alert alert-error"><?= e($err) ?></div><?php endforeach; ?>
 <form method="post" enctype="multipart/form-data" id="blogForm">
@@ -142,8 +142,8 @@ $seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($
 
   <div class="form-actions">
     <button class="btn btn-primary" type="submit">Save Blog Post</button>
-    <a class="btn btn-outline" href="blogs/">Cancel</a>
-    <?php if($id): ?><a class="btn btn-outline" href="<?= e(base_url()) ?>/blog/?slug=<?= e((string)$row['slug']) ?>" target="_blank">View on site</a><?php endif; ?>
+    <a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/blogs/">Cancel</a>
+    <?php if($id): ?><a class="btn btn-outline" href="<?= e(base_url()) ?>/blog/<?= e((string)$row['slug']) ?>/" target="_blank">View on site</a><?php endif; ?>
   </div>
 </form>
 </div></div>

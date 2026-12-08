@@ -29,13 +29,13 @@ $rows = db_all("SELECT c.*, p.name AS parent_name,
 <div class="panel">
   <div class="panel-head">
     <div><h2>All Categories</h2><p><?= count($rows) ?> categories</p></div>
-    <a class="btn btn-primary" href="category-edit/">+ Add Category</a>
+    <a class="btn btn-primary" href="<?= e(ADMIN_URL) ?>/category-edit/">+ Add Category</a>
   </div>
   <div class="panel-body" style="padding-bottom:0;">
     <form class="filters" method="get">
       <input type="text" name="q" placeholder="Search categories..." value="<?= e($q) ?>">
       <button class="btn btn-outline" type="submit">Search</button>
-      <?php if ($q!==''): ?><a class="btn btn-outline" href="categories/">Clear</a><?php endif; ?>
+      <?php if ($q!==''): ?><a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/categories/">Clear</a><?php endif; ?>
     </form>
   </div>
   <div class="table-wrap">
@@ -54,7 +54,7 @@ $rows = db_all("SELECT c.*, p.name AS parent_name,
           <td><?= status_badge($r['status']) ?></td>
           <td>
             <div class="actions">
-              <a class="btn btn-outline btn-sm" href="category-edit/?id=<?= (int)$r['id'] ?>">Edit</a>
+              <a class="btn btn-outline btn-sm" href="<?= e(ADMIN_URL) ?>/category-edit/?id=<?= (int)$r['id'] ?>">Edit</a>
               <form method="post" onsubmit="return confirm('Delete this category?');" style="display:inline">
                 <?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
                 <button class="btn btn-danger btn-sm" type="submit">Delete</button>

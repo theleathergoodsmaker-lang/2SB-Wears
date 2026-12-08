@@ -58,7 +58,7 @@ $rows = db_all('SELECT id,name,email,role,status,last_login,created_at FROM user
             <td><strong><?= e($r['name']) ?></strong></td><td><?= e($r['email']) ?></td><td><?= e($r['role']) ?></td><td><?= status_badge($r['status']) ?></td>
             <td class="muted"><?= $r['last_login'] ? e(date('M j, Y H:i', strtotime($r['last_login']))) : '—' ?></td>
             <td><div class="actions">
-              <a class="btn btn-outline btn-sm" href="users/?edit=<?= (int)$r['id'] ?>">Edit</a>
+              <a class="btn btn-outline btn-sm" href="<?= e(ADMIN_URL) ?>/users/?edit=<?= (int)$r['id'] ?>">Edit</a>
               <?php if ((int)$r['id'] !== (int)$adminUser['id']): ?>
               <form method="post" style="display:inline" onsubmit="return confirm('Delete user?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn btn-danger btn-sm">Delete</button></form>
               <?php endif; ?>
@@ -79,7 +79,7 @@ $rows = db_all('SELECT id,name,email,role,status,last_login,created_at FROM user
           <div class="field" style="margin-bottom:12px;"><label>Role</label><select name="role"><option value="admin" <?= (($edit['role'] ?? '')==='admin')?'selected':'' ?>>Admin</option><option value="editor" <?= (($edit['role'] ?? 'editor')==='editor')?'selected':'' ?>>Editor</option></select></div>
           <div class="field" style="margin-bottom:12px;"><label>Status</label><select name="status"><option value="active" <?= (($edit['status'] ?? 'active')==='active')?'selected':'' ?>>Active</option><option value="inactive" <?= (($edit['status'] ?? '')==='inactive')?'selected':'' ?>>Inactive</option></select></div>
           <div class="field" style="margin-bottom:12px;"><label><?= $edit ? 'New Password (leave blank to keep)' : 'Password *' ?></label><input type="password" name="password" <?= $edit ? '' : 'required' ?> minlength="8"></div>
-          <div class="form-actions"><button class="btn btn-primary" type="submit">Save User</button><?php if($edit): ?><a class="btn btn-outline" href="users/">Cancel</a><?php endif; ?></div>
+          <div class="form-actions"><button class="btn btn-primary" type="submit">Save User</button><?php if($edit): ?><a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/users/">Cancel</a><?php endif; ?></div>
         </form>
       </div>
     </div>

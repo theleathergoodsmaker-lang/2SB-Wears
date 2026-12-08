@@ -49,8 +49,8 @@ $totalIssues = count($missingMetaProducts)+count($missingMetaBlogs)+count($missi
   <div class="actions">
     <a class="btn btn-outline" href="<?= e(base_url()) ?>/sitemap.xml" target="_blank">Open sitemap.xml</a>
     <a class="btn btn-outline" href="<?= e(base_url()) ?>/robots.txt" target="_blank">Open robots.txt</a>
-    <a class="btn btn-outline" href="settings/">Edit robots.txt / defaults</a>
-    <a class="btn btn-outline" href="redirects/">Manage redirects</a>
+    <a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/settings/">Edit robots.txt / defaults</a>
+    <a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/redirects/">Manage redirects</a>
   </div>
   <p class="muted mt-16 mb-0" style="font-size:12px;">Sitemap and robots.txt are generated dynamically from CMS data. Canonical/OG/schema/index controls are available on each product, category, blog and page.</p>
 </div></div>
@@ -60,18 +60,18 @@ $totalIssues = count($missingMetaProducts)+count($missingMetaBlogs)+count($missi
     <div class="panel"><div class="panel-head"><div><h2>Missing Meta Descriptions</h2></div></div>
       <div class="panel-body" style="padding-top:12px;">
         <strong style="font-size:12px;">Products</strong>
-        <ul class="seo-list"><?php if(!$missingMetaProducts): ?><li>None</li><?php endif; ?><?php foreach($missingMetaProducts as $r): ?><li><a href="product-edit/?id=<?= (int)$r['id'] ?>"><?= e($r['name']) ?></a></li><?php endforeach; ?></ul>
+        <ul class="seo-list"><?php if(!$missingMetaProducts): ?><li>None</li><?php endif; ?><?php foreach($missingMetaProducts as $r): ?><li><a href="<?= e(ADMIN_URL) ?>/product-edit/?id=<?= (int)$r['id'] ?>"><?= e($r['name']) ?></a></li><?php endforeach; ?></ul>
         <strong style="font-size:12px;display:block;margin-top:12px;">Blogs</strong>
-        <ul class="seo-list"><?php if(!$missingMetaBlogs): ?><li>None</li><?php endif; ?><?php foreach($missingMetaBlogs as $r): ?><li><a href="blog-edit/?id=<?= (int)$r['id'] ?>"><?= e($r['title']) ?></a></li><?php endforeach; ?></ul>
+        <ul class="seo-list"><?php if(!$missingMetaBlogs): ?><li>None</li><?php endif; ?><?php foreach($missingMetaBlogs as $r): ?><li><a href="<?= e(ADMIN_URL) ?>/blog-edit/?id=<?= (int)$r['id'] ?>"><?= e($r['title']) ?></a></li><?php endforeach; ?></ul>
         <strong style="font-size:12px;display:block;margin-top:12px;">Categories</strong>
-        <ul class="seo-list"><?php if(!$missingMetaCats): ?><li>None</li><?php endif; ?><?php foreach($missingMetaCats as $r): ?><li><a href="category-edit/?id=<?= (int)$r['id'] ?>"><?= e($r['name']) ?></a></li><?php endforeach; ?></ul>
+        <ul class="seo-list"><?php if(!$missingMetaCats): ?><li>None</li><?php endif; ?><?php foreach($missingMetaCats as $r): ?><li><a href="<?= e(ADMIN_URL) ?>/category-edit/?id=<?= (int)$r['id'] ?>"><?= e($r['name']) ?></a></li><?php endforeach; ?></ul>
       </div>
     </div>
   </div>
   <div>
     <div class="panel"><div class="panel-head"><div><h2>Missing ALT Text</h2></div></div>
       <div class="panel-body" style="padding-top:12px;">
-        <ul class="seo-list"><?php if(!$missingAlt): ?><li>None</li><?php endif; ?><?php foreach($missingAlt as $r): ?><li><a href="product-edit/?id=<?= (int)$r['product_id'] ?>"><?= e($r['name']) ?></a> — <span class="muted"><?= e(basename($r['image_path'])) ?></span></li><?php endforeach; ?></ul>
+        <ul class="seo-list"><?php if(!$missingAlt): ?><li>None</li><?php endif; ?><?php foreach($missingAlt as $r): ?><li><a href="<?= e(ADMIN_URL) ?>/product-edit/?id=<?= (int)$r['product_id'] ?>"><?= e($r['name']) ?></a> — <span class="muted"><?= e(basename($r['image_path'])) ?></span></li><?php endforeach; ?></ul>
       </div>
     </div>
     <div class="panel"><div class="panel-head"><div><h2>Duplicates / Broken Links</h2></div></div>

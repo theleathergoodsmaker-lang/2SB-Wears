@@ -46,11 +46,11 @@ if (!$seoIssues) $seoIssues[] = 'No major SEO warnings detected.';
       </div>
       <div class="panel-body">
         <div class="actions">
-          <a class="btn btn-primary" href="product-edit/">+ Add Product</a>
-          <a class="btn btn-outline" href="category-edit/">+ Add Category</a>
-          <a class="btn btn-outline" href="blog-edit/">+ Add Blog Post</a>
-          <a class="btn btn-outline" href="page-edit/?slug=home">Edit Home SEO</a>
-          <a class="btn btn-outline" href="settings/">Site Settings</a>
+          <a class="btn btn-primary" href="<?= e(ADMIN_URL) ?>/product-edit/">+ Add Product</a>
+          <a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/category-edit/">+ Add Category</a>
+          <a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/blog-edit/">+ Add Blog Post</a>
+          <a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/page-edit/?slug=home">Edit Home SEO</a>
+          <a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/settings/">Site Settings</a>
         </div>
       </div>
     </div>
@@ -88,7 +88,7 @@ if (!$seoIssues) $seoIssues[] = 'No major SEO warnings detected.';
         </ul>
         <div class="mt-16">
           <div class="muted" style="font-size:12px;margin-bottom:6px;">Scheduled content: <strong><?= $counts['scheduled'] ?></strong></div>
-          <a class="btn btn-outline btn-sm" href="seo/">Open SEO tools</a>
+          <a class="btn btn-outline btn-sm" href="<?= e(ADMIN_URL) ?>/seo/">Open SEO tools</a>
         </div>
       </div>
     </div>
@@ -103,7 +103,7 @@ if (!$seoIssues) $seoIssues[] = 'No major SEO warnings detected.';
             <tr><td colspan="3" class="muted">No inquiries yet.</td></tr>
           <?php else: foreach ($recentInquiries as $iq): ?>
             <tr>
-              <td><a href="inquiry-view/?id=<?= (int)$iq['id'] ?>"><?= e($iq['name']) ?></a></td>
+              <td><a href="<?= e(ADMIN_URL) ?>/inquiry-view/?id=<?= (int)$iq['id'] ?>"><?= e($iq['name']) ?></a></td>
               <td><?= e($iq['type']) ?></td>
               <td><?= status_badge($iq['status']) ?></td>
             </tr>

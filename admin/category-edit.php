@@ -60,7 +60,7 @@ $pageSub = 'Category details and SEO settings.';
 $parents = db_all('SELECT id,name FROM categories WHERE id<>? ORDER BY name ASC', [$id]);
 require_once __DIR__ . '/_layout_top.php';
 ?>
-<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Fields marked by logic: name is required. Slug auto-generates if blank.</p></div><a class="btn btn-outline" href="categories/">Back</a></div>
+<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Fields marked by logic: name is required. Slug auto-generates if blank.</p></div><a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/categories/">Back</a></div>
 <div class="panel-body">
 <?php foreach ($errors as $err): ?><div class="alert alert-error"><?= e($err) ?></div><?php endforeach; ?>
 <form method="post" enctype="multipart/form-data">
@@ -88,7 +88,7 @@ require_once __DIR__ . '/_layout_top.php';
 
   <div class="form-actions">
     <button class="btn btn-primary" type="submit">Save Category</button>
-    <a class="btn btn-outline" href="categories/">Cancel</a>
+    <a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/categories/">Cancel</a>
   </div>
 </form>
 </div></div>

@@ -126,7 +126,7 @@ $seoScore = count($images) === 0 ? (int)round((count(array_filter($seoChecks,fn(
 ?>
 <div class="split">
 <div>
-<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Complete product data for frontend and B2B buyers.</p></div><a class="btn btn-outline" href="products/">Back</a></div>
+<div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Complete product data for frontend and B2B buyers.</p></div><a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/products/">Back</a></div>
 <div class="panel-body">
 <?php foreach ($errors as $err): ?><div class="alert alert-error"><?= e($err) ?></div><?php endforeach; ?>
 <form method="post" enctype="multipart/form-data">
@@ -192,7 +192,7 @@ $seoScore = count($images) === 0 ? (int)round((count(array_filter($seoChecks,fn(
 
   <div class="form-actions">
     <button class="btn btn-primary" type="submit">Save Product</button>
-    <a class="btn btn-outline" href="products/">Cancel</a>
+    <a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/products/">Cancel</a>
     <?php if ($id): ?><a class="btn btn-outline" href="<?= e(base_url()) ?>/product/<?= e((string)$row['slug']) ?>/" target="_blank">View on site</a><?php endif; ?>
   </div>
 </form>
