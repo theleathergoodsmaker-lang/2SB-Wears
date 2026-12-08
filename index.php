@@ -99,7 +99,8 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
   <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
-      <img class="hero-img" src="images/hero.jpg" alt="" />
+      <?php $heroImgSetting = (string)setting('home_hero_image',''); $heroImgSrc = $heroImgSetting !== '' ? (preg_match('#^https?://#i',$heroImgSetting)?$heroImgSetting:(strpos($heroImgSetting,'images/')===0?base_url().'/'.ltrim($heroImgSetting,'/'):uploads_url($heroImgSetting))) : ($siteUrl . '/images/hero.jpg'); ?>
+      <img class="hero-img" src="<?= e($heroImgSrc) ?>" alt="2SB Wears motorcycle gear manufacturing" />
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
 
