@@ -5,7 +5,14 @@ $siteName = site_name();
 $siteUrl = base_url();
 $categories = [];
 try { $categories = db_all("SELECT * FROM categories WHERE status='active' AND parent_id IS NULL ORDER BY sort_order ASC, name ASC"); } catch (Throwable $e) {}
-function img_src(string $path): string { if($path==='') return ''; if(preg_match('#^https?://#i',$path)) return $path; if(strpos($path,'images/')===0) return base_url().'/'.ltrim($path,'/'); return uploads_url($path); }
+function img_src(string $path): string { if($path==='') return ''; if(preg_match('#^https?://#i',$path)) return $path; if(file_exists(UPLOAD_PATH.'/'.ltrim($path,'/'))) return uploads_url($path); if(file_exists(ROOT_PATH.'/'.ltrim($path,'/'))) return base_url().'/'.ltrim($path,'/'); return uploads_url($path); }
+function home_image_src(string $value, string $default = ''): string {
+  if ($value === '') return $default === '' ? '' : base_url().'/'.ltrim($default,'/');
+  if (preg_match('#^https?://#i',$value)) return $value;
+  if (file_exists(UPLOAD_PATH.'/'.ltrim($value,'/'))) return uploads_url($value);
+  if (file_exists(ROOT_PATH.'/'.ltrim($value,'/'))) return base_url().'/'.ltrim($value,'/');
+  return uploads_url($value);
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -99,14 +106,10 @@ function img_src(string $path): string { if($path==='') return ''; if(preg_match
   <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
-      <?php $heroImgSetting = (string)setting('home_hero_image',''); $heroImgSrc = $heroImgSetting !== '' ? (preg_match('#^https?://#i',$heroImgSetting)?$heroImgSetting:(strpos($heroImgSetting,'images/')===0?base_url().'/'.ltrim($heroImgSetting,'/'):uploads_url($heroImgSetting))) : ($siteUrl . '/images/hero.jpg'); ?>
+      <?php $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero.jpg'); ?>
       <?php
-        $carouselImg = function(string $key, string $default) use ($siteUrl): string {
-          $v = (string)setting($key,'');
-          if ($v === '') return $siteUrl . '/' . ltrim($default,'/');
-          if (preg_match('#^https?://#i',$v)) return $v;
-          if (strpos($v,'images/')===0) return $siteUrl . '/' . ltrim($v,'/');
-          return uploads_url($v);
+        $carouselImg = function(string $key, string $default): string {
+          return home_image_src((string)setting($key,''), $default);
         };
       ?>
       <img class="hero-img" src="<?= e($heroImgSrc) ?>" alt="2SB Wears motorcycle gear manufacturing" />

@@ -102,6 +102,12 @@ function safe_filename(string $name): string {
     return $base . '-' . substr(sha1($name . microtime(true)), 0, 8) . ($ext ? '.' . $ext : '');
 }
 
+function save_upload(string $field, string $subdir = 'images', string $prefix = ''): ?string {
+    if (empty($_FILES[$field]['name'])) return null;
+    $up = upload_image($_FILES[$field], $subdir);
+    return $up ? (string)$up['path'] : null;
+}
+
 function upload_image(array $file, string $subdir = 'images', array $allowed = ['jpg','jpeg','png','webp','gif','avif']): ?array {
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return null;
     if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) throw new RuntimeException('Upload failed.');
