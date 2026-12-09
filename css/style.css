@@ -1973,14 +1973,28 @@ button { font-family: inherit; }
   z-index: -2;
   background:
     linear-gradient(90deg,
-      rgba(255, 255, 255, 0.9) 0%,
-      rgba(255, 255, 255, 0.85) 18%,
-      rgba(255, 255, 255, 0.62) 34%,
-      rgba(255, 255, 255, 0.2) 50%,
-      rgba(255, 255, 255, 0) 65%),
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.93) 20%,
+      rgba(255, 255, 255, 0.85) 36%,
+      rgba(255, 255, 255, 0.62) 48%,
+      rgba(255, 255, 255, 0.32) 58%,
+      rgba(255, 255, 255, 0) 70%),
     linear-gradient(180deg,
-      rgba(255, 255, 255, 0.44) 0%,
-      rgba(255, 255, 255, 0) 24%);
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0) 26%);
+}
+
+/* Soft-focus the busy left side of the hero photo so the copy stays readable */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 30%, transparent 58%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 30%, transparent 58%);
 }
 
 .hero-inner {
