@@ -2467,3 +2467,60 @@ button { font-family: inherit; }
 
 
 
+
+
+/* ---------- desktop split hero (text left, image right) ---------- */
+@media (min-width: 761px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+    min-height: clamp(480px, 36vw, 570px);
+    background: #fff;
+  }
+
+  .hero-media {
+    position: relative;
+    inset: auto;
+    order: 2;
+    z-index: 0;
+    height: 100%;
+    margin: clamp(14px, 1.3vw, 22px) clamp(14px, 1.3vw, 22px) clamp(14px, 1.3vw, 22px) 0;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 48px rgba(17, 24, 12, 0.16);
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 40%;
+  }
+
+  .hero-shade,
+  .hero::after { display: none; }
+
+  .hero-inner {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(40px, 4vw, 64px);
+    padding-bottom: clamp(40px, 4vw, 64px);
+    background:
+      radial-gradient(90% 70% at 0% 0%, rgba(154, 217, 63, 0.14), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #f5f9ee 100%);
+  }
+
+  .hero .container {
+    max-width: none;
+    padding-inline: clamp(24px, 3.2vw, 56px);
+  }
+
+  .hero-copy { max-width: 560px; }
+
+  .hero-title { font-size: clamp(42px, 4.4vw, 64px); }
+
+  .hero-cta { margin-top: 24px; }
+}
