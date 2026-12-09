@@ -180,6 +180,68 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
     </div>
   </section>
 
+  <!-- ================= MANUFACTURING PROCESS ================= -->
+  <section class="section mfg" id="manufacturing">
+    <div class="container">
+      <div class="mfg-head">
+        <h2 class="mfg-title"><span class="line"></span>Our Manufacturing Process<span class="line"></span></h2>
+        <p class="mfg-sub">From Raw Material to Premium Gear</p>
+      </div>
+
+      <div class="mfg-carousel">
+        <button class="mfg-nav mfg-prev" type="button" aria-label="Previous step">
+          <svg><use href="#i-caret"/></svg>
+        </button>
+
+        <div class="mfg-viewport" id="mfgViewport">
+          <div class="mfg-track">
+            <article class="mfg-card">
+              <div class="mfg-media"><img src="<?= e(home_image_src((string)setting('home_carousel_image_1',''), 'images/mat-2.jpg')) ?>" alt="Premium leather selection" loading="lazy" /></div>
+              <div class="mfg-body">
+                <span class="mfg-icon"><svg><use href="#i-layers"/></svg></span>
+                <h3>Premium Leather Selection</h3>
+                <p>We source the finest quality leather for durability and style.</p>
+              </div>
+            </article>
+
+            <article class="mfg-card">
+              <div class="mfg-media"><img src="<?= e(home_image_src((string)setting('home_carousel_image_2',''), 'images/process-3.jpg')) ?>" alt="Precision cutting of leather panels" loading="lazy" /></div>
+              <div class="mfg-body">
+                <span class="mfg-icon"><svg><use href="#i-scissors"/></svg></span>
+                <h3>Precision Cutting</h3>
+                <p>Every panel is cut to exact specification for a consistent fit.</p>
+              </div>
+            </article>
+
+            <article class="mfg-card">
+              <div class="mfg-media"><img src="<?= e(home_image_src((string)setting('home_carousel_image_3',''), 'images/process-2.jpg')) ?>" alt="Craftsman stitching leather on a sewing machine" loading="lazy" /></div>
+              <div class="mfg-body">
+                <span class="mfg-icon"><svg><use href="#i-gear"/></svg></span>
+                <h3>Expert Craftsmanship</h3>
+                <p>Skilled hands ensure perfection in every stitch.</p>
+              </div>
+            </article>
+
+            <article class="mfg-card">
+              <div class="mfg-media"><img src="<?= e(home_image_src((string)setting('home_carousel_image_4',''), 'images/brand.jpg')) ?>" alt="Finished leather jackets ready for quality inspection" loading="lazy" /></div>
+              <div class="mfg-body">
+                <span class="mfg-icon"><svg><use href="#i-shield"/></svg></span>
+                <h3>Quality Check</h3>
+                <p>Every product is thoroughly checked for top quality.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <button class="mfg-nav mfg-next" type="button" aria-label="Next step">
+          <svg><use href="#i-caret"/></svg>
+        </button>
+      </div>
+
+      <div class="mfg-dots" role="group" aria-label="Process slides"></div>
+    </div>
+  </section>
+
   <!-- ================= PURPOSE-BUILT COLLECTIONS ================= -->
   <section class="purpose" id="collections-banner">
     <div class="purpose-inner">
