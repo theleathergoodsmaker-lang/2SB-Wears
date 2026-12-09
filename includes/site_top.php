@@ -120,3 +120,5 @@ try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' 
       </button>
     </div>
   </header>
+
+  <main id="main-content">

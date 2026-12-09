@@ -6,10 +6,10 @@
   --green: #afea35;
   --green-hi: #c5f75c;
   --green-deep: #8fc922;
-  --hero-green: #6cb20c;
-  --hero-green-deep: #578f05;
-  --hero-btn: #61a406;
-  --hero-btn-deep: #4f8a03;
+  --hero-green: #487d05;
+  --hero-green-deep: #3a6904;
+  --hero-btn: #487d05;
+  --hero-btn-deep: #3a6904;
   --hero-mark: #7dc51b;
   --red: #e2231a;
   --ink: #111212;
@@ -1333,7 +1333,7 @@ button { font-family: inherit; }
   color: #fff;
 }
 
-.footer-col h4 {
+.footer-col h3, .footer-col h4 {
   margin: 0 0 15px;
   font-size: 15px;
   font-weight: 600;

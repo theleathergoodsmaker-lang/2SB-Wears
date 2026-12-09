@@ -13,6 +13,7 @@ function home_image_src(string $value, string $default = ''): string {
   if (file_exists(ROOT_PATH.'/'.ltrim($value,'/'))) return base_url().'/'.ltrim($value,'/');
   return uploads_url($value);
 }
+$heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero.jpg');
 ?>
 <!doctype html>
 <html lang="en">
@@ -23,7 +24,9 @@ function home_image_src(string $value, string $default = ''): string {
   <meta name="description" content="Motorcycle apparel and riding gear developed and manufactured for brands, distributors and riders. OEM & private label motorcycle gear from 2SB Wears." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="<?= e($heroImgSrc) ?>" fetchpriority="high" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="apple-touch-icon" href="images/favicon.png" />
@@ -103,16 +106,11 @@ function home_image_src(string $value, string $default = ''): string {
     </div>
   </header>
 
+  <main id="main-content">
   <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
-      <?php $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero.jpg'); ?>
-      <?php
-        $carouselImg = function(string $key, string $default): string {
-          return home_image_src((string)setting($key,''), $default);
-        };
-      ?>
-      <img class="hero-img" src="<?= e($heroImgSrc) ?>" alt="2SB Wears motorcycle gear manufacturing" />
+      <img class="hero-img" src="<?= e($heroImgSrc) ?>" alt="2SB Wears motorcycle gear manufacturing" fetchpriority="high" decoding="async" />
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
 
@@ -358,7 +356,7 @@ function home_image_src(string $value, string $default = ''): string {
       </div>
 
       <div class="footer-col">
-        <h4>Product Categories</h4>
+        <h3>Product Categories</h3>
         <ul>
           <li><a href="#">Motorcycle Gloves</a></li>
           <li><a href="#">Motorcycle Jackets</a></li>
@@ -369,7 +367,7 @@ function home_image_src(string $value, string $default = ''): string {
       </div>
 
       <div class="footer-col">
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="about/">About Us</a></li>
           <li><a href="our-process/">Our Process</a></li>
@@ -380,7 +378,7 @@ function home_image_src(string $value, string $default = ''): string {
       </div>
 
       <div class="footer-col">
-        <h4>Wholesale &amp; OEM</h4>
+        <h3>Wholesale &amp; OEM</h3>
         <ul>
           <li><a href="#">OEM / Private Label</a></li>
           <li><a href="#">Bulk Orders</a></li>
@@ -390,7 +388,7 @@ function home_image_src(string $value, string $default = ''): string {
       </div>
 
       <div class="footer-col footer-news">
-        <h4>Subscribe to Our Newsletter</h4>
+        <h3>Subscribe to Our Newsletter</h3>
         <p>Get the latest updates on new products and industry insights.</p>
         <form class="newsletter" id="newsletterForm">
           <input type="email" placeholder="Your Email Address" aria-label="Your Email Address" required />

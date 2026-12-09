@@ -2,6 +2,8 @@
 $siteName = $siteName ?? site_name();
 $siteUrl = $siteUrl ?? base_url();
 ?>
+  </main>
+
   <footer class="site-footer" id="contact">
     <div class="container footer-top">
       <div class="footer-brand">
@@ -18,7 +20,7 @@ $siteUrl = $siteUrl ?? base_url();
       </div>
 
       <div class="footer-col">
-        <h4>Product Categories</h4>
+        <h3>Product Categories</h3>
         <ul>
           <?php try { $fc=db_all("SELECT name,slug FROM categories WHERE status='active' ORDER BY sort_order ASC LIMIT 8"); foreach($fc as $c): ?>
           <li><a href="<?= e($siteUrl) ?>/category.php?slug=<?= e($c['slug']) ?>"><?= e($c['name']) ?></a></li>
@@ -27,7 +29,7 @@ $siteUrl = $siteUrl ?? base_url();
       </div>
 
       <div class="footer-col">
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul>
           <li><a href="<?= e($siteUrl) ?>/about/">About Us</a></li>
           <li><a href="<?= e($siteUrl) ?>/our-process/">Our Process</a></li>
@@ -40,7 +42,7 @@ $siteUrl = $siteUrl ?? base_url();
       </div>
 
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
           <li><a href="mailto:<?= e((string)setting('contact_email','info@2sbwears.com')) ?>"><?= e((string)setting('contact_email','info@2sbwears.com')) ?></a></li>
           <li><a href="tel:<?= e(preg_replace('/[^+\d]/','',(string)setting('contact_phone',''))) ?>"><?= e((string)setting('contact_phone','')) ?></a></li>
