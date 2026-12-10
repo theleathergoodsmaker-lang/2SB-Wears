@@ -27,7 +27,7 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
   <link rel="preload" as="image" href="<?= e($heroImgSrc) ?>" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=<?= e((string)@filemtime(__DIR__.'/css/style.css')) ?>" />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="apple-touch-icon" href="images/favicon.png" />
 </head>
@@ -115,25 +115,27 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
     <div class="hero-shade" aria-hidden="true"></div>
 
     <div class="hero-collage" aria-hidden="true">
-      <span class="hero-stripe s-a"></span>
-      <span class="hero-stripe s-b"></span>
-      <div class="shard sh1"><img src="<?= e($siteUrl) ?>/images/product-jacket.jpg" alt="" /></div>
+      <span class="hero-wedge w-a"></span>
+      <span class="hero-wedge w-b"></span>
+      <span class="hero-wedge w-c"></span>
+      <span class="hero-wedge w-d"></span>
+      <div class="shard sh1"><img src="<?= e($siteUrl) ?>/images/brand.jpg" alt="" /></div>
       <div class="shard sh2"><img src="<?= e($siteUrl) ?>/images/process-2.jpg" alt="" /></div>
       <div class="shard sh3"><img src="<?= e($siteUrl) ?>/images/cat-gloves.jpg" alt="" /></div>
-      <div class="shard sh4"><img src="<?= e($siteUrl) ?>/images/manu.jpg" alt="" /></div>
-      <div class="shard sh5"><img src="<?= e($siteUrl) ?>/images/collection-jacket.jpg" alt="" /></div>
+      <div class="shard sh4"><img src="<?= e($siteUrl) ?>/images/product-suit.jpg" alt="" /></div>
+      <div class="shard sh5"><img src="<?= e($siteUrl) ?>/images/product-jacket.jpg" alt="" /></div>
     </div>
 
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="hero-badge"><span class="badge-mark" aria-hidden="true"></span>OEM &amp; Private Label – Sialkot, Pakistan</p>
+        <p class="hero-kicker"><span class="k-line"></span><span>Custom</span><span class="k-x">X</span><span>Leather</span><span class="k-line"></span></p>
 
         <h1 class="hero-title">
           <span>RIDE HARD.</span>
           <span class="green">BUILT RIGHT.</span>
         </h1>
 
-        <p class="hero-sub">Motorcycle gear developed and manufactured for brands distributors and retailers — gloves, jackets, pants, suits, footwear and accessories — from first sample to export carton.</p>
+        <p class="hero-sub">Premium Leather Jackets, Gloves &amp; More<br />&mdash; Crafted for Performance, Styled for You.</p>
 
         <div class="hero-feats">
           <div class="hero-feature">
@@ -150,13 +152,12 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
           </div>
           <div class="hero-feature">
             <span class="feature-ic"><svg><use href="#i-handshake-solid"/></svg></span>
-            <span>Reliable<br />Partner</span>
+            <span>Trusted<br />Partner</span>
           </div>
         </div>
 
         <div class="hero-cta">
-          <a href="categories/" class="btn btn-green">Explore Collections <span class="arw">→</span></a>
-          <a href="request-a-quote/" class="btn btn-outline"><svg class="btn-ic"><use href="#i-mail"/></svg> Request a Quote</a>
+          <a href="categories/" class="btn btn-green">Explore Our Products <span class="arw">&rarr;</span></a>
         </div>
       </div>
     </div>

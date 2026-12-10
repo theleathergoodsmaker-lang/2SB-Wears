@@ -2507,7 +2507,7 @@ button { font-family: inherit; }
   top: 0;
   right: 0;
   bottom: 0;
-  width: 66%;
+  width: 58%;
   z-index: 2;
   pointer-events: none;
   overflow: hidden;
@@ -2556,7 +2556,7 @@ button { font-family: inherit; }
   background: none;
 }
 
-.hero-ref .hero-copy { max-width: min(600px, 44%); }
+.hero-ref .hero-copy { max-width: 42%; }
 
 .hero-kicker {
   display: flex;
@@ -2587,7 +2587,7 @@ button { font-family: inherit; }
   font-family: var(--font-display);
   font-style: normal;
   font-weight: 800;
-  font-size: clamp(52px, 6.2vw, 100px);
+  font-size: clamp(40px, 5.4vw, 88px);
   line-height: 0.9;
   letter-spacing: -0.015em;
   text-transform: uppercase;
@@ -2631,7 +2631,13 @@ button { font-family: inherit; }
 @media (min-width: 761px) and (max-width: 1023px) {
   .hero-ref .hero-collage { display: none; }
   .hero-ref .hero-copy { max-width: 560px; }
-  .hero-ref .hero-title { font-size: clamp(46px, 7vw, 72px); }
+  .hero-ref .hero-title { font-size: clamp(40px, 6.4vw, 64px); }
+  .hero-ref .hero-media img { filter: brightness(0.2) saturate(0.8); }
+  .hero-ref .hero-shade {
+    background:
+      linear-gradient(90deg, rgba(6,6,5,0.98) 0%, rgba(6,6,5,0.94) 55%, rgba(6,6,5,0.7) 100%),
+      linear-gradient(180deg, rgba(6,6,5,0.5) 0%, rgba(6,6,5,0) 30%, rgba(6,6,5,0.35) 100%);
+  }
 }
 
 @media (max-width: 760px) {

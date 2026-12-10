@@ -33,7 +33,7 @@ try { $catsNav = db_all("SELECT name,slug FROM categories WHERE status='active' 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= e($siteUrl) ?>/css/style.css">
+  <link rel="stylesheet" href="<?= e($siteUrl) ?>/css/style.css?v=<?= e((string)@filemtime(ROOT_PATH.'/css/style.css')) ?>">
   <style>
     .page-wrap{padding:48px 0 64px;background:#f7f8f5;min-height:50vh}
     .page-wrap .container{max-width:1280px;margin:0 auto;padding:0 24px}
