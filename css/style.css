@@ -2495,7 +2495,7 @@ button { font-family: inherit; }
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(6,6,5,0.94) 0%, rgba(6,6,5,0.9) 30%, rgba(6,6,5,0.7) 46%, rgba(6,6,5,0.26) 60%, rgba(6,6,5,0) 75%),
+    linear-gradient(90deg, rgba(6,6,5,0.95) 0%, rgba(6,6,5,0.92) 30%, rgba(6,6,5,0.8) 44%, rgba(6,6,5,0.45) 52%, rgba(6,6,5,0) 60%),
     linear-gradient(180deg, rgba(6,6,5,0.5) 0%, rgba(6,6,5,0) 30%, rgba(6,6,5,0.35) 100%);
 }
 
@@ -2512,6 +2512,7 @@ button { font-family: inherit; }
   pointer-events: none;
   overflow: hidden;
   background: #0a0a08;
+  clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .hero-collage .shard {
@@ -2540,7 +2541,7 @@ button { font-family: inherit; }
   background: var(--green);
 }
 
-.hero-wedge.w-a { left: 0; top: 0; width: 9%; height: 18%; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.hero-wedge.w-a { left: 0; top: 0; width: 4.5%; height: 16%; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .hero-wedge.w-b { right: 0; top: 30%; width: 14%; height: 18%; clip-path: polygon(100% 0, 100% 100%, 0 0); }
 .hero-wedge.w-c { left: 43%; bottom: 0; width: 12%; height: 22%; clip-path: polygon(0 100%, 100% 100%, 100% 0); }
 
@@ -2556,7 +2557,7 @@ button { font-family: inherit; }
   background: none;
 }
 
-.hero-ref .hero-copy { max-width: 42%; }
+.hero-ref .hero-copy { max-width: 40%; }
 
 .hero-kicker {
   display: flex;
