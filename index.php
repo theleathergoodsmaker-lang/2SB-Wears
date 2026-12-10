@@ -315,35 +315,6 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
     </div>
   </section>
 
-  <!-- ================= PROCESS ================= -->
-  <section class="section process" id="process">
-    <div class="container">
-      <h2 class="sec-title"><span class="line"></span><span>Our Production Process</span><span class="line"></span></h2>
-
-      <div class="steps">
-        <div class="step">
-          <span class="step-icon"><svg><use href="#i-doc"/></svg></span>
-          <h3>Brief &amp; Design</h3>
-        </div>
-        <span class="step-line"></span>
-        <div class="step">
-          <span class="step-icon"><svg><use href="#i-layers"/></svg></span>
-          <h3>Material Selection</h3>
-        </div>
-        <span class="step-line"></span>
-        <div class="step">
-          <span class="step-icon"><svg><use href="#i-scissors"/></svg></span>
-          <h3>Sample Development</h3>
-        </div>
-        <span class="step-line"></span>
-        <div class="step">
-          <span class="step-icon"><svg><use href="#i-check"/></svg></span>
-          <h3>Quality Check</h3>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= TESTIMONIALS ================= -->
   <section class="section testimonials">
     <div class="container">
