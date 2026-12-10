@@ -108,24 +108,57 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
 
   <main id="main-content">
   <!-- ================= HERO ================= -->
-  <section class="hero hero-series">
-    <div class="hs-copy">
-      <p class="hs-eyebrow">Motorbike</p>
-      <h1 class="hs-title">Gear<br />Series</h1>
-      <div class="hs-bottom">
-        <p class="hs-cap">Gloves Capacity<br /><span class="hs-green">300K</span> Per Month.</p>
-        <a href="categories/" class="hs-cta">Explore Collections <span class="arw">&rarr;</span></a>
-      </div>
+  <section class="hero hero-ref">
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-img" src="<?= e($heroImgSrc) ?>" alt="2SB Wears motorcycle gear manufacturing" fetchpriority="high" decoding="async" />
     </div>
-    <div class="hs-mosaic" aria-hidden="true">
-      <span class="hs-slash sl1"></span>
-      <span class="hs-slash sl2"></span>
-      <span class="hs-slash sl3"></span>
-      <div class="hs-panel p1"><img src="<?= e($heroImgSrc) ?>" alt="" /></div>
-      <div class="hs-panel p2"><img src="<?= e($siteUrl) ?>/images/product-suit.jpg" alt="" /></div>
-      <div class="hs-panel p3"><img src="<?= e($siteUrl) ?>/images/product-boots.jpg" alt="" /></div>
-      <div class="hs-panel p4"><img src="<?= e($siteUrl) ?>/images/collection-jacket.jpg" alt="" /></div>
-      <div class="hs-panel p5"><img src="<?= e($siteUrl) ?>/images/product-jacket.jpg" alt="" /></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="hero-collage" aria-hidden="true">
+      <span class="hero-stripe s-a"></span>
+      <span class="hero-stripe s-b"></span>
+      <div class="shard sh1"><img src="<?= e($siteUrl) ?>/images/product-jacket.jpg" alt="" /></div>
+      <div class="shard sh2"><img src="<?= e($siteUrl) ?>/images/process-2.jpg" alt="" /></div>
+      <div class="shard sh3"><img src="<?= e($siteUrl) ?>/images/cat-gloves.jpg" alt="" /></div>
+      <div class="shard sh4"><img src="<?= e($siteUrl) ?>/images/manu.jpg" alt="" /></div>
+      <div class="shard sh5"><img src="<?= e($siteUrl) ?>/images/collection-jacket.jpg" alt="" /></div>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-badge"><span class="badge-mark" aria-hidden="true"></span>OEM &amp; Private Label – Sialkot, Pakistan</p>
+
+        <h1 class="hero-title">
+          <span>RIDE HARD.</span>
+          <span class="green">BUILT RIGHT.</span>
+        </h1>
+
+        <p class="hero-sub">Motorcycle gear developed and manufactured for brands distributors and retailers — gloves, jackets, pants, suits, footwear and accessories — from first sample to export carton.</p>
+
+        <div class="hero-feats">
+          <div class="hero-feature">
+            <span class="feature-ic"><svg><use href="#i-shield-solid"/></svg></span>
+            <span>Premium<br />Quality</span>
+          </div>
+          <div class="hero-feature">
+            <span class="feature-ic"><svg><use href="#i-gear-solid"/></svg></span>
+            <span>Custom<br />Manufacturing</span>
+          </div>
+          <div class="hero-feature">
+            <span class="feature-ic"><svg><use href="#i-globe"/></svg></span>
+            <span>Worldwide<br />Shipping</span>
+          </div>
+          <div class="hero-feature">
+            <span class="feature-ic"><svg><use href="#i-handshake-solid"/></svg></span>
+            <span>Reliable<br />Partner</span>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="categories/" class="btn btn-green">Explore Collections <span class="arw">→</span></a>
+          <a href="request-a-quote/" class="btn btn-outline"><svg class="btn-ic"><use href="#i-mail"/></svg> Request a Quote</a>
+        </div>
+      </div>
     </div>
   </section>
 
