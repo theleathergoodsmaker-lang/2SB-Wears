@@ -108,11 +108,21 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
 
   <main id="main-content">
   <!-- ================= HERO ================= -->
-  <section class="hero">
+  <section class="hero hero-ref">
     <div class="hero-media" aria-hidden="true">
       <img class="hero-img" src="<?= e($heroImgSrc) ?>" alt="2SB Wears motorcycle gear manufacturing" fetchpriority="high" decoding="async" />
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="hero-collage" aria-hidden="true">
+      <span class="hero-stripe s-a"></span>
+      <span class="hero-stripe s-b"></span>
+      <div class="shard sh1"><img src="<?= e($siteUrl) ?>/images/product-jacket.jpg" alt="" /></div>
+      <div class="shard sh2"><img src="<?= e($siteUrl) ?>/images/process-2.jpg" alt="" /></div>
+      <div class="shard sh3"><img src="<?= e($siteUrl) ?>/images/cat-gloves.jpg" alt="" /></div>
+      <div class="shard sh4"><img src="<?= e($siteUrl) ?>/images/manu.jpg" alt="" /></div>
+      <div class="shard sh5"><img src="<?= e($siteUrl) ?>/images/collection-jacket.jpg" alt="" /></div>
+    </div>
 
     <div class="container hero-inner">
       <div class="hero-copy">
