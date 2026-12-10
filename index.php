@@ -75,11 +75,15 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
         <div class="nav-item">
           <a href="<?= e($siteUrl) ?>/categories/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
-            <?php foreach ($catTree as $c): ?>
-              <a href="<?= e(category_url((string)$c['slug'])) ?>"><?= e((string)$c['name']) ?></a>
-              <?php foreach (($c['children'] ?? []) as $sc): ?>
-                <a class="sub" href="<?= e(category_url((string)$sc['slug'])) ?>"><?= e((string)$sc['name']) ?></a>
-              <?php endforeach; ?>
+            <?php foreach ($catTree as $c): $hasSub = !empty($c['children']); ?>
+              <div class="dd-item<?= $hasSub ? ' has-sub' : '' ?>">
+                <a href="<?= e(category_url((string)$c['slug'])) ?>"><?= e((string)$c['name']) ?><?php if ($hasSub): ?><svg class="dd-caret" aria-hidden="true"><use href="#i-caret"/></svg><?php endif; ?></a>
+                <?php if ($hasSub): ?>
+                <div class="dd-sub">
+                  <?php foreach ($c['children'] as $sc): ?><a href="<?= e(category_url((string)$sc['slug'])) ?>"><?= e((string)$sc['name']) ?></a><?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+              </div>
             <?php endforeach; ?>
           </div>
         </div>
@@ -178,7 +182,7 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
 
       <div class="cat-grid">
         <?php
-          $homeCats = $categories;
+          $homeCats = $catTree ?: $categories;
           if (!$homeCats) $homeCats = [
             ['name'=>'Gloves','slug'=>'motorbike-gloves','image'=>'images/cat-gloves.jpg'],
             ['name'=>'Jackets','slug'=>'motorbike-jackets','image'=>'images/cat-jackets.jpg'],
@@ -186,11 +190,22 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
             ['name'=>'Suits','slug'=>'motorbike-suits','image'=>'images/cat-suits.jpg'],
             ['name'=>'Accessories','slug'=>'accessories','image'=>'images/cat-accessories.jpg'],
           ];
-          foreach ($homeCats as $c): $img = img_src((string)($c['image'] ?? '')); $link = 'category/'.rawurlencode($c['slug']).'/'; ?>
-        <a class="cat-card" href="<?= e($link) ?>">
-          <span class="cat-img"><?php if($img): ?><img src="<?= e($img) ?>" alt="<?= e($c['name']) ?>" loading="lazy" /><?php endif; ?></span>
-          <span class="cat-name"><?= e($c['name']) ?></span>
-        </a>
+          foreach ($homeCats as $c):
+            $img = img_src((string)($c['image'] ?? ''));
+            $link = 'category/'.rawurlencode((string)$c['slug']).'/';
+            $kids = $c['children'] ?? [];
+        ?>
+        <div class="cat-item">
+          <a class="cat-card" href="<?= e($link) ?>">
+            <span class="cat-img"><?php if($img): ?><img src="<?= e($img) ?>" alt="<?= e($c['name']) ?>" loading="lazy" /><?php endif; ?></span>
+            <span class="cat-name"><?= e($c['name']) ?></span>
+          </a>
+          <?php if ($kids): ?>
+          <ul class="cat-sub-list">
+            <?php foreach ($kids as $k): ?><li><a href="category/<?= e(rawurlencode((string)$k['slug'])) ?>/"><?= e((string)$k['name']) ?></a></li><?php endforeach; ?>
+          </ul>
+          <?php endif; ?>
+        </div>
         <?php endforeach; ?>
       </div>
     </div>

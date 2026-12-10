@@ -88,11 +88,16 @@ try { $catsNav = category_tree(); } catch(Throwable $e){}
         <div class="nav-item">
           <a href="<?= e($siteUrl) ?>/categories/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
-            <?php foreach ($catsNav as $c): ?>
-              <a href="<?= e(category_url((string)$c['slug'])) ?>"><?= e($c['name']) ?></a>
-              <?php foreach (($c['children'] ?? []) as $sc): ?>
-                <a class="sub" href="<?= e(category_url((string)$sc['slug'])) ?>"><?= e($sc['name']) ?></a>
-              <?php endforeach; ?>
+            <?php foreach ($catsNav as $c): $hasSub = !empty($c['children']); ?>
+              <div class="dd-item<?= $hasSub ? ' has-sub' : '' ?>">
+                <a href="<?= e(category_url((string)$c['slug'])) ?>"><?= e($c['name']) ?><?php if ($hasSub): ?><svg class="dd-caret" aria-hidden="true"><use href="#i-caret"/></svg><?php endif; ?></a>
+                <?php if ($hasSub): ?>
+                <div class="dd-sub">
+                  <?php foreach ($c['children'] as $sc): ?><a href="<?= e(category_url((string)$sc['slug'])) ?>"><?= e($sc['name']) ?></a><?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+              </div>
+
             <?php endforeach; ?>
           </div>
         </div>
