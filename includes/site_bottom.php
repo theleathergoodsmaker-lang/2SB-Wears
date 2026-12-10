@@ -23,7 +23,7 @@ $siteUrl = $siteUrl ?? base_url();
         <h3>Product Categories</h3>
         <ul>
           <?php try { $fc=db_all("SELECT name,slug FROM categories WHERE status='active' ORDER BY sort_order ASC LIMIT 8"); foreach($fc as $c): ?>
-          <li><a href="<?= e($siteUrl) ?>/category.php?slug=<?= e($c['slug']) ?>"><?= e($c['name']) ?></a></li>
+          <li><a href="<?= e($siteUrl) ?>/category/<?= e($c['slug']) ?>/"><?= e($c['name']) ?></a></li>
           <?php endforeach; } catch(Throwable $e){} ?>
         </ul>
       </div>

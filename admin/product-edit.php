@@ -120,7 +120,7 @@ if (is_post()) {
 
 $pageTitle = $row ? 'Edit Product' : 'Add Product';
 $pageSub = 'Product details, B2B options, images and SEO.';
-$categories = db_all('SELECT id,name FROM categories ORDER BY sort_order ASC, name ASC');
+$categoryOptions = category_flat_options();
 $allProducts = db_all('SELECT id,name FROM products WHERE id<>? ORDER BY name ASC', [$id]);
 $images = $id ? db_all('SELECT * FROM product_images WHERE product_id=? ORDER BY is_primary DESC, sort_order ASC, id ASC', [$id]) : [];
 $related = $id ? array_column(db_all('SELECT related_product_id FROM product_related WHERE product_id=?', [$id]), 'related_product_id') : [];
@@ -146,7 +146,7 @@ $seoScore = count($images) === 0 ? (int)round((count(array_filter($seoChecks,fn(
   <div class="form-grid">
     <div class="field"><label>Product Name *</label><input type="text" name="name" required value="<?= e((string)($row['name'] ?? '')) ?>"></div>
     <div class="field"><label>URL Slug</label><input type="text" name="slug" value="<?= e((string)($row['slug'] ?? '')) ?>" placeholder="auto-from-name"></div>
-    <div class="field"><label>Category</label><select name="category_id"><option value="">— Select —</option><?php foreach($categories as $c): ?><option value="<?= (int)$c['id'] ?>" <?= ((int)($row['category_id'] ?? 0)===(int)$c['id'])?'selected':'' ?>><?= e($c['name']) ?></option><?php endforeach; ?></select></div>
+    <div class="field"><label>Category</label><select name="category_id"><option value="">— Select —</option><?php foreach($categoryOptions as $cid => $copt): ?><option value="<?= (int)$cid ?>" <?= ((int)($row['category_id'] ?? 0)===(int)$cid)?'selected':'' ?>><?= e((string)$copt['path']) ?></option><?php endforeach; ?></select></div>
     <div class="field"><label>Status</label><select name="status"><?php foreach(['draft','published','scheduled'] as $s): ?><option value="<?= $s ?>" <?= (($row['status'] ?? 'draft')===$s)?'selected':'' ?>><?= ucfirst($s) ?></option><?php endforeach; ?></select></div>
     <div class="field"><label>Publish Date (for scheduled)</label><input type="datetime-local" name="publish_at" value="<?= e(!empty($row['publish_at']) ? date('Y-m-d\TH:i', strtotime((string)$row['publish_at'])) : '') ?>"></div>
     <div class="field"><label>Sort Order</label><input type="number" name="sort_order" value="<?= e((string)($row['sort_order'] ?? 0)) ?>"></div>

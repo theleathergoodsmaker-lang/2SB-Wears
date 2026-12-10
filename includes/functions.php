@@ -180,6 +180,91 @@ function status_badge(string $status): string {
     return '<span class="badge badge-' . e($cls) . '">' . e(ucfirst(str_replace('_',' ',$status))) . '</span>';
 }
 
+/* ---------- category hierarchy ---------- */
+
+/**
+ * Full category tree (main categories with nested subcategories).
+ * Returns active categories only by default.
+ */
+function category_tree(bool $activeOnly = true): array {
+    try {
+        $rows = db_all("SELECT id,parent_id,name,slug,description,image,sort_order,status FROM categories ORDER BY sort_order ASC, name ASC");
+    } catch (Throwable $e) { return []; }
+    if ($activeOnly) {
+        $rows = array_values(array_filter($rows, fn($r) => ($r['status'] ?? '') === 'active'));
+    }
+    $byParent = [];
+    foreach ($rows as $r) { $byParent[(int)($r['parent_id'] ?? 0)][] = $r; }
+    $build = function (int $pid) use (&$build, $byParent): array {
+        $out = [];
+        foreach ($byParent[$pid] ?? [] as $r) {
+            $r['children'] = $build((int)$r['id']);
+            $out[] = $r;
+        }
+        return $out;
+    };
+    return $build(0);
+}
+
+/**
+ * Flat list of every category keyed by id, with depth and full path.
+ * Example: [12 => ['name'=>'Leather Jackets','depth'=>1,'path'=>'Motorcycle Jackets ? Leather Jackets']]
+ */
+function category_flat_options(): array {
+    $tree = category_tree(false);
+    $out = [];
+    $walk = function (array $nodes, int $depth, string $prefix) use (&$walk, &$out) {
+        foreach ($nodes as $n) {
+            $path = $prefix === '' ? (string)$n['name'] : $prefix . ' ? ' . $n['name'];
+            $out[(int)$n['id']] = [
+                'name' => (string)$n['name'],
+                'slug' => (string)$n['slug'],
+                'depth' => $depth,
+                'path' => $path,
+                'parent_id' => (int)($n['parent_id'] ?? 0),
+            ];
+            $walk($n['children'], $depth + 1, $path);
+        }
+    };
+    $walk($tree, 0, '');
+    return $out;
+}
+
+/** All ids of a category and everything below it. */
+function category_descendant_ids(int $id): array {
+    try { $rows = db_all('SELECT id,parent_id FROM categories'); } catch (Throwable $e) { return [$id]; }
+    $children = [];
+    foreach ($rows as $r) { $children[(int)($r['parent_id'] ?? 0)][] = (int)$r['id']; }
+    $ids = [$id];
+    $stack = [$id];
+    while ($stack) {
+        $cur = array_pop($stack);
+        foreach ($children[$cur] ?? [] as $c) {
+            if (!in_array($c, $ids, true)) { $ids[] = $c; $stack[] = $c; }
+        }
+    }
+    return $ids;
+}
+
+/** Ancestor chain for a category, root first, ending with the category itself. */
+function category_ancestors(int $id): array {
+    try { $rows = db_all('SELECT id,parent_id,name,slug FROM categories'); } catch (Throwable $e) { return []; }
+    $byId = [];
+    foreach ($rows as $r) { $byId[(int)$r['id']] = $r; }
+    $chain = [];
+    $cur = $id;
+    $guard = 0;
+    while ($cur && isset($byId[$cur]) && $guard++ < 20) {
+        $chain[] = $byId[$cur];
+        $cur = (int)($byId[$cur]['parent_id'] ?? 0);
+    }
+    return array_reverse($chain);
+}
+
+function category_url(string $slug): string {
+    return base_url() . '/category/' . rawurlencode($slug) . '/';
+}
+
 function get_menu_tree(): array {
     try {
         $rows = db_all("SELECT * FROM menu_items WHERE is_active=1 ORDER BY sort_order ASC, id ASC");

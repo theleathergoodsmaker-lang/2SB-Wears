@@ -8,9 +8,9 @@ $urls[] = ['loc'=>$base.'/', 'changefreq'=>'weekly', 'priority'=>'1.0'];
 
 try {
     $cats = db_all("SELECT slug, updated_at FROM categories WHERE status='active' AND index_status='index' ORDER BY id DESC");
-    foreach ($cats as $c) $urls[] = ['loc'=>$base.'/category.php?slug='.rawurlencode($c['slug']), 'lastmod'=>substr((string)$c['updated_at'],0,10), 'changefreq'=>'weekly', 'priority'=>'0.8'];
+    foreach ($cats as $c) $urls[] = ['loc'=>$base.'/category/'.rawurlencode($c['slug']).'/', 'lastmod'=>substr((string)$c['updated_at'],0,10), 'changefreq'=>'weekly', 'priority'=>'0.8'];
     $products = db_all("SELECT slug, updated_at FROM products WHERE status='published' AND index_status='index' ORDER BY id DESC");
-    foreach ($products as $p) $urls[] = ['loc'=>$base.'/product.php?slug='.rawurlencode($p['slug']), 'lastmod'=>substr((string)$p['updated_at'],0,10), 'changefreq'=>'weekly', 'priority'=>'0.8'];
+    foreach ($products as $p) $urls[] = ['loc'=>$base.'/product/'.rawurlencode($p['slug']).'/', 'lastmod'=>substr((string)$p['updated_at'],0,10), 'changefreq'=>'weekly', 'priority'=>'0.8'];
     $blogs = db_all("SELECT slug, updated_at FROM blogs WHERE status='published' AND index_status='index' ORDER BY id DESC");
     foreach ($blogs as $b) $urls[] = ['loc'=>$base.'/blog-post.php?slug='.rawurlencode($b['slug']), 'lastmod'=>substr((string)$b['updated_at'],0,10), 'changefreq'=>'weekly', 'priority'=>'0.7'];
     $pages = db_all("SELECT slug, updated_at FROM pages WHERE index_status='index' ORDER BY id DESC");

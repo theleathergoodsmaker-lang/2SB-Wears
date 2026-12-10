@@ -30,7 +30,7 @@ if (!$schema) {
 }
 $breadcrumb = ['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>[
   ['@type'=>'ListItem','position'=>1,'name'=>'Home','item'=>base_url().'/'],
-  ['@type'=>'ListItem','position'=>2,'name'=>$p['category_name'] ?: 'Products','item'=>$p['category_slug']?base_url().'/category.php?slug='.rawurlencode($p['category_slug']):base_url().'/#collections'],
+  ['@type'=>'ListItem','position'=>2,'name'=>$p['category_name'] ?: 'Products','item'=>$p['category_slug']?base_url().'/category/'.rawurlencode((string)$p['category_slug']).'/':base_url().'/#collections'],
   ['@type'=>'ListItem','position'=>3,'name'=>$p['name'],'item'=>$canonical],
 ]];
 $extraHead = '<script type="application/ld+json">'.json_encode($schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>';
@@ -39,7 +39,7 @@ $sent = isset($_GET['sent']);
 require __DIR__ . '/includes/site_top.php';
 ?>
 <section class="page-hero"><div class="container">
-  <div class="breadcrumb"><a href="<?= e(base_url()) ?>/">Home</a> / <?php if($p['category_slug']): ?><a href="category.php?slug=<?= e($p['category_slug']) ?>"><?= e($p['category_name']) ?></a> / <?php endif; ?><?= e($p['name']) ?></div>
+  <div class="breadcrumb"><a href="<?= e(base_url()) ?>/">Home</a> / <?php if($p['category_slug']): ?><a href="<?= e(base_url()) ?>/category/<?= e(rawurlencode((string)$p['category_slug'])) ?>/"><?= e($p['category_name']) ?></a> / <?php endif; ?><?= e($p['name']) ?></div>
   <div class="eyebrow">Product</div>
   <h1><?= e($p['name']) ?></h1>
   <?php if(!empty($p['short_description'])): ?><p><?= e($p['short_description']) ?></p><?php endif; ?>

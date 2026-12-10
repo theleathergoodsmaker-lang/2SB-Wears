@@ -24,7 +24,9 @@ if (is_post()) {
     $status = ($_POST['status'] ?? 'active') === 'inactive' ? 'inactive' : 'active';
     $sort_order = (int)($_POST['sort_order'] ?? 0);
     if ($name === '') $errors[] = 'Name is required.';
-    if ($parent_id === $id) $parent_id = null;
+    if ($parent_id !== null && $id && in_array($parent_id, category_descendant_ids($id), true)) {
+        $errors[] = 'Parent category cannot be this category or one of its subcategories.';
+    }
     $exists = db_one('SELECT id FROM categories WHERE slug=? AND id<>?', [$slug, $id]);
     if ($exists) $errors[] = 'Slug already exists.';
 
@@ -57,7 +59,8 @@ if (is_post()) {
 
 $pageTitle = $row ? 'Edit Category' : 'Add Category';
 $pageSub = 'Category details and SEO settings.';
-$parents = db_all('SELECT id,name FROM categories WHERE id<>? ORDER BY name ASC', [$id]);
+$parentOptions = category_flat_options();
+if ($id) { foreach (category_descendant_ids($id) as $excludeId) { unset($parentOptions[$excludeId]); } }
 require_once __DIR__ . '/_layout_top.php';
 ?>
 <div class="panel"><div class="panel-head"><div><h2><?= e($pageTitle) ?></h2><p>Fields marked by logic: name is required. Slug auto-generates if blank.</p></div><a class="btn btn-outline" href="<?= e(ADMIN_URL) ?>/categories/">Back</a></div>
@@ -68,7 +71,7 @@ require_once __DIR__ . '/_layout_top.php';
   <div class="form-grid">
     <div class="field"><label>Name *</label><input type="text" name="name" required value="<?= e((string)($row['name'] ?? '')) ?>"></div>
     <div class="field"><label>URL Slug</label><input type="text" name="slug" value="<?= e((string)($row['slug'] ?? '')) ?>" placeholder="auto-from-name"><div class="hint">Used in category URL.</div></div>
-    <div class="field"><label>Parent Category</label><select name="parent_id"><option value="">None (top level)</option><?php foreach($parents as $p): ?><option value="<?= (int)$p['id'] ?>" <?= ((int)($row['parent_id'] ?? 0)===(int)$p['id'])?'selected':'' ?>><?= e($p['name']) ?></option><?php endforeach; ?></select></div>
+    <div class="field"><label>Parent Category</label><select name="parent_id"><option value="">None (top level)</option><?php foreach($parentOptions as $pid => $popt): ?><option value="<?= (int)$pid ?>" <?= ((int)($row['parent_id'] ?? 0)===(int)$pid)?'selected':'' ?>><?= e((string)$popt['path']) ?></option><?php endforeach; ?></select><div class="hint">Top level = main category. Select a category to make this a subcategory.</div></div>
     <div class="field"><label>Sort Order</label><input type="number" name="sort_order" value="<?= e((string)($row['sort_order'] ?? 0)) ?>"></div>
     <div class="field full"><label>Description</label><textarea name="description"><?= e((string)($row['description'] ?? '')) ?></textarea></div>
     <div class="field"><label>Category Image</label>

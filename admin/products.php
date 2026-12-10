@@ -52,7 +52,7 @@ $rows = db_all("SELECT p.*, c.name AS category_name,
       <tr>
         <td><?php if (!empty($r['thumb'])): ?><img class="thumb" src="<?= e(uploads_url($r['thumb'])) ?>" alt=""><?php else: ?><span class="muted">—</span><?php endif; ?></td>
         <td><strong><?= e($r['name']) ?></strong><div class="muted" style="font-size:11px;"><?= e($r['slug']) ?></div></td>
-        <td><?= e($r['category_name'] ?: '—') ?></td>
+        <td><?php $catPaths = $catPaths ?? category_flat_options(); ?><?= e($catPaths[(int)($r['category_id'] ?? 0)]['path'] ?? ($r['category_name'] ?: '-')) ?></td>
         <td><?= e($r['moq'] ?: '—') ?></td>
         <td><?= status_badge($r['status']) ?></td>
         <td><?= $seoOk ? status_badge('active') : status_badge('draft') ?></td>

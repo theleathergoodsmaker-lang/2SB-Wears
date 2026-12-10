@@ -29,7 +29,7 @@ require __DIR__ . '/includes/site_top.php';
   <li><a href="terms-and-conditions/">Terms &amp; Conditions</a></li>
 </ul>
 <h2>Product Categories</h2>
-<ul><?php foreach($cats as $c): ?><li><a href="category.php?slug=<?= e($c['slug']) ?>"><?= e($c['name']) ?></a></li><?php endforeach; ?></ul>
+<ul><?php foreach($cats as $c): ?><li><a href="category/<?= e($c['slug']) ?>/"><?= e($c['name']) ?></a></li><?php endforeach; ?></ul>
 <h2>Blog Posts</h2>
 <ul><?php if(!$posts): ?><li>No posts published yet.</li><?php endif; ?><?php foreach($posts as $p): ?><li><a href="blog-post.php?slug=<?= e($p['slug']) ?>"><?= e($p['title']) ?></a></li><?php endforeach; ?></ul>
 </div></div></section>

@@ -5,6 +5,8 @@ $siteName = site_name();
 $siteUrl = base_url();
 $categories = [];
 try { $categories = db_all("SELECT * FROM categories WHERE status='active' AND parent_id IS NULL ORDER BY sort_order ASC, name ASC"); } catch (Throwable $e) {}
+$catTree = [];
+try { $catTree = category_tree(); } catch (Throwable $e) {}
 function img_src(string $path): string { if($path==='') return ''; if(preg_match('#^https?://#i',$path)) return $path; if(file_exists(UPLOAD_PATH.'/'.ltrim($path,'/'))) return uploads_url($path); if(file_exists(ROOT_PATH.'/'.ltrim($path,'/'))) return base_url().'/'.ltrim($path,'/'); return uploads_url($path); }
 function home_image_src(string $value, string $default = ''): string {
   if ($value === '') return $default === '' ? '' : base_url().'/'.ltrim($default,'/');
@@ -73,8 +75,11 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
         <div class="nav-item">
           <a href="<?= e($siteUrl) ?>/categories/">Categories <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
-            <?php foreach ($categories as $c): ?>
-              <a href="<?= e($siteUrl) ?>/category/<?= e((string)$c['slug']) ?>/"><?= e((string)$c['name']) ?></a>
+            <?php foreach ($catTree as $c): ?>
+              <a href="<?= e(category_url((string)$c['slug'])) ?>"><?= e((string)$c['name']) ?></a>
+              <?php foreach (($c['children'] ?? []) as $sc): ?>
+                <a class="sub" href="<?= e(category_url((string)$sc['slug'])) ?>"><?= e((string)$sc['name']) ?></a>
+              <?php endforeach; ?>
             <?php endforeach; ?>
           </div>
         </div>
