@@ -266,7 +266,7 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
         <a href="categories/" class="btn-purpose">Explore Collections <span class="arw">→</span></a>
       </div>
       <div class="purpose-visual">
-        <img src="images/purpose-visual.jpg" width="743" height="322" alt="2SB leather riding jacket, gloves and pants with green accents" loading="lazy" />
+        <img src="images/purpose-visual.jpg" srcset="images/purpose-visual.jpg 1x, images/purpose-visual@2x.jpg 2x" width="743" height="322" alt="2SB leather riding jacket, gloves and pants with green accents" loading="lazy" />
       </div>
     </div>
   </section>
