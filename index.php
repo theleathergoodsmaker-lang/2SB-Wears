@@ -261,14 +261,15 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
   </section>
 
   <!-- ================= MANUFACTURING ================= -->
-  <section class="manufacture" id="about">
+  <section class="manufacture about-intro" id="about">
     <div class="manu-media">
       <img src="images/manu.jpg" alt="2SB craftsman stitching leather riding gear" loading="lazy" />
     </div>
     <div class="manu-copy">
-      <h2 class="display"><span>More Than a Label.</span><span class="green">A Manufacturing Partner.</span></h2>
-      <p>From material selection and product development to careful production, 2SB Wears supports your brand with reliable manufacturing and consistent quality.</p>
-      <a href="our-process/" class="btn btn-green">Discover Our Process <span class="arw">→</span></a>
+      <p class="about-eyebrow"><span class="badge-mark" aria-hidden="true"></span>About Us</p>
+      <h2 class="about-display"><span>More Than a Label.</span><span class="green">A Manufacturing Partner.</span></h2>
+      <p>2SB Wears is a motorcycle gear manufacturing partner for brands, wholesalers, distributors and retailers. We develop and produce riding gear with a focus on quality, consistency and clear B2B communication.</p>
+      <a href="about/" class="btn btn-green">Learn More About Us <span class="arw">→</span></a>
     </div>
   </section>
 

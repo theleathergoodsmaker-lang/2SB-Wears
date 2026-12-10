@@ -2547,3 +2547,41 @@ button { font-family: inherit; }
 
   .hero-cta { margin-top: 24px; }
 }
+
+/* ---------- about intro (hero-style) ---------- */
+.about-intro .manu-copy {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ee 100%);
+}
+
+.about-intro .about-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-family: "Barlow Condensed", var(--font-body);
+  font-size: clamp(12px, 1.18vw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #141414;
+}
+
+.about-intro .about-display {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(34px, 3.8vw, 58px);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: #111212;
+}
+
+.about-intro .about-display span { display: block; }
+.about-intro .about-display .green { color: var(--hero-green); }
+
+.about-intro .manu-copy p {
+  color: #4b4f47;
+}
