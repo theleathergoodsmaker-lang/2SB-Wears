@@ -193,19 +193,11 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
           foreach ($homeCats as $c):
             $img = img_src((string)($c['image'] ?? ''));
             $link = 'category/'.rawurlencode((string)$c['slug']).'/';
-            $kids = $c['children'] ?? [];
         ?>
-        <div class="cat-item">
-          <a class="cat-card" href="<?= e($link) ?>">
-            <span class="cat-img"><?php if($img): ?><img src="<?= e($img) ?>" alt="<?= e($c['name']) ?>" loading="lazy" /><?php endif; ?></span>
-            <span class="cat-name"><?= e($c['name']) ?></span>
-          </a>
-          <?php if ($kids): ?>
-          <ul class="cat-sub-list">
-            <?php foreach ($kids as $k): ?><li><a href="category/<?= e(rawurlencode((string)$k['slug'])) ?>/"><?= e((string)$k['name']) ?></a></li><?php endforeach; ?>
-          </ul>
-          <?php endif; ?>
-        </div>
+        <a class="cat-card" href="<?= e($link) ?>">
+          <span class="cat-img"><?php if($img): ?><img src="<?= e($img) ?>" alt="<?= e($c['name']) ?>" loading="lazy" /><?php endif; ?></span>
+          <span class="cat-name"><?= e($c['name']) ?></span>
+        </a>
         <?php endforeach; ?>
       </div>
     </div>
