@@ -16,22 +16,74 @@ function home_image_src(string $value, string $default = ''): string {
   return uploads_url($value);
 }
 $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero.jpg');
+$heroTitleRaw = trim((string)setting('home_hero_title', ''));
+$heroTitleLines = [];
+if ($heroTitleRaw !== '') {
+    foreach (preg_split('/\r\n|\r|\n/', $heroTitleRaw) as $heroLine) {
+        $heroLine = trim($heroLine);
+        if ($heroLine !== '') $heroTitleLines[] = $heroLine;
+    }
+}
+$heroText = trim((string)setting('home_hero_text', ''));
 ?>
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2SB Wears – Ride Hard. Built Right.</title>
+  <title>2SB Wears | Motorcycle Gear Manufacturer – OEM &amp; Private Label</title>
   <meta name="description" content="Motorcycle apparel and riding gear developed and manufactured for brands, distributors and riders. OEM & private label motorcycle gear from 2SB Wears." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="<?= e($siteUrl) ?>/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="<?= e($siteName) ?>" />
+  <meta property="og:title" content="<?= e($siteName) ?> – Motorcycle Gear Manufacturer | OEM &amp; Private Label" />
+  <meta property="og:description" content="B2B motorcycle gear manufacturer producing gloves, jackets, suits, pants and boots for brands, distributors and retailers worldwide. OEM & private label programs." />
+  <meta property="og:url" content="<?= e($siteUrl) ?>/" />
+  <meta property="og:image" content="<?= e($heroImgSrc) ?>" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <?php
+    $homeSameAs = [];
+    foreach (['social_facebook','social_instagram','social_youtube','social_linkedin'] as $sk) {
+        $sv = trim((string)setting($sk, ''));
+        if ($sv !== '') $homeSameAs[] = $sv;
+    }
+    $homeOrg = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        '@id' => $siteUrl . '/#organization',
+        'name' => $siteName,
+        'url' => $siteUrl . '/',
+        'logo' => $siteUrl . '/images/logo.png',
+        'description' => '2SB Wears is a B2B motorcycle gear manufacturer producing gloves, jackets, suits, pants and boots for brands, wholesalers and retailers under OEM and private label programs.',
+        'email' => (string)setting('contact_email', 'info@2sbwears.com'),
+        'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Sialkot', 'addressCountry' => 'PK', 'streetAddress' => (string)setting('contact_address', 'Sialkot, Pakistan')],
+        'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'sales', 'email' => (string)setting('contact_email', 'info@2sbwears.com'), 'areaServed' => 'Worldwide'],
+        'knowsAbout' => ['Motorcycle gloves manufacturing', 'Motorcycle leather jackets', 'OEM manufacturing', 'Private label motorcycle gear'],
+    ];
+    if ($homeSameAs) $homeOrg['sameAs'] = $homeSameAs;
+    $homeSite = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        '@id' => $siteUrl . '/#website',
+        'url' => $siteUrl . '/',
+        'name' => $siteName,
+        'publisher' => ['@id' => $siteUrl . '/#organization'],
+        'inLanguage' => 'en',
+    ];
+  ?>
+  <script type="application/ld+json"><?= json_encode($homeOrg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+  <script type="application/ld+json"><?= json_encode($homeSite, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="<?= e($heroImgSrc) ?>" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/style.css?v=<?= e((string)@filemtime(__DIR__.'/css/style.css')) ?>" />
-  <link rel="icon" type="image/png" href="images/favicon.png" />
-  <link rel="apple-touch-icon" href="images/favicon.png" />
+  <link rel="icon" href="<?= e($siteUrl) ?>/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="<?= e($siteUrl) ?>/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="<?= e($siteUrl) ?>/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="<?= e($siteUrl) ?>/images/apple-touch-icon.png" />
 </head>
 <body>
 
@@ -91,18 +143,19 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
         <a href="our-process/">Our Process</a>
 
         <div class="nav-item">
-          <a href="blog/">Resources <svg class="caret"><use href="#i-caret"/></svg></a>
+          <a href="<?= e($siteUrl) ?>/buyers-guide/">Resources <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
-            <a href="privacy-policy/">Privacy Policy</a>
-            <a href="terms-and-conditions/">Terms &amp; Conditions</a>
-            <a href="blog/">Blogs</a>
+            <a href="<?= e($siteUrl) ?>/buyers-guide/">Buyers Guide</a>
+            <a href="<?= e($siteUrl) ?>/blog/">Blogs</a>
+            <a href="<?= e($siteUrl) ?>/privacy-policy/">Privacy Policy</a>
+            <a href="<?= e($siteUrl) ?>/terms-and-conditions/">Terms &amp; Conditions</a>
           </div>
         </div>
 
         <a href="about/">About</a>
         <a href="contact/">Contact</a>
 
-        <form class="nav-search" role="search" action="#" onsubmit="return false;">
+        <form class="nav-search" role="search" action="<?= e($siteUrl) ?>/categories/" method="get" data-suggest="<?= e($siteUrl) ?>/search-suggest.php">
           <svg aria-hidden="true"><use href="#i-search"/></svg>
           <input type="search" name="q" placeholder="Search products…" aria-label="Search products" autocomplete="off" />
         </form>
@@ -137,14 +190,16 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
 
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="hero-kicker"><span class="k-line"></span><span>Custom</span><span class="k-x">X</span><span>Leather</span><span class="k-line"></span></p>
-
         <h1 class="hero-title">
-          <span>RIDE HARD.</span>
-          <span class="green">BUILT RIGHT.</span>
+          <span class="sr-only">2SB Wears — Motorcycle Gear Manufacturer for OEM and Private Label Brands</span>
+          <?php foreach ($heroTitleLines as $hi => $heroLine): ?>
+            <span<?= $hi === 1 ? ' class="green"' : '' ?>><?= e($heroLine) ?></span>
+          <?php endforeach; ?>
         </h1>
 
-        <p class="hero-sub">Premium Leather Jackets, Gloves &amp; More<br />&mdash; Crafted for Performance, Styled for You.</p>
+        <?php if ($heroText !== ''): ?>
+        <p class="hero-sub"><?= nl2br(e($heroText)) ?></p>
+        <?php endif; ?>
 
         <div class="hero-feats">
           <div class="hero-feature">
@@ -171,6 +226,24 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
       </div>
     </div>
   </section>
+
+  <!-- ================= HERO TICKER ================= -->
+  <div class="hero-ticker" aria-label="Key highlights">
+    <div class="hero-ticker-track">
+      <div class="hero-ticker-group">
+        <span class="hero-ticker-item"><span class="hero-ticker-dot" aria-hidden="true"></span>Premium Motorcycle Gear Manufacturer</span>
+        <span class="hero-ticker-item"><span class="hero-ticker-dot" aria-hidden="true"></span>Motorbike Gloves, Jackets, Shoes &amp; Suits</span>
+        <span class="hero-ticker-item"><span class="hero-ticker-dot" aria-hidden="true"></span>Custom Designs &amp; Private Label Manufacturing</span>
+        <span class="hero-ticker-item"><span class="hero-ticker-dot" aria-hidden="true"></span>OEM &amp; Wholesale Supply Worldwide</span>
+      </div>
+      <div class="hero-ticker-group" aria-hidden="true">
+        <span class="hero-ticker-item"><span class="hero-ticker-dot" aria-hidden="true"></span>Premium Motorcycle Gear Manufacturer</span>
+        <span class="hero-ticker-item"><span class="hero-ticker-dot" aria-hidden="true"></span>Motorbike Gloves, Jackets, Shoes &amp; Suits</span>
+        <span class="hero-ticker-item"><span class="hero-ticker-dot" aria-hidden="true"></span>Custom Designs &amp; Private Label Manufacturing</span>
+        <span class="hero-ticker-item"><span class="hero-ticker-dot" aria-hidden="true"></span>OEM &amp; Wholesale Supply Worldwide</span>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= CATEGORIES ================= -->
   <section class="section categories" id="collections">
@@ -218,6 +291,28 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
 
         <div class="mfg-viewport" id="mfgViewport">
           <div class="mfg-track">
+            <?php
+              $mfgItems = [];
+              try { $mfgItems = db_all("SELECT * FROM carousel_items WHERE section='manufacturing' AND status='active' ORDER BY sort_order ASC, id ASC"); } catch (Throwable $e) {}
+            ?>
+            <?php if ($mfgItems): foreach ($mfgItems as $it): $isVid = ((string)$it['media_type'] === 'video'); $msrc = home_image_src((string)$it['media_path']); $psrc = !empty($it['poster_path']) ? home_image_src((string)$it['poster_path']) : ''; ?>
+            <article class="mfg-card">
+              <div class="mfg-media">
+                <?php if ($isVid): ?>
+                  <video src="<?= e($msrc) ?>"<?= $psrc !== '' ? ' poster="' . e($psrc) . '"' : '' ?> muted loop playsinline preload="metadata" data-mfg-video="1"></video>
+                <?php else: ?>
+                  <img src="<?= e($msrc) ?>" alt="<?= e((string)($it['alt_text'] ?: $it['title'])) ?>" loading="lazy" />
+                <?php endif; ?>
+              </div>
+              <?php if (!empty($it['title']) || !empty($it['caption'])): ?>
+              <div class="mfg-body">
+                <span class="mfg-icon"><svg><use href="#i-<?= e((string)$it['icon']) ?>"/></svg></span>
+                <?php if (!empty($it['title'])): ?><h3><?= e((string)$it['title']) ?></h3><?php endif; ?>
+                <?php if (!empty($it['caption'])): ?><p><?= e((string)$it['caption']) ?></p><?php endif; ?>
+              </div>
+              <?php endif; ?>
+            </article>
+            <?php endforeach; else: ?>
             <article class="mfg-card">
               <div class="mfg-media"><img src="<?= e(home_image_src((string)setting('home_carousel_image_1',''), 'images/mat-2.jpg')) ?>" alt="Premium leather selection" loading="lazy" /></div>
               <div class="mfg-body">
@@ -253,6 +348,7 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
                 <p>Every product is thoroughly checked for top quality.</p>
               </div>
             </article>
+          <?php endif; ?>
           </div>
         </div>
 
@@ -330,11 +426,13 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
   <section class="brand-band">
     <div class="brand-media">
       <img src="images/brand.jpg" alt="Leather riding jackets on a rail" loading="lazy" />
-      <span class="brand-slash"></span>
     </div>
+    <span class="brand-streak" aria-hidden="true"></span>
+    <span class="brand-streak b2" aria-hidden="true"></span>
+    <span class="brand-corner" aria-hidden="true"></span>
     <div class="brand-copy">
       <h2 class="display"><span>Your Brand.</span><span class="green">Our Manufacturing.</span></h2>
-      <p>OEM &amp; ODM services for brands, wholesalers and retailers.</p>
+      <p>Custom leather gear with unmatched quality, designed for performance and style.</p>
       <a href="request-a-quote/" class="btn btn-green">Start a Project <span class="arw">→</span></a>
     </div>
   </section>
@@ -466,7 +564,7 @@ $heroImgSrc = home_image_src((string)setting('home_hero_image',''), 'images/hero
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=<?= (int)@filemtime(ROOT_PATH.'/js/main.js') ?>"></script>
 
 <?php $wa = preg_replace('/[^0-9]/','', (string)setting('whatsapp', setting('contact_phone', ''))); if($wa!==''): ?>
 <a class="whatsapp-float" href="https://wa.me/<?= e($wa) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">

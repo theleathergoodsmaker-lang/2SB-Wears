@@ -132,6 +132,22 @@ function upload_image(array $file, string $subdir = 'images', array $allowed = [
     return ['path' => $rel, 'name' => $name, 'width' => $w, 'height' => $h];
 }
 
+function upload_video(array $file, string $subdir = 'videos', array $allowed = ['mp4','webm','ogv','ogg','mov']): ?array {
+    $err = (int)($file['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($err === UPLOAD_ERR_NO_FILE) return null;
+    if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) throw new RuntimeException('Video is too large for the server limit (upload_max_filesize: ' . ini_get('upload_max_filesize') . ', post_max_size: ' . ini_get('post_max_size') . '). Please upload a smaller video.');
+    if ($err !== UPLOAD_ERR_OK) throw new RuntimeException('Upload failed (error code ' . $err . ').');
+    $orig = (string)$file['name'];
+    $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
+    if (!in_array($ext, $allowed, true)) throw new RuntimeException('Invalid video type. Allowed: ' . implode(', ', $allowed) . '.');
+    if (($file['size'] ?? 0) > 100 * 1024 * 1024) throw new RuntimeException('Video too large (max 100MB).');
+    $dir = ensure_upload_dir($subdir);
+    $name = safe_filename($orig);
+    $dest = $dir . '/' . $name;
+    if (!move_uploaded_file($file['tmp_name'], $dest)) throw new RuntimeException('Could not save upload.');
+    return ['path' => trim($subdir, '/\\') . '/' . $name, 'name' => $name, 'size' => (int)$file['size']];
+}
+
 function delete_upload(?string $rel): void {
     if (!$rel) return;
     $rel = str_replace(['..', '\\'], ['', '/'], $rel);
@@ -265,6 +281,10 @@ function category_url(string $slug): string {
     return base_url() . '/category/' . rawurlencode($slug) . '/';
 }
 
+function product_url(string $slug): string {
+    return base_url() . '/product/' . rawurlencode($slug) . '/';
+}
+
 function get_menu_tree(): array {
     try {
         $rows = db_all("SELECT * FROM menu_items WHERE is_active=1 ORDER BY sort_order ASC, id ASC");
@@ -311,3 +331,117 @@ function menu_url(string $url): string {
     return base_url() . '/' . ltrim($url, '/');
 }
 
+
+/* ---------- site search ---------- */
+function search_normalize(string $s): string {
+    $s = mb_strtolower(trim($s));
+    $s = preg_replace('/[^\p{L}\p{N}\s]+/u', ' ', $s) ?? '';
+    $s = preg_replace('/\s+/u', ' ', $s) ?? '';
+    return trim($s);
+}
+
+function search_products(string $q, int $limit = 0): array {
+    $norm = search_normalize($q);
+    if ($norm === '') return [];
+    $tokens = array_values(array_filter(explode(' ', $norm), fn($t) => mb_strlen($t) >= 2));
+    $rows = db_all("SELECT p.id, p.name, p.slug, p.category_id, p.short_description, p.description, p.focus_keyword, p.moq,
+        c.name AS category_name, c.slug AS category_slug,
+        (SELECT image_path FROM product_images pi WHERE pi.product_id=p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS thumb,
+        (SELECT alt_text FROM product_images pi WHERE pi.product_id=p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS thumb_alt
+        FROM products p LEFT JOIN categories c ON c.id=p.category_id
+        WHERE p.status='published'");
+    $out = [];
+    foreach ($rows as $r) {
+        $name = mb_strtolower((string)$r['name']);
+        $kw = mb_strtolower((string)$r['focus_keyword']);
+        $cat = mb_strtolower((string)$r['category_name']);
+        $desc = mb_strtolower(strip_tags((string)($r['short_description'] ?: $r['description'])));
+        $words = preg_split('/\s+/', $name) ?: [];
+        $score = 0.0;
+
+        if ($name === $norm) $score += 120;
+        if ($name !== '' && mb_strpos($name, $norm) !== false) $score += 60;
+        if ($kw !== '' && mb_strpos($kw, $norm) !== false) $score += 46;
+        if ($cat !== '' && mb_strpos($cat, $norm) !== false) $score += 30;
+        if ($desc !== '' && mb_strpos($desc, $norm) !== false) $score += 16;
+
+        foreach ($tokens as $t) {
+            $tl = mb_strlen($t);
+            if ($tl < 3) continue;
+            if (mb_strpos($name, $t) !== false) $score += 20;
+            if ($kw !== '' && mb_strpos($kw, $t) !== false) $score += 15;
+            if ($cat !== '' && mb_strpos($cat, $t) !== false) $score += 9;
+            if ($desc !== '' && mb_strpos($desc, $t) !== false) $score += 5;
+            foreach ($words as $w) {
+                if (mb_strlen($w) < 4) continue;
+                $lev = levenshtein($t, $w);
+                if ($lev === 0) continue;
+                if ($lev <= 2) $score += 16 - ($lev * 4);
+                elseif ($lev === 3 && $tl >= 6) $score += 2;
+            }
+            similar_text($t, $name, $pct);
+            if ($pct >= 62) $score += ($pct - 55) * 0.7;
+        }
+
+        if ($score >= 8) {
+            $r['score'] = round($score, 2);
+            $out[] = $r;
+        }
+    }
+    usort($out, function ($a, $b) {
+        if ($b['score'] == $a['score']) return strcmp((string)$a['name'], (string)$b['name']);
+        return $b['score'] <=> $a['score'];
+    });
+    return $limit > 0 ? array_slice($out, 0, $limit) : $out;
+}
+function search_categories(string $q, int $limit = 6): array {
+    $norm = search_normalize($q);
+    if ($norm === '') return [];
+    $hyphen = str_replace(' ', '-', $norm);
+    $tokens = array_values(array_filter(explode(' ', $norm), fn($t) => mb_strlen($t) >= 2));
+    $rows = db_all("SELECT c.id, c.name, c.slug,
+        (SELECT COUNT(*) FROM products p WHERE p.category_id=c.id AND p.status='published') AS cnt
+        FROM categories c");
+    $out = [];
+    foreach ($rows as $r) {
+        $name = mb_strtolower((string)$r['name']);
+        $slug = mb_strtolower((string)$r['slug']);
+        $words = preg_split('/\s+/', $name) ?: [];
+        $score = 0.0;
+        if ($name === $norm) $score += 100;
+        elseif (mb_strpos($name, $norm) !== false) $score += 60;
+        if ($hyphen !== '' && mb_strpos($slug, $hyphen) !== false) $score += 50;
+        foreach ($tokens as $t) {
+            if (mb_strpos($name, $t) !== false) $score += 18;
+            if (mb_strpos($slug, $t) !== false) $score += 12;
+            foreach ($words as $w) {
+                if (mb_strlen($w) < 4) continue;
+                $lev = levenshtein($t, $w);
+                if ($lev > 0 && $lev <= 2) $score += 14 - ($lev * 4);
+            }
+            similar_text($t, $name, $pct);
+            if ($pct >= 62) $score += ($pct - 55) * 0.6;
+        }
+        if ($score >= 18) {
+            $r['score'] = round($score, 2);
+            $r['cnt'] = (int)$r['cnt'];
+            $out[] = $r;
+        }
+    }
+    usort($out, function ($a, $b) {
+        if ($b['score'] == $a['score']) return $b['cnt'] <=> $a['cnt'];
+        return $b['score'] <=> $a['score'];
+    });
+    return $limit > 0 ? array_slice($out, 0, $limit) : $out;
+}
+
+function search_popular_products(int $limit = 4): array {
+    return db_all("SELECT p.id, p.name, p.slug, p.moq, p.category_id,
+        c.name AS category_name, c.slug AS category_slug,
+        (SELECT image_path FROM product_images pi WHERE pi.product_id=p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS thumb,
+        (SELECT alt_text FROM product_images pi WHERE pi.product_id=p.id ORDER BY pi.is_primary DESC, pi.sort_order ASC, pi.id ASC LIMIT 1) AS thumb_alt
+        FROM products p LEFT JOIN categories c ON c.id=p.category_id
+        WHERE p.status='published'
+        ORDER BY p.is_featured DESC, p.sort_order ASC, p.id DESC
+        LIMIT " . max(1, $limit));
+}

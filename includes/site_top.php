@@ -21,6 +21,29 @@ try { $catsNav = category_tree(); } catch(Throwable $e){}
   <meta name="description" content="<?= e($metaDesc) ?>">
   <meta name="robots" content="<?= e($robotsMeta) ?>">
   <link rel="canonical" href="<?= e($canonical) ?>">
+  <?php
+    $orgSameAs = [];
+    foreach (['social_facebook', 'social_instagram', 'social_youtube', 'social_linkedin'] as $orgSk) {
+        $orgSv = trim((string)setting($orgSk, ''));
+        if ($orgSv !== '') $orgSameAs[] = $orgSv;
+    }
+    $orgSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        '@id' => $siteUrl . '/#organization',
+        'name' => $siteName,
+        'url' => $siteUrl,
+        'logo' => $siteUrl . '/images/logo.png',
+        'description' => '2SB Wears is a B2B motorcycle gear manufacturer producing gloves, jackets, suits, pants and boots for brands, wholesalers and retailers under OEM and private label programs.',
+        'email' => (string)setting('contact_email', 'info@2sbwears.com'),
+        'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Sialkot', 'addressCountry' => 'PK', 'streetAddress' => (string)setting('contact_address', 'Sialkot, Pakistan')],
+        'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'sales', 'email' => (string)setting('contact_email', 'info@2sbwears.com'), 'areaServed' => 'Worldwide', 'availableLanguage' => ['English']],
+        'knowsAbout' => ['Motorcycle gloves manufacturing', 'Motorcycle leather jackets', 'OEM manufacturing', 'Private label motorcycle gear'],
+    ];
+    if ($orgSameAs) $orgSchema['sameAs'] = $orgSameAs;
+  ?>
+  <script type="application/ld+json"><?= json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+  <meta property="og:site_name" content="<?= e($siteName) ?>">
   <meta property="og:type" content="<?= e($ogType) ?>">
   <meta property="og:title" content="<?= e($metaTitle) ?>">
   <meta property="og:description" content="<?= e($metaDesc) ?>">
@@ -44,8 +67,18 @@ try { $catsNav = category_tree(); } catch(Throwable $e){}
     .grid-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
     .p-card{background:#fff;border:1px solid #e6e8e2;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.04);text-decoration:none;color:inherit;display:block}
     .p-card img{width:100%;aspect-ratio:4/4.8;object-fit:cover;display:block;background:#f2f2f2}
+    .subcat-grid .p-card img{aspect-ratio:1/1}
+    .product-grid .p-card img{aspect-ratio:1/1;object-fit:contain;background:#fff}
     .p-card-body{padding:16px}.p-card h3{margin:0 0 6px;font:700 18px/1.25 Montserrat,Arial,sans-serif;color:#181a17}
     .p-card p{margin:0;color:#666b62;font-size:13px;line-height:1.6}
+    .p-card:not(:has(img)){display:flex;flex-direction:column;justify-content:space-between;min-height:210px;background:linear-gradient(145deg,#1c2217,#2c3623);border-color:#2c3623}
+    .p-card:not(:has(img))::before{content:"2SB WEARS";font:800 11px/1 Montserrat,Arial,sans-serif;letter-spacing:.2em;color:rgba(217,233,192,.45);padding:18px 18px 0;display:block}
+    .product-grid .p-card:not(:has(img)){justify-content:flex-start;min-height:0}
+    .product-grid .p-card:not(:has(img))::before{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;width:100%;padding:0;font-size:13px;letter-spacing:.24em}
+    .p-card:not(:has(img)) .p-card-body{padding-top:12px}
+    .p-card:not(:has(img)) h3{color:#fff}
+    .p-card:not(:has(img)) p{color:#b9c0ab}
+    .p-card:not(:has(img)) .p-tag{background:rgba(167,215,90,.16);color:#d9e9c0}
     .p-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.p-tag{font-size:10px;font-weight:700;padding:5px 8px;border-radius:999px;background:#eef6e2;color:#567a12;text-transform:uppercase;letter-spacing:.04em}
     .prose{background:#fff;border:1px solid #e6e8e2;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
     .prose h2,.prose h3{font-family:Montserrat,Arial,sans-serif;color:#181a17}.prose p,.prose li{color:#444843;line-height:1.8}.prose img{max-width:100%;height:auto;border-radius:10px}
@@ -59,8 +92,10 @@ try { $catsNav = category_tree(); } catch(Throwable $e){}
     @media(max-width:640px){.grid-products,.form-grid{grid-template-columns:1fr}.page-hero h1{font-size:32px}}
   </style>
   <?php if (!empty($extraHead)) echo $extraHead; ?>
-  <link rel="icon" type="image/png" href="<?= e($siteUrl) ?>/images/favicon.png" />
-  <link rel="apple-touch-icon" href="<?= e($siteUrl) ?>/images/favicon.png" />
+  <link rel="icon" href="<?= e($siteUrl) ?>/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="<?= e($siteUrl) ?>/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="<?= e($siteUrl) ?>/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="<?= e($siteUrl) ?>/images/apple-touch-icon.png" />
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -105,8 +140,9 @@ try { $catsNav = category_tree(); } catch(Throwable $e){}
         <a href="<?= e($siteUrl) ?>/our-process/" class="<?= ($activeNav ?? '')==='process'?'active':'' ?>">Our Process</a>
 
         <div class="nav-item">
-          <a href="<?= e($siteUrl) ?>/blog/">Resources <svg class="caret"><use href="#i-caret"/></svg></a>
+          <a href="<?= e($siteUrl) ?>/buyers-guide/" class="<?= ($activeNav ?? '')==='resources'?'active':'' ?>">Resources <svg class="caret"><use href="#i-caret"/></svg></a>
           <div class="dropdown">
+            <a href="<?= e($siteUrl) ?>/buyers-guide/">Buyers Guide</a>
             <a href="<?= e($siteUrl) ?>/blog/">Blogs</a>
             <a href="<?= e($siteUrl) ?>/privacy-policy/">Privacy Policy</a>
             <a href="<?= e($siteUrl) ?>/terms-and-conditions/">Terms &amp; Conditions</a>
@@ -116,7 +152,7 @@ try { $catsNav = category_tree(); } catch(Throwable $e){}
         <a href="<?= e($siteUrl) ?>/about/" class="<?= ($activeNav ?? '')==='about'?'active':'' ?>">About</a>
         <a href="<?= e($siteUrl) ?>/contact/" class="<?= ($activeNav ?? '')==='contact'?'active':'' ?>">Contact</a>
 
-        <form class="nav-search" role="search" action="<?= e($siteUrl) ?>/categories/" method="get">
+        <form class="nav-search" role="search" action="<?= e($siteUrl) ?>/categories/" method="get" data-suggest="<?= e($siteUrl) ?>/search-suggest.php">
           <svg aria-hidden="true"><use href="#i-search"/></svg>
           <input type="search" name="q" placeholder="Search products" aria-label="Search products" autocomplete="off" />
         </form>

@@ -16,6 +16,7 @@ if ($isLocal) {
     define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
     define('DB_NAME', getenv('DB_NAME') ?: 'sbwears_web');
     define('DB_USER', getenv('DB_USER') ?: 'sbwears_web');
+    // Set the production database password through the DB_PASS environment variable.
     define('DB_PASS', getenv('DB_PASS') ?: '');
     define('DB_PORT', getenv('DB_PORT') ?: '3306');
 }
@@ -26,7 +27,7 @@ if (!empty($_SERVER['HTTP_HOST'])) {
     $script = str_replace('\\','/', (string)($_SERVER['SCRIPT_NAME'] ?? ''));
     $basePath = '';
     if (preg_match('#^(.*?)/admin(/|$)#', $script, $m)) $basePath = $m[1];
-    elseif (preg_match('#^(.*?)/(?:index\\.php|category\\.php|product\\.php|blog\\.php|blog-post\\.php|page\\.php|contact\\.php|contact-submit\\.php|sitemap\\.php|robots\\.php|shop\\.php|about\\.php|our-process\\.php|manufacturing\\.php|oem-private-label\\.php|bulk-orders\\.php|partnerships\\.php|request-a-quote\\.php|privacy-policy\\.php|terms-and-conditions\\.php|html-sitemap\\.php|404\\.php)$#', $script, $m)) $basePath = $m[1];
+    elseif (preg_match('#^(.*?)/(?:index\\.php|category\\.php|product\\.php|blog\\.php|blog-post\\.php|page\\.php|contact\\.php|contact-submit\\.php|sitemap\\.php|robots\\.php|shop\\.php|about\\.php|our-process\\.php|manufacturing\\.php|oem-private-label\\.php|bulk-orders\\.php|buyers-guide\\.php|partnerships\\.php|request-a-quote\\.php|privacy-policy\\.php|terms-and-conditions\\.php|html-sitemap\\.php|404\\.php)$#', $script, $m)) $basePath = $m[1];
     else $basePath = rtrim(dirname($script), '/');
     if ($basePath === '/' || $basePath === '.') $basePath = '';
     $defaultBase = $scheme . '://' . $_SERVER['HTTP_HOST'] . $basePath;

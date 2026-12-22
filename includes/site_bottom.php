@@ -36,6 +36,7 @@ $siteUrl = $siteUrl ?? base_url();
           <li><a href="<?= e($siteUrl) ?>/manufacturing/">Manufacturing</a></li>
           <li><a href="<?= e($siteUrl) ?>/oem-private-label/">OEM / Private Label</a></li>
           <li><a href="<?= e($siteUrl) ?>/bulk-orders/">Bulk Orders</a></li>
+          <li><a href="<?= e($siteUrl) ?>/buyers-guide/">Buyers Guide</a></li>
           <li><a href="<?= e($siteUrl) ?>/partnerships/">Partnerships</a></li>
           <li><a href="<?= e($siteUrl) ?>/blog/">Blog</a></li>
         </ul>
@@ -60,7 +61,7 @@ $siteUrl = $siteUrl ?? base_url();
       </div>
     </div>
   </footer>
-  <script src="<?= e($siteUrl) ?>/js/main.js"></script>
+  <script src="<?= e($siteUrl) ?>/js/main.js?v=<?= (int)@filemtime(ROOT_PATH.'/js/main.js') ?>"></script>
 
 <?php $wa = preg_replace('/[^0-9]/','', (string)setting('whatsapp', setting('contact_phone', ''))); if($wa!==''): ?>
 <a class="whatsapp-float" href="https://wa.me/<?= e($wa) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">

@@ -48,14 +48,26 @@ $rows = db_all("SELECT p.*, c.name AS category_name,
     <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>MOQ</th><th>Status</th><th>SEO</th><th>Updated</th><th>Actions</th></tr></thead>
     <tbody>
       <?php if (!$rows): ?><tr><td colspan="8" class="muted">No products found.</td></tr><?php endif; ?>
-      <?php foreach ($rows as $r): $seoOk = trim((string)$r['seo_title'])!=='' && trim((string)$r['meta_description'])!==''; ?>
+      <?php foreach ($rows as $r):
+        $hasT = trim((string)$r['seo_title']) !== '';
+        $hasM = trim((string)$r['meta_description']) !== '';
+        $hasK = trim((string)($r['focus_keyword'] ?? '')) !== '';
+        $hasF = trim((string)($r['faq_json'] ?? '')) !== '';
+        $seoParts = (int)$hasT + (int)$hasM + (int)$hasK + (int)$hasF;
+        $seoState = $seoParts === 4 ? 'good' : ($seoParts >= 2 ? 'partial' : 'missing');
+      ?>
       <tr>
         <td><?php if (!empty($r['thumb'])): ?><img class="thumb" src="<?= e(uploads_url($r['thumb'])) ?>" alt=""><?php else: ?><span class="muted">—</span><?php endif; ?></td>
         <td><strong><?= e($r['name']) ?></strong><div class="muted" style="font-size:11px;"><?= e($r['slug']) ?></div></td>
         <td><?php $catPaths = $catPaths ?? category_flat_options(); ?><?= e($catPaths[(int)($r['category_id'] ?? 0)]['path'] ?? ($r['category_name'] ?: '-')) ?></td>
         <td><?= e($r['moq'] ?: '—') ?></td>
         <td><?= status_badge($r['status']) ?></td>
-        <td><?= $seoOk ? status_badge('active') : status_badge('draft') ?></td>
+        <td>
+          <?php if ($seoState === 'good'): ?><span class="badge badge-green" title="Title, meta, focus keyword and FAQs set">Good</span>
+          <?php elseif ($seoState === 'partial'): ?><span class="badge badge-amber" title="Some SEO fields missing">Partial</span>
+          <?php else: ?><span class="badge badge-gray" title="SEO fields missing">Missing</span><?php endif; ?>
+          <div class="muted" style="font-size:10.5px;margin-top:3px;">Title <?= mb_strlen(trim((string)$r['seo_title'])) ?>/65 · Meta <?= mb_strlen(trim((string)$r['meta_description'])) ?>/160</div>
+        </td>
         <td class="muted"><?= e(date('M j, Y', strtotime($r['updated_at']))) ?></td>
         <td><div class="actions">
           <a class="btn btn-outline btn-sm" href="<?= e(ADMIN_URL) ?>/product-edit/?id=<?= (int)$r['id'] ?>">Edit</a>

@@ -21,6 +21,7 @@ require __DIR__ . '/includes/site_top.php';
   <li><a href="manufacturing/">Manufacturing</a></li>
   <li><a href="oem-private-label/">OEM / Private Label</a></li>
   <li><a href="bulk-orders/">Bulk Orders</a></li>
+  <li><a href="buyers-guide/">Buyers Guide</a></li>
   <li><a href="partnerships/">Partnerships</a></li>
   <li><a href="request-a-quote/">Request a Quote</a></li>
   <li><a href="contact/">Contact</a></li>

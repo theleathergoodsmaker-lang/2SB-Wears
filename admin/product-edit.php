@@ -35,6 +35,19 @@ if (is_post()) {
     $schema_json = trim((string)$_POST['schema_json']);
     $index_status = ($_POST['index_status'] ?? 'index') === 'noindex' ? 'noindex' : 'index';
     $sort_order = (int)($_POST['sort_order'] ?? 0);
+    $focus_keyword = trim((string)($_POST['focus_keyword'] ?? ''));
+    // FAQ repeater -> JSON
+    $faqRows = [];
+    $faqQ = $_POST['faq_q'] ?? [];
+    $faqA = $_POST['faq_a'] ?? [];
+    if (is_array($faqQ)) {
+        foreach ($faqQ as $fi => $fq) {
+            $fq = trim((string)$fq);
+            $fa = trim((string)($faqA[$fi] ?? ''));
+            if ($fq !== '' && $fa !== '') $faqRows[] = ['q' => $fq, 'a' => $fa];
+        }
+    }
+    $faq_json = $faqRows ? json_encode($faqRows, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null;
     $related_ids = array_values(array_filter(array_map('intval', $_POST['related_ids'] ?? []), fn($v)=>$v>0 && $v!==$id));
 
     if ($name === '') $errors[] = 'Product name is required.';
@@ -44,13 +57,13 @@ if (is_post()) {
 
     if (!$errors) {
         if ($row) {
-            db_exec('UPDATE products SET category_id=?,name=?,slug=?,short_description=?,description=?,features=?,materials=?,colors=?,customization_options=?,moq=?,oem_private_label=?,status=?,publish_at=?,is_featured=?,seo_title=?,meta_description=?,canonical_url=?,og_title=?,og_description=?,schema_json=?,index_status=?,sort_order=?,updated_at=? WHERE id=?',
-                [$category_id,$name,$slug,$short_description,$description,$features,$materials,$colors,$customization_options,$moq,$oem_private_label,$status,$publish_at,$is_featured,$seo_title,$meta_description,$canonical_url,$og_title,$og_description,$schema_json,$index_status,$sort_order,now_iso(),$id]);
+            db_exec('UPDATE products SET category_id=?,name=?,slug=?,short_description=?,description=?,features=?,materials=?,colors=?,customization_options=?,moq=?,oem_private_label=?,status=?,publish_at=?,is_featured=?,seo_title=?,meta_description=?,canonical_url=?,og_title=?,og_description=?,schema_json=?,focus_keyword=?,faq_json=?,index_status=?,sort_order=?,updated_at=? WHERE id=?',
+                [$category_id,$name,$slug,$short_description,$description,$features,$materials,$colors,$customization_options,$moq,$oem_private_label,$status,$publish_at,$is_featured,$seo_title,$meta_description,$canonical_url,$og_title,$og_description,$schema_json,$focus_keyword,$faq_json,$index_status,$sort_order,now_iso(),$id]);
             log_activity('update','product',$id,'Updated product: '.$name);
             flash('success','Product updated.');
         } else {
-            $id = db_insert('INSERT INTO products (category_id,name,slug,short_description,description,features,materials,colors,customization_options,moq,oem_private_label,status,publish_at,is_featured,seo_title,meta_description,canonical_url,og_title,og_description,schema_json,index_status,sort_order,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                [$category_id,$name,$slug,$short_description,$description,$features,$materials,$colors,$customization_options,$moq,$oem_private_label,$status,$publish_at,$is_featured,$seo_title,$meta_description,$canonical_url,$og_title,$og_description,$schema_json,$index_status,$sort_order,now_iso(),now_iso()]);
+            $id = db_insert('INSERT INTO products (category_id,name,slug,short_description,description,features,materials,colors,customization_options,moq,oem_private_label,status,publish_at,is_featured,seo_title,meta_description,canonical_url,og_title,og_description,schema_json,focus_keyword,faq_json,index_status,sort_order,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                [$category_id,$name,$slug,$short_description,$description,$features,$materials,$colors,$customization_options,$moq,$oem_private_label,$status,$publish_at,$is_featured,$seo_title,$meta_description,$canonical_url,$og_title,$og_description,$schema_json,$focus_keyword,$faq_json,$index_status,$sort_order,now_iso(),now_iso()]);
             log_activity('create','product',$id,'Created product: '.$name);
             flash('success','Product created.');
         }
@@ -121,20 +134,47 @@ if (is_post()) {
 $pageTitle = $row ? 'Edit Product' : 'Add Product';
 $pageSub = 'Product details, B2B options, images and SEO.';
 $categoryOptions = category_flat_options();
-$allProducts = db_all('SELECT id,name FROM products WHERE id<>? ORDER BY name ASC', [$id]);
+$catIdForRelated = (int)($row['category_id'] ?? 0);
+$allProducts = db_all('SELECT id,name,category_id FROM products WHERE id<>? ORDER BY category_id ASC, name ASC', [$id]);
 $images = $id ? db_all('SELECT * FROM product_images WHERE product_id=? ORDER BY is_primary DESC, sort_order ASC, id ASC', [$id]) : [];
 $related = $id ? array_column(db_all('SELECT related_product_id FROM product_related WHERE product_id=?', [$id]), 'related_product_id') : [];
 require_once __DIR__ . '/_layout_top.php';
 
+/* existing FAQ rows (repeater) */
+$faqExisting = [];
+if (!empty($row['faq_json'])) {
+    $dec = json_decode((string)$row['faq_json'], true);
+    if (is_array($dec)) {
+        foreach ($dec as $f) {
+            $fq = trim((string)($f['q'] ?? '')); $fa = trim((string)($f['a'] ?? ''));
+            if ($fq !== '' && $fa !== '') $faqExisting[] = ['q'=>$fq,'a'=>$fa];
+        }
+    }
+}
+if (!$faqExisting) $faqExisting = [['q'=>'','a'=>'']];
+
 // SEO checklist
 $seoChecks = [];
+$fkw = trim((string)($row['focus_keyword'] ?? ''));
+$st = trim((string)($row['seo_title'] ?? ''));
+$md = trim((string)($row['meta_description'] ?? ''));
+$descLen = strlen(strip_tags((string)($row['description'] ?? '')));
+$featureCount = count(array_filter(array_map('trim', preg_split('/\r?\n/', (string)($row['features'] ?? ''))), fn($v)=>$v!==''));
 $seoChecks[] = ['ok'=>trim((string)($row['seo_title'] ?? ''))!=='', 'label'=>'SEO title is set'];
+$seoChecks[] = ['ok'=>mb_strlen($st) >= 30 && mb_strlen($st) <= 65, 'label'=>'Title length 30–65 characters ('.mb_strlen($st).')'];
 $seoChecks[] = ['ok'=>trim((string)($row['meta_description'] ?? ''))!=='', 'label'=>'Meta description is set'];
+$seoChecks[] = ['ok'=>mb_strlen($md) >= 120 && mb_strlen($md) <= 160, 'label'=>'Meta length 120–160 characters ('.mb_strlen($md).')'];
+$seoChecks[] = ['ok'=>$fkw !== '', 'label'=>'Focus keyword is set'];
+$seoChecks[] = ['ok'=>$fkw !== '' && (stripos($st, $fkw) !== false), 'label'=>'Focus keyword in SEO title'];
+$seoChecks[] = ['ok'=>$fkw !== '' && (stripos($md, $fkw) !== false), 'label'=>'Focus keyword in meta description'];
+$seoChecks[] = ['ok'=>$descLen >= 300, 'label'=>'Full description 300+ characters ('.$descLen.')'];
+$seoChecks[] = ['ok'=>$featureCount >= 4, 'label'=>'4+ features / specifications ('.$featureCount.')'];
+$seoChecks[] = ['ok'=>count($faqExisting) >= 3, 'label'=>'3+ FAQs for FAQ schema ('.count(array_filter($faqExisting, fn($f)=>$f['q']!=='' && $f['a']!=='')).')'];
 $seoChecks[] = ['ok'=>trim((string)($row['slug'] ?? ''))!=='', 'label'=>'SEO-friendly slug is set'];
 $seoChecks[] = ['ok'=>trim((string)($row['short_description'] ?? ''))!=='', 'label'=>'Short description is set'];
 $seoChecks[] = ['ok'=>count($images)>0, 'label'=>'Product has at least one image'];
-$seoChecks[] = ['ok'=>count(array_filter($images, fn($im)=>trim((string)$im['alt_text'])!=='')) === count($images) && count($images)>0, 'label'=>'All product images have ALT text'];
-$seoScore = count($images) === 0 ? (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/max(1,count($seoChecks)))*100) : (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($seoChecks))*100);
+$seoChecks[] = ['ok'=>count($images)>0 && count(array_filter($images, fn($im)=>trim((string)$im['alt_text'])!=='')) === count($images), 'label'=>'All product images have ALT text'];
+$seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($seoChecks))*100);
 ?>
 <div class="split">
 <div>
@@ -144,9 +184,9 @@ $seoScore = count($images) === 0 ? (int)round((count(array_filter($seoChecks,fn(
 <form method="post" enctype="multipart/form-data">
   <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$id ?>">
   <div class="form-grid">
-    <div class="field"><label>Product Name *</label><input type="text" name="name" required value="<?= e((string)($row['name'] ?? '')) ?>"></div>
+    <div class="field"><label>Product Name *</label><input type="text" name="name" id="product_name" required value="<?= e((string)($row['name'] ?? '')) ?>"></div>
     <div class="field"><label>URL Slug</label><input type="text" name="slug" value="<?= e((string)($row['slug'] ?? '')) ?>" placeholder="auto-from-name"></div>
-    <div class="field"><label>Category</label><select name="category_id"><option value="">— Select —</option><?php foreach($categoryOptions as $cid => $copt): ?><option value="<?= (int)$cid ?>" <?= ((int)($row['category_id'] ?? 0)===(int)$cid)?'selected':'' ?>><?= e((string)$copt['path']) ?></option><?php endforeach; ?></select></div>
+    <div class="field"><label>Category</label><select name="category_id" id="category_id"><option value="">— Select —</option><?php foreach($categoryOptions as $cid => $copt): ?><option value="<?= (int)$cid ?>" <?= ((int)($row['category_id'] ?? 0)===(int)$cid)?'selected':'' ?>><?= e((string)$copt['path']) ?></option><?php endforeach; ?></select></div>
     <div class="field"><label>Status</label><select name="status"><?php foreach(['draft','published','scheduled'] as $s): ?><option value="<?= $s ?>" <?= (($row['status'] ?? 'draft')===$s)?'selected':'' ?>><?= ucfirst($s) ?></option><?php endforeach; ?></select></div>
     <div class="field"><label>Publish Date (for scheduled)</label><input type="datetime-local" name="publish_at" value="<?= e(!empty($row['publish_at']) ? date('Y-m-d\TH:i', strtotime((string)$row['publish_at'])) : '') ?>"></div>
     <div class="field"><label>Sort Order</label><input type="number" name="sort_order" value="<?= e((string)($row['sort_order'] ?? 0)) ?>"></div>
@@ -187,26 +227,70 @@ $seoScore = count($images) === 0 ? (int)round((count(array_filter($seoChecks,fn(
     </div>
   </div>
 
-  <div class="panel" style="margin-top:20px;box-shadow:none;"><div class="panel-head"><div><h2>Related Products</h2><p>Select related products to show on product page.</p></div></div>
+  <div class="panel" style="margin-top:20px;box-shadow:none;"><div class="panel-head"><div><h2>Related Products</h2><p>Shown as internal links on the product page. Auto-fills from the same category.</p></div></div>
     <div class="panel-body"><div class="form-grid">
       <div class="field full"><label>Related products</label>
-        <select name="related_ids[]" multiple size="6" style="min-height:140px;">
-          <?php foreach($allProducts as $p): ?><option value="<?= (int)$p['id'] ?>" <?= in_array((int)$p['id'], array_map('intval',$related), true)?'selected':'' ?>><?= e($p['name']) ?></option><?php endforeach; ?>
-        </select><div class="hint">Hold Ctrl/Cmd to select multiple.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="rel-auto-same">Auto-select same category</button>
+          <button type="button" class="btn btn-outline btn-sm" id="rel-clear">Clear all</button>
+        </div>
+        <select name="related_ids[]" id="rel-select" multiple size="7" style="min-height:170px;">
+          <?php foreach($allProducts as $p): ?><option value="<?= (int)$p['id'] ?>" data-cat="<?= (int)($p['category_id'] ?? 0) ?>" <?= in_array((int)$p['id'], array_map('intval',$related), true)?'selected':'' ?>><?= e($p['name']) ?></option><?php endforeach; ?>
+        </select><div class="hint">Hold Ctrl/Cmd to select multiple. Same-category products are recommended for internal linking.</div>
       </div>
     </div></div>
   </div>
 
-  <div class="panel" style="margin-top:20px;box-shadow:none;"><div class="panel-head"><div><h2>SEO & Structured Data</h2><p>Meta tags, indexing and schema.</p></div></div>
+  <div class="panel" style="margin-top:20px;box-shadow:none;"><div class="panel-head"><div><h2>SEO &amp; Structured Data</h2><p>Google SERP preview, meta tags, focus keyword and schema.</p></div></div>
     <div class="panel-body"><div class="form-grid">
-      <div class="field"><label>SEO Title</label><input type="text" name="seo_title" value="<?= e((string)($row['seo_title'] ?? '')) ?>"></div>
-      <div class="field"><label>Canonical URL</label><input type="url" name="canonical_url" value="<?= e((string)($row['canonical_url'] ?? '')) ?>"></div>
-      <div class="field full"><label>Meta Description</label><textarea name="meta_description" style="min-height:80px;"><?= e((string)($row['meta_description'] ?? '')) ?></textarea></div>
-      <div class="field"><label>OG Title</label><input type="text" name="og_title" value="<?= e((string)($row['og_title'] ?? '')) ?>"></div>
-      <div class="field"><label>Indexing</label><select name="index_status"><option value="index" <?= (($row['index_status'] ?? 'index')==='index')?'selected':'' ?>>Index</option><option value="noindex" <?= (($row['index_status'] ?? '')==='noindex')?'selected':'' ?>>Noindex</option></select></div>
+      <div class="field full"><label>Focus Keyword / Primary Search Term</label><input type="text" name="focus_keyword" id="focus_keyword" value="<?= e((string)($row['focus_keyword'] ?? '')) ?>" placeholder="e.g. racing motorcycle gloves manufacturer" data-product-name="<?= e((string)($row['name'] ?? '')) ?>"><div class="hint">The main phrase this product should rank for. Used in the checklist and snippet preview.</div></div>
+
+      <div class="field full"><label>SEO Title <span id="title-count" class="hint" style="display:inline;margin-left:6px;"></span></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" name="seo_title" id="seo_title" style="flex:1;min-width:240px;" value="<?= e((string)($row['seo_title'] ?? '')) ?>"><button type="button" class="btn btn-outline btn-sm" id="gen-title">Auto-generate</button></div>
+        <div class="hint">Recommended 30–65 characters. Include the focus keyword near the start.</div>
+      </div>
+
+      <div class="field full"><label>Meta Description <span id="meta-count" class="hint" style="display:inline;margin-left:6px;"></span></label>
+        <textarea name="meta_description" id="meta_description" style="min-height:80px;"><?= e((string)($row['meta_description'] ?? '')) ?></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;"><button type="button" class="btn btn-outline btn-sm" id="gen-meta">Auto-generate</button></div>
+        <div class="hint">Recommended 120–160 characters. End with a clear B2B action (Request a quote, OEM supply).</div>
+      </div>
+
+      <div class="field full"><label>Google SERP Preview</label>
+        <div class="serp-preview">
+          <div class="serp-url" id="serp-url"><?= e(base_url()) ?>/product/<?= e((string)($row['slug'] ?? 'product-slug')) ?>/</div>
+          <div class="serp-title" id="serp-title"><?= e($st !== '' ? $st : 'SEO title preview') ?></div>
+          <div class="serp-desc" id="serp-desc"><?= e($md !== '' ? $md : 'Meta description preview will appear here as you type.') ?></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Canonical URL</label><input type="url" name="canonical_url" value="<?= e((string)($row['canonical_url'] ?? '')) ?>"><div class="hint">Leave blank to use the clean product URL automatically.</div></div>
+      <div class="field"><label>Indexing</label><select name="index_status"><option value="index" <?= (($row['index_status'] ?? 'index')==='index')?'selected':'' ?>>Index, follow</option><option value="noindex" <?= (($row['index_status'] ?? '')==='noindex')?'selected':'' ?>>Noindex, nofollow</option></select></div>
+      <div class="field full"><label>OG Title</label><input type="text" name="og_title" value="<?= e((string)($row['og_title'] ?? '')) ?>"></div>
       <div class="field full"><label>OG Description</label><textarea name="og_description" style="min-height:70px;"><?= e((string)($row['og_description'] ?? '')) ?></textarea></div>
-      <div class="field full"><label>Product Schema JSON-LD (optional override)</label><textarea name="schema_json" style="min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:12px;"><?= e((string)($row['schema_json'] ?? '')) ?></textarea><div class="hint">Leave blank to auto-generate basic Product schema. Do not add fake ratings/reviews.</div></div>
+      <div class="field full"><label>Product Schema JSON-LD (optional override)</label><textarea name="schema_json" style="min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:12px;"><?= e((string)($row['schema_json'] ?? '')) ?></textarea><div class="hint">Leave blank to auto-generate Product schema (B2B, no prices). Do not add fake ratings or reviews.</div></div>
     </div></div>
+  </div>
+
+  <div class="panel" style="margin-top:20px;box-shadow:none;"><div class="panel-head"><div><h2>FAQs (FAQ Schema)</h2><p>B2B buyer questions. Adds FAQPage schema and a visible accordion on the product page.</p></div></div>
+    <div class="panel-body">
+      <div id="faq-repeater">
+        <?php foreach ($faqExisting as $fi => $f): ?>
+        <div class="faq-row" style="border:1px solid #e6e8e2;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff;">
+          <div class="form-grid">
+            <div class="field full"><label>Question</label><input type="text" name="faq_q[]" value="<?= e($f['q']) ?>" placeholder="Do you manufacture these gloves for private label brands?"></div>
+            <div class="field full"><label>Answer</label><textarea name="faq_a[]" style="min-height:70px;" placeholder="Yes. We produce..."><?= e($f['a']) ?></textarea></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm faq-remove">Remove</button>
+        </div>
+        <?php endforeach; ?>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="faq-add">+ Add FAQ</button>
+        <button type="button" class="btn btn-outline btn-sm" id="faq-suggest">Generate manufacturer FAQ starter</button>
+      </div>
+      <div class="hint">Leave all rows empty to let the site auto-generate manufacturer FAQs. Add 3+ FAQs for best results.</div>
+    </div>
   </div>
 
   <div class="form-actions">
@@ -217,6 +301,127 @@ $seoScore = count($images) === 0 ? (int)round((count(array_filter($seoChecks,fn(
 </form>
 </div></div>
 </div>
+
+<script>
+(function(){
+  var title = document.getElementById('seo_title');
+  var meta = document.getElementById('meta_description');
+  var kw = document.getElementById('focus_keyword');
+  var slug = document.querySelector('[name="slug"]');
+  var nameIn = document.getElementById('product_name');
+  var shortDesc = document.querySelector('[name="short_description"]');
+  var serpUrl = document.getElementById('serp-url');
+  var serpTitle = document.getElementById('serp-title');
+  var serpDesc = document.getElementById('serp-desc');
+  var titleCount = document.getElementById('title-count');
+  var metaCount = document.getElementById('meta-count');
+  var baseUrl = <?= json_encode(base_url() . '/product/') ?>;
+
+  function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function paintCounter(el, len, lo, hi){
+    el.textContent = len + ' chars';
+    el.style.color = (len >= lo && len <= hi) ? '#4f7f0d' : '#b45a2a';
+  }
+
+  function highlight(text){
+    var k = (kw.value || '').trim();
+    if (!k) return esc(text);
+    var safe = esc(text);
+    try {
+      var re = new RegExp('(' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+      return safe.replace(re, '<mark style="background:#fff3b0;color:inherit;padding:0;border-radius:2px;">$1</mark>');
+    } catch(e){ return safe; }
+  }
+
+  function refresh(){
+    var t = title.value.trim();
+    var m = meta.value.trim();
+    var s = (slug.value.trim() || 'product-slug');
+    serpUrl.textContent = baseUrl + s + '/';
+    serpTitle.innerHTML = t ? highlight(t) : 'SEO title preview';
+    serpDesc.innerHTML = m ? highlight(m) : 'Meta description preview will appear here as you type.';
+    paintCounter(titleCount, t.length, 30, 65);
+    paintCounter(metaCount, m.length, 120, 160);
+  }
+
+  ['input','change'].forEach(function(ev){
+    [title, meta, kw, slug].forEach(function(el){ if (el) el.addEventListener(ev, refresh); });
+  });
+
+  document.getElementById('gen-title').addEventListener('click', function(){
+    var n = (nameIn.value || '').trim() || 'Product';
+    var k = (kw.value || '').trim();
+    var kk = k ? k.replace(/\b\w/g, function(c){ return c.toUpperCase(); }) : '';
+    title.value = kk ? (kk + ' | Manufacturer & OEM Supply') : (n + ' Manufacturer | OEM & Private Label');
+    refresh();
+  });
+
+  document.getElementById('gen-meta').addEventListener('click', function(){
+    var n = (nameIn.value || '').trim() || 'product';
+    var sd = (shortDesc.value || '').trim();
+    if (sd) {
+      meta.value = sd.length > 155 ? sd.slice(0, 152).replace(/\s+\S*$/, '') + '...' : sd;
+    } else {
+      meta.value = n + ' manufactured for OEM and private label brands. Custom materials, branding and bulk B2B supply from 2SB Wears. Request a quote.';
+    }
+    refresh();
+  });
+
+  // Related products: auto-select same category
+  var relSelect = document.getElementById('rel-select');
+  var catSel = document.getElementById('category_id');
+  document.getElementById('rel-auto-same').addEventListener('click', function(){
+    var c = catSel.value;
+    if (!c) { alert('Select a category first.'); return; }
+    Array.prototype.forEach.call(relSelect.options, function(o){
+      if (o.getAttribute('data-cat') === c) o.selected = true;
+    });
+  });
+  document.getElementById('rel-clear').addEventListener('click', function(){
+    Array.prototype.forEach.call(relSelect.options, function(o){ o.selected = false; });
+  });
+
+  // FAQ repeater
+  var repeater = document.getElementById('faq-repeater');
+  function faqRow(q, a){
+    var wrap = document.createElement('div');
+    wrap.className = 'faq-row';
+    wrap.style.cssText = 'border:1px solid #e6e8e2;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff;';
+    wrap.innerHTML = '<div class="form-grid">' +
+      '<div class="field full"><label>Question</label><input type="text" name="faq_q[]" value="' + esc(q || '') + '" placeholder="Do you manufacture this product for private label?"></div>' +
+      '<div class="field full"><label>Answer</label><textarea name="faq_a[]" style="min-height:70px;" placeholder="Yes. We produce...">' + esc(a || '') + '</textarea></div>' +
+      '</div><button type="button" class="btn btn-outline btn-sm faq-remove">Remove</button>';
+    return wrap;
+  }
+  document.getElementById('faq-add').addEventListener('click', function(){
+    repeater.appendChild(faqRow('', ''));
+  });
+  repeater.addEventListener('click', function(e){
+    if (e.target.classList.contains('faq-remove')) {
+      e.target.closest('.faq-row').remove();
+      if (!repeater.querySelector('.faq-row')) repeater.appendChild(faqRow('', ''));
+    }
+  });
+  document.getElementById('faq-suggest').addEventListener('click', function(){
+    var n = (nameIn.value || '').trim() || 'this product';
+    var moq = (document.querySelector('[name="moq"]').value || '').trim() || 'Contact us for the current MOQ';
+    var items = [
+      ['Do you manufacture ' + n + ' for private label brands?', 'Yes. 2SB Wears produces ' + n + ' under OEM and private label programs, including custom logos, woven labels, trims and retail packaging.'],
+      ['What is the minimum order quantity (MOQ)?', moq + '. MOQ depends on materials, sizes and customization, so share your target quantity for an exact figure.'],
+      ['Can materials, colors and sizing be customized?', 'Yes. Materials, colors, protection level and the full size range can be specified by your brand. We confirm options during sampling.'],
+      ['Do you supply worldwide?', 'Yes. We supply brands, wholesalers, distributors and retailers worldwide with documented production and consistent sizing.'],
+      ['How do I request pricing and samples?', 'Send your requirements through the quote form or contact page with target quantity, sizes, branding and delivery country.']
+    ];
+    if (repeater.querySelector('input[name="faq_q[]"]') && !repeater.querySelector('input[name="faq_q[]"]').value) {
+      repeater.innerHTML = '';
+    }
+    items.forEach(function(it){ repeater.appendChild(faqRow(it[0], it[1])); });
+  });
+
+  refresh();
+})();
+</script>
 
 <div>
   <div class="panel"><div class="panel-head"><div><h2>SEO Checklist</h2><p>Actionable product SEO status.</p></div></div>

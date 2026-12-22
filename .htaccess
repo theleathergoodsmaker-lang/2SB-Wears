@@ -36,6 +36,7 @@ RewriteRule ^our-process/?$ our-process.php [L,QSA]
 RewriteRule ^manufacturing/?$ manufacturing.php [L,QSA]
 RewriteRule ^oem-private-label/?$ oem-private-label.php [L,QSA]
 RewriteRule ^bulk-orders/?$ bulk-orders.php [L,QSA]
+RewriteRule ^buyers-guide/?$ buyers-guide.php [L,QSA]
 RewriteRule ^partnerships/?$ partnerships.php [L,QSA]
 RewriteRule ^request-a-quote/?$ request-a-quote.php [L,QSA]
 RewriteRule ^contact/?$ contact.php [L,QSA]
@@ -80,3 +81,9 @@ RewriteRule ^includes/ - [F,L]
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
+
+# ---------- Upload / execution limits (LiteSpeed & mod_php) ----------
+php_value upload_max_filesize 128M
+php_value post_max_size 128M
+php_value max_execution_time 600
+php_value max_input_time 600

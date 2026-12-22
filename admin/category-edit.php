@@ -88,11 +88,18 @@ require_once __DIR__ . '/_layout_top.php';
 
   <div class="panel" style="margin-top:20px;box-shadow:none;"><div class="panel-head"><div><h2>SEO Settings</h2><p>Search metadata for this category.</p></div></div>
     <div class="panel-body"><div class="form-grid">
-      <div class="field"><label>SEO Title</label><input type="text" name="seo_title" value="<?= e((string)($row['seo_title'] ?? '')) ?>"></div>
+      <div class="field full"><label>SEO Title <span id="cat-title-count" class="hint" style="display:inline;margin-left:6px;"></span></label><input type="text" id="cat_seo_title" name="seo_title" value="<?= e((string)($row['seo_title'] ?? '')) ?>"><div class="hint">Recommended 30–65 characters. Put the category + “Manufacturer” near the start.</div></div>
       <div class="field"><label>Canonical URL</label><input type="url" name="canonical_url" value="<?= e((string)($row['canonical_url'] ?? '')) ?>" placeholder="https://..."></div>
-      <div class="field full"><label>Meta Description</label><textarea name="meta_description" style="min-height:80px;"><?= e((string)($row['meta_description'] ?? '')) ?></textarea></div>
+      <div class="field"><label>Indexing</label><select name="index_status"><option value="index" <?= (($row['index_status'] ?? 'index')==='index')?'selected':'' ?>>Index, follow</option><option value="noindex" <?= (($row['index_status'] ?? '')==='noindex')?'selected':'' ?>>Noindex, nofollow</option></select></div>
+      <div class="field full"><label>Meta Description <span id="cat-meta-count" class="hint" style="display:inline;margin-left:6px;"></span></label><textarea id="cat_meta_desc" name="meta_description" style="min-height:80px;"><?= e((string)($row['meta_description'] ?? '')) ?></textarea><div class="hint">Recommended 120–160 characters, mention OEM / private label supply.</div></div>
+      <div class="field full"><label>Google SERP Preview</label>
+        <div class="serp-preview">
+          <div class="serp-url" id="cat-serp-url"><?= e(base_url()) ?>/category/<?= e((string)($row['slug'] ?? 'category-slug')) ?>/</div>
+          <div class="serp-title" id="cat-serp-title"><?= e(trim((string)($row['seo_title'] ?? '')) ?: 'SEO title preview') ?></div>
+          <div class="serp-desc" id="cat-serp-desc"><?= e(trim((string)($row['meta_description'] ?? '')) ?: 'Meta description preview will appear here as you type.') ?></div>
+        </div>
+      </div>
       <div class="field"><label>Open Graph Title</label><input type="text" name="og_title" value="<?= e((string)($row['og_title'] ?? '')) ?>"></div>
-      <div class="field"><label>Indexing</label><select name="index_status"><option value="index" <?= (($row['index_status'] ?? 'index')==='index')?'selected':'' ?>>Index</option><option value="noindex" <?= (($row['index_status'] ?? '')==='noindex')?'selected':'' ?>>Noindex</option></select></div>
       <div class="field full"><label>Open Graph Description</label><textarea name="og_description" style="min-height:70px;"><?= e((string)($row['og_description'] ?? '')) ?></textarea></div>
     </div></div>
   </div>
@@ -103,4 +110,32 @@ require_once __DIR__ . '/_layout_top.php';
   </div>
 </form>
 </div></div>
+
+<script>
+(function(){
+  var title = document.getElementById('cat_seo_title');
+  var meta = document.getElementById('cat_meta_desc');
+  var slug = document.querySelector('[name="slug"]');
+  var url = document.getElementById('cat-serp-url');
+  var st = document.getElementById('cat-serp-title');
+  var sd = document.getElementById('cat-serp-desc');
+  var tc = document.getElementById('cat-title-count');
+  var mc = document.getElementById('cat-meta-count');
+  var baseUrl = <?= json_encode(base_url() . '/category/') ?>;
+  function paint(el, len, lo, hi){
+    el.textContent = len + ' chars';
+    el.style.color = (len >= lo && len <= hi) ? '#4f7f0d' : '#b45a2a';
+  }
+  function refresh(){
+    var t = title.value.trim(), m = meta.value.trim(), s = slug.value.trim() || 'category-slug';
+    url.textContent = baseUrl + s + '/';
+    st.textContent = t || 'SEO title preview';
+    sd.textContent = m || 'Meta description preview will appear here as you type.';
+    paint(tc, t.length, 30, 65);
+    paint(mc, m.length, 120, 160);
+  }
+  ['input','change'].forEach(function(ev){ [title, meta, slug].forEach(function(el){ el.addEventListener(ev, refresh); }); });
+  refresh();
+})();
+</script>
 <?php require_once __DIR__ . '/_layout_bottom.php'; ?>
