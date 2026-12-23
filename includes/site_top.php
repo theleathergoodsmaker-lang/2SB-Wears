@@ -22,6 +22,7 @@ try { $catsNav = category_tree(); } catch(Throwable $e){}
   <meta name="description" content="<?= e($metaDesc) ?>">
   <meta name="robots" content="<?= e($robotsMeta) ?>">
   <link rel="canonical" href="<?= e($canonical) ?>">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly site guide" href="<?= e($siteUrl) ?>/llms.txt">
   <?php
     $orgSameAs = [];
     foreach (['social_facebook', 'social_instagram', 'social_youtube', 'social_linkedin'] as $orgSk) {

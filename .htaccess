@@ -11,6 +11,7 @@ RewriteEngine On
 # Route SEO endpoints
 RewriteRule ^robots\.txt$ robots.php [L]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^llms\.txt$ llms.php [L]
 
 # Admin clean URLs (redirect .php to clean; THE_REQUEST prevents internal-rewrite loop)
 RewriteCond %{THE_REQUEST} \.php[\s?] [NC]

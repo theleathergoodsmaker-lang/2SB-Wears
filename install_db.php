@@ -209,7 +209,7 @@ $defaults = [
   'social_linkedin' => '',
   'default_meta_title' => '2SB Wears – Premium Motorcycle Leather Gear Manufacturer',
   'default_meta_description' => '2SB Wears manufactures premium motorcycle leather jackets, suits, gloves, pants and boots for B2B brands. OEM/private label, custom designs, bulk orders.',
-  'robots_txt' => "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /includes/\nSitemap: http://localhost/2sb-homepage/sitemap.xml\n",
+  'robots_txt' => "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /includes\nDisallow: /search-suggest.php\nDisallow: /categories/?q=\nDisallow: /*?q=\n\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Google-Extended\nUser-agent: Applebot\nUser-agent: Applebot-Extended\nUser-agent: meta-externalagent\nUser-agent: Amazonbot\nUser-agent: CCBot\nUser-agent: cohere-ai\nUser-agent: DuckAssistBot\nUser-agent: MistralAI-User\nAllow: /\nDisallow: /admin\nDisallow: /includes\nDisallow: /search-suggest.php\nDisallow: /categories/?q=\nDisallow: /*?q=\n\nSitemap: http://localhost/2sb-homepage/sitemap.xml\n",
   'footer_about' => '2SB Wears is a B2B motorcycle leather gear manufacturer delivering premium quality, custom branding and reliable bulk production.',
   'home_hero_title' => "Ride Hard.\nBuilt Right.",
   'home_hero_text' => 'Premium motorcycle leather gear manufactured for brands that demand quality, consistency, and confidence on every ride.',

@@ -36,6 +36,7 @@ $heroText = trim((string)setting('home_hero_text', ''));
   <meta name="description" content="Motorcycle apparel and riding gear developed and manufactured for brands, distributors and riders. OEM & private label motorcycle gear from 2SB Wears." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="<?= e($siteUrl) ?>/" />
+  <link rel="alternate" type="text/markdown" title="LLM-friendly site guide" href="<?= e($siteUrl) ?>/llms.txt" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="<?= e($siteName) ?>" />
   <meta property="og:title" content="<?= e($siteName) ?> – Motorcycle Gear Manufacturer | OEM &amp; Private Label" />
