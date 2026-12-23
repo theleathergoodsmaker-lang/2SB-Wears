@@ -2,13 +2,38 @@
 declare(strict_types=1);
 require_once __DIR__ . '/includes/functions.php';
 $slug = trim((string)($_GET['slug'] ?? ''));
+
+/* Legacy DB pages that duplicate a dedicated static route: 301 to the canonical page. */
+$staticRoutes = [
+    'home' => '/',
+    'categories' => '/categories/',
+    'shop' => '/categories/',
+    'about' => '/about/',
+    'our-process' => '/our-process/',
+    'manufacturing' => '/manufacturing/',
+    'oem-private-label' => '/oem-private-label/',
+    'bulk-orders' => '/bulk-orders/',
+    'buyers-guide' => '/buyers-guide/',
+    'partnerships' => '/partnerships/',
+    'request-a-quote' => '/request-a-quote/',
+    'contact' => '/contact/',
+    'privacy-policy' => '/privacy-policy/',
+    'terms-and-conditions' => '/terms-and-conditions/',
+    'html-sitemap' => '/html-sitemap/',
+    'blog' => '/blog/',
+];
+if ($slug !== '' && isset($staticRoutes[$slug])) {
+    header('Location: ' . rtrim(base_url(), '/') . $staticRoutes[$slug], true, 301);
+    exit;
+}
+
 $page = db_one('SELECT * FROM pages WHERE slug=? LIMIT 1', [$slug]);
 if (!$page) { http_response_code(404); $pageTitle='Page not found'; $metaTitle='Not found – '.site_name(); $metaDesc=''; require __DIR__.'/includes/site_top.php'; echo '<div class="page-hero"><div class="container"><h1>Page not found</h1></div></div>'; require __DIR__.'/includes/site_bottom.php'; exit; }
 function img_src(string $path): string { if($path==='') return ''; if(preg_match('#^https?://#i',$path)) return $path; if(strpos($path,'images/')===0) return base_url().'/'.ltrim($path,'/'); return uploads_url($path); }
 $pageTitle = $page['title'];
 $metaTitle = seo_title($page['seo_title'], $page['title'].' – '.site_name());
 $metaDesc = meta_desc($page['meta_description'], $page['content']);
-$canonical = $page['canonical_url'] ?: (base_url().'/page.php?slug='.rawurlencode($page['slug']));
+$canonical = $page['canonical_url'] ?: (base_url().'/page/'.rawurlencode($page['slug']).'/');
 $ogImage = !empty($page['og_image']) ? img_src($page['og_image']) : (!empty($page['featured_image']) ? img_src($page['featured_image']) : base_url().'/images/hero.jpg');
 $robotsMeta = ($page['index_status']==='noindex'?'noindex,nofollow':'index,follow');
 $activeNav = $page['slug'];

@@ -20,7 +20,7 @@ require __DIR__ . '/includes/site_top.php';
   <?php if($posts): ?>
   <div class="grid-products">
     <?php foreach($posts as $post): $img = img_src((string)$post['featured_image']); ?>
-    <a class="p-card" href="blog-post.php?slug=<?= e($post['slug']) ?>">
+    <a class="p-card" href="<?= e(base_url().'/blog/'.rawurlencode((string)$post['slug']).'/') ?>">
       <?php if($img): ?><img src="<?= e($img) ?>" alt="<?= e($post['featured_alt'] ?: $post['title']) ?>" loading="lazy"><?php endif; ?>
       <div class="p-card-body">
         <div class="p-meta" style="margin-top:0;margin-bottom:10px;"><span class="p-tag"><?= e($post['category_name'] ?: 'Blog') ?></span></div>

@@ -20,6 +20,7 @@ $countFor = function (int $id) use ($counts): int {
     foreach (category_descendant_ids($id) as $cid) { $total += $counts[$cid] ?? 0; }
     return $total;
 };
+$totalProducts = $countFor($catId);
 
 // Products listed directly in this category or anywhere below it.
 $ids = category_descendant_ids($catId);
@@ -34,7 +35,7 @@ $metaTitle = seo_title($cat['seo_title'], $cat['name'].' – '.site_name());
 $metaDesc = meta_desc($cat['meta_description'], $cat['description'] ?: $cat['name']);
 $canonical = $cat['canonical_url'] ?: category_url((string)$cat['slug']);
 $ogImage = !empty($cat['og_image']) ? img_src($cat['og_image']) : (!empty($cat['image']) ? img_src($cat['image']) : base_url().'/images/hero.jpg');
-$robotsMeta = ($cat['index_status']==='noindex'?'noindex,nofollow':'index,follow');
+$robotsMeta = ($cat['index_status']==='noindex') ? 'noindex,nofollow' : ($totalProducts === 0 ? 'noindex,follow' : 'index,follow');
 $activeNav = '';
 $crumbItems = [['@type'=>'ListItem','position'=>1,'name'=>'Home','item'=>base_url().'/']];
 $pos = 2;
