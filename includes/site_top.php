@@ -15,6 +15,7 @@ try { $catsNav = category_tree(); } catch(Throwable $e){}
 <!doctype html>
 <html lang="en">
 <head>
+<?php require __DIR__ . '/gtm_head.php'; ?>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($metaTitle) ?></title>
@@ -98,6 +99,7 @@ try { $catsNav = category_tree(); } catch(Throwable $e){}
   <link rel="apple-touch-icon" sizes="180x180" href="<?= e($siteUrl) ?>/images/apple-touch-icon.png" />
 </head>
 <body>
+<?php require __DIR__ . '/gtm_body.php'; ?>
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>

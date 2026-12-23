@@ -29,6 +29,7 @@ $heroText = trim((string)setting('home_hero_text', ''));
 <!doctype html>
 <html lang="en">
 <head>
+<?php require __DIR__ . '/includes/gtm_head.php'; ?>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2SB Wears | Motorcycle Gear Manufacturer – OEM &amp; Private Label</title>
@@ -86,6 +87,7 @@ $heroText = trim((string)setting('home_hero_text', ''));
   <link rel="apple-touch-icon" sizes="180x180" href="<?= e($siteUrl) ?>/images/apple-touch-icon.png" />
 </head>
 <body>
+<?php require __DIR__ . '/includes/gtm_body.php'; ?>
 
   <!-- ===== ICON SPRITE ===== -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
