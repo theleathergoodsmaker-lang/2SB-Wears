@@ -45,9 +45,9 @@ $rows = db_all("SELECT p.*, c.name AS category_name,
     </form>
   </div>
   <div class="table-wrap"><table>
-    <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>MOQ</th><th>Status</th><th>SEO</th><th>Updated</th><th>Actions</th></tr></thead>
+    <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>MOQ</th><th>Price (Internal)</th><th>Status</th><th>SEO</th><th>Updated</th><th>Actions</th></tr></thead>
     <tbody>
-      <?php if (!$rows): ?><tr><td colspan="8" class="muted">No products found.</td></tr><?php endif; ?>
+      <?php if (!$rows): ?><tr><td colspan="9" class="muted">No products found.</td></tr><?php endif; ?>
       <?php foreach ($rows as $r):
         $hasT = trim((string)$r['seo_title']) !== '';
         $hasM = trim((string)$r['meta_description']) !== '';
@@ -61,6 +61,7 @@ $rows = db_all("SELECT p.*, c.name AS category_name,
         <td><strong><?= e($r['name']) ?></strong><div class="muted" style="font-size:11px;"><?= e($r['slug']) ?></div></td>
         <td><?php $catPaths = $catPaths ?? category_flat_options(); ?><?= e($catPaths[(int)($r['category_id'] ?? 0)]['path'] ?? ($r['category_name'] ?: '-')) ?></td>
         <td><?= e($r['moq'] ?: '—') ?></td>
+        <td><?php if (trim((string)($r['price'] ?? '')) !== ''): ?><span class="badge badge-gray" title="Internal only — hidden from website"><?= e((string)$r['price']) ?></span><?php else: ?><span class="muted">—</span><?php endif; ?></td>
         <td><?= status_badge($r['status']) ?></td>
         <td>
           <?php if ($seoState === 'good'): ?><span class="badge badge-green" title="Title, meta, focus keyword and FAQs set">Good</span>

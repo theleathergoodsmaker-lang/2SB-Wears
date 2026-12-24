@@ -21,6 +21,7 @@ if (is_post()) {
     $colors = trim((string)$_POST['colors']);
     $customization_options = trim((string)$_POST['customization_options']);
     $moq = trim((string)$_POST['moq']);
+    $price = trim((string)($_POST['price'] ?? ''));
     $oem_private_label = trim((string)$_POST['oem_private_label']);
     $status = $_POST['status'] ?? 'draft';
     if (!in_array($status,['draft','published','scheduled'],true)) $status='draft';
@@ -51,19 +52,20 @@ if (is_post()) {
     $related_ids = array_values(array_filter(array_map('intval', $_POST['related_ids'] ?? []), fn($v)=>$v>0 && $v!==$id));
 
     if ($name === '') $errors[] = 'Product name is required.';
+    if (mb_strlen($price) > 80) $errors[] = 'Price (internal) must be 80 characters or fewer.';
     $exists = db_one('SELECT id FROM products WHERE slug=? AND id<>?', [$slug, $id]);
     if ($exists) $errors[] = 'Slug already exists.';
     if ($schema_json !== '') { json_decode($schema_json); if (json_last_error() !== JSON_ERROR_NONE) $errors[] = 'Schema JSON is invalid.'; }
 
     if (!$errors) {
         if ($row) {
-            db_exec('UPDATE products SET category_id=?,name=?,slug=?,short_description=?,description=?,features=?,materials=?,colors=?,customization_options=?,moq=?,oem_private_label=?,status=?,publish_at=?,is_featured=?,seo_title=?,meta_description=?,canonical_url=?,og_title=?,og_description=?,schema_json=?,focus_keyword=?,faq_json=?,index_status=?,sort_order=?,updated_at=? WHERE id=?',
-                [$category_id,$name,$slug,$short_description,$description,$features,$materials,$colors,$customization_options,$moq,$oem_private_label,$status,$publish_at,$is_featured,$seo_title,$meta_description,$canonical_url,$og_title,$og_description,$schema_json,$focus_keyword,$faq_json,$index_status,$sort_order,now_iso(),$id]);
+            db_exec('UPDATE products SET category_id=?,name=?,slug=?,short_description=?,description=?,features=?,materials=?,colors=?,customization_options=?,moq=?,price=?,oem_private_label=?,status=?,publish_at=?,is_featured=?,seo_title=?,meta_description=?,canonical_url=?,og_title=?,og_description=?,schema_json=?,focus_keyword=?,faq_json=?,index_status=?,sort_order=?,updated_at=? WHERE id=?',
+                [$category_id,$name,$slug,$short_description,$description,$features,$materials,$colors,$customization_options,$moq,$price,$oem_private_label,$status,$publish_at,$is_featured,$seo_title,$meta_description,$canonical_url,$og_title,$og_description,$schema_json,$focus_keyword,$faq_json,$index_status,$sort_order,now_iso(),$id]);
             log_activity('update','product',$id,'Updated product: '.$name);
             flash('success','Product updated.');
         } else {
-            $id = db_insert('INSERT INTO products (category_id,name,slug,short_description,description,features,materials,colors,customization_options,moq,oem_private_label,status,publish_at,is_featured,seo_title,meta_description,canonical_url,og_title,og_description,schema_json,focus_keyword,faq_json,index_status,sort_order,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                [$category_id,$name,$slug,$short_description,$description,$features,$materials,$colors,$customization_options,$moq,$oem_private_label,$status,$publish_at,$is_featured,$seo_title,$meta_description,$canonical_url,$og_title,$og_description,$schema_json,$focus_keyword,$faq_json,$index_status,$sort_order,now_iso(),now_iso()]);
+            $id = db_insert('INSERT INTO products (category_id,name,slug,short_description,description,features,materials,colors,customization_options,moq,price,oem_private_label,status,publish_at,is_featured,seo_title,meta_description,canonical_url,og_title,og_description,schema_json,focus_keyword,faq_json,index_status,sort_order,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                [$category_id,$name,$slug,$short_description,$description,$features,$materials,$colors,$customization_options,$moq,$price,$oem_private_label,$status,$publish_at,$is_featured,$seo_title,$meta_description,$canonical_url,$og_title,$og_description,$schema_json,$focus_keyword,$faq_json,$index_status,$sort_order,now_iso(),now_iso()]);
             log_activity('create','product',$id,'Created product: '.$name);
             flash('success','Product created.');
         }
@@ -197,6 +199,7 @@ $seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($
     <div class="field"><label>Colors</label><input type="text" name="colors" value="<?= e((string)($row['colors'] ?? '')) ?>" placeholder="Black, White, Custom"></div>
     <div class="field"><label>Customization Options</label><input type="text" name="customization_options" value="<?= e((string)($row['customization_options'] ?? '')) ?>" placeholder="Logo, labels, packaging, sizing..."></div>
     <div class="field"><label>MOQ (Minimum Order Quantity)</label><input type="text" name="moq" value="<?= e((string)($row['moq'] ?? '')) ?>" placeholder="e.g. 20 pcs"></div>
+    <div class="field"><label>Price (Internal Only)</label><input type="text" name="price" maxlength="80" value="<?= e((string)($row['price'] ?? '')) ?>" placeholder="e.g. 12.50 / pair"><div class="hint">Admin record only — this price is never displayed on the public website.</div></div>
     <div class="field"><label>OEM / Private Label</label><input type="text" name="oem_private_label" value="<?= e((string)($row['oem_private_label'] ?? '')) ?>" placeholder="Available / Not available / details"></div>
     <div class="field"><label class="checkline" style="margin-top:28px;"><input type="checkbox" name="is_featured" value="1" <?= !empty($row['is_featured'])?'checked':'' ?>> Featured product</label></div>
   </div>
@@ -433,8 +436,8 @@ $seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($
   </div>
   <div class="panel"><div class="panel-head"><div><h2>B2B Notes</h2></div></div>
     <div class="panel-body muted" style="font-size:12px;">
-      <p style="margin-top:0;">This is a B2B product. Keep pricing hidden and use MOQ / OEM / inquiry options.</p>
-      <p class="mb-0">Recommended: unique meta title + description, clear specs, ALT text on all images, and canonical URL if needed.</p>
+      <p style="margin-top:0;">This is a B2B product. Keep pricing hidden from customers and use MOQ / OEM / inquiry options.</p>
+      <p class="mb-0">The <strong>Price (Internal Only)</strong> field is stored for admin use only and is never rendered on the public website, structured data, sitemap or llms.txt.</p>
     </div>
   </div>
 </div>

@@ -57,6 +57,7 @@ $stmts = [
   colors VARCHAR(255) NULL,
   customization_options TEXT NULL,
   moq VARCHAR(120) NULL,
+  price VARCHAR(80) NULL,
   oem_private_label VARCHAR(120) NULL,
   status ENUM('draft','published','scheduled') NOT NULL DEFAULT 'draft',
   publish_at DATETIME NULL,
