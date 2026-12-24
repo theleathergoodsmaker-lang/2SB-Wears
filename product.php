@@ -93,28 +93,28 @@ if (!empty($p['schema_json'])) {
     $schema = json_decode((string)$p['schema_json'], true);
 }
 if (!$schema) {
-    $props = [];
-    if (!empty($p['moq'])) $props[] = ['@type' => 'PropertyValue', 'name' => 'Minimum Order Quantity', 'value' => $p['moq']];
-    if (!empty($p['oem_private_label'])) $props[] = ['@type' => 'PropertyValue', 'name' => 'OEM / Private Label', 'value' => $p['oem_private_label']];
-    if (!empty($p['customization_options'])) $props[] = ['@type' => 'PropertyValue', 'name' => 'Customization', 'value' => $p['customization_options']];
-
+    /* B2B page schema: no public price, offers, ratings or reviews, so Google's Product rich-result
+       requirements do not apply. ItemPage + BreadcrumbList + FAQPage are emitted instead. */
+    $summaryDesc = str_limit((string)($p['short_description'] ?: $p['description']), 400);
     $schema = [
         '@context' => 'https://schema.org',
-        '@type' => 'Product',
-        'name' => $p['name'],
-        'sku' => (string)$pid,
-        'description' => str_limit((string)($p['short_description'] ?: $p['description']), 400),
+        '@type' => 'ItemPage',
+        '@id' => $canonical . '#webpage',
         'url' => $canonical,
-        'brand' => ['@type' => 'Brand', 'name' => $siteName],
-        'manufacturer' => ['@type' => 'Organization', 'name' => $siteName, 'url' => $siteUrl, 'logo' => $siteUrl . '/images/logo.png'],
-        'category' => $p['category_name'] ?: 'Motorcycle Gear',
-        'audience' => ['@type' => 'BusinessAudience', 'audienceType' => 'B2B brands, wholesalers, distributors and retailers'],
+        'name' => $metaTitle,
+        'description' => $summaryDesc,
+        'inLanguage' => 'en',
+        'isPartOf' => ['@type' => 'WebSite', '@id' => $siteUrl . '/#website', 'url' => $siteUrl . '/', 'name' => $siteName],
+        'about' => [
+            '@type' => 'Thing',
+            'name' => $p['name'],
+            'description' => $summaryDesc,
+            'category' => $p['category_name'] ?: 'Motorcycle Gear',
+        ],
+        'publisher' => ['@type' => 'Organization', '@id' => $siteUrl . '/#organization', 'name' => $siteName, 'url' => $siteUrl . '/', 'logo' => $siteUrl . '/images/logo.png'],
         'dateModified' => date('c', strtotime((string)($p['updated_at'] ?: 'now'))),
     ];
-    if ($mainImg) $schema['image'] = array_values(array_map(fn($im) => img_src($im['image_path']), $images));
-    if (!empty($p['materials'])) $schema['material'] = $p['materials'];
-    if (!empty($p['colors'])) $schema['color'] = $p['colors'];
-    if ($props) $schema['additionalProperty'] = $props;
+    if ($mainImg) $schema['primaryImageOfPage'] = ['@type' => 'ImageObject', 'url' => $mainImg];
 }
 
 $breadcrumb = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [

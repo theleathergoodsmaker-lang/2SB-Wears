@@ -271,7 +271,7 @@ $seoScore = (int)round((count(array_filter($seoChecks,fn($c)=>$c['ok']))/count($
       <div class="field"><label>Indexing</label><select name="index_status"><option value="index" <?= (($row['index_status'] ?? 'index')==='index')?'selected':'' ?>>Index, follow</option><option value="noindex" <?= (($row['index_status'] ?? '')==='noindex')?'selected':'' ?>>Noindex, nofollow</option></select></div>
       <div class="field full"><label>OG Title</label><input type="text" name="og_title" value="<?= e((string)($row['og_title'] ?? '')) ?>"></div>
       <div class="field full"><label>OG Description</label><textarea name="og_description" style="min-height:70px;"><?= e((string)($row['og_description'] ?? '')) ?></textarea></div>
-      <div class="field full"><label>Product Schema JSON-LD (optional override)</label><textarea name="schema_json" style="min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:12px;"><?= e((string)($row['schema_json'] ?? '')) ?></textarea><div class="hint">Leave blank to auto-generate Product schema (B2B, no prices). Do not add fake ratings or reviews.</div></div>
+      <div class="field full"><label>Page Schema JSON-LD (optional override)</label><textarea name="schema_json" style="min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:12px;"><?= e((string)($row['schema_json'] ?? '')) ?></textarea><div class="hint">Leave blank to auto-generate a B2B ItemPage schema. Product schema is not used because these pages have no public price, offers, ratings or reviews (Google reports those as critical issues). Do not add fake prices, ratings or reviews.</div></div>
     </div></div>
   </div>
 
